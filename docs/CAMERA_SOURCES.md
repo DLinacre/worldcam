@@ -25,7 +25,9 @@ WorldCam aggregates **only genuine, publicly documented open-data, scientific, m
    - **Open Data Nottingham (`data.nottinghamtravelwise.org.uk`)**: Raw CCTV snapshots are served exclusively over plain `http://` (connection refused on `https://`), causing Mixed-Content blocks on HTTPS origins; linked honestly via `https://www.nottinghamtravelwise.org.uk/roadworks-and-map/` (`external`).
    - **Explicitly Excluded Non-Compliant UK Sources**:
      - `http://cam3.nmtf.co.uk/` (Barnsley NMTF Market camera): Offline since May 2026 and plain `http://`.
-     - North Yorkshire Moors Railway (`NYMR`) paid `Members only` YouTube streams (`9` cameras gated behind £1.99/mo membership): Excluded; only the public `Goathland Bank - FreeCam` (`ghbeH7J-Uik`) is included.
+     - `hants.gov.uk/cctv/WCAM*.jpg` (legacy Hampshire ROMANSE stills): Retired upstream (`0/12` in headless Chromium); excluded.
+     - `camsecure.co.uk` / `camsecure.uk` streams (e.g., Ballyholme Yacht Club): Clause 3 of Camsecure Terms & Conditions prohibits third-party reproduction without written consent; linked strictly as `external` (`https://ballyholme.com/`).
+     - North Yorkshire Moors Railway (`NYMR`) paid `Members only` YouTube streams (`9` cameras gated behind £1.99/mo membership): Excluded; the public `Goathland Bank - FreeCam` (`ghbeH7J-Uik`) disables third-party YouTube embedding (`oEmbed 401`) and is linked as `external`.
      - `blacksabbathbench.co.uk` (Birmingham): Excluded due to mandatory email-gate registration wall.
      - `wheeldale-hotel.co.uk` raw `http://213.123.122.163:*` MJPEG socket: Excluded from direct embedding due to plain-HTTP mixed content (`external` link only).
    - **NYC DOT (`nycdot-us`)**, **Western Wall (`westernwall-il`)**, **INGV (`ingv-it`)**, **SANParks (`sanparks-za`)**, **Dishub Kota Cirebon (`dishub-cirebon-id`)**: Strictly `external` only.
