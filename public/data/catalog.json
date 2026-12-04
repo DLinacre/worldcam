@@ -29,26 +29,26 @@
   },
   "summary": {
     "totalRegisteredCameras": 8144,
-    "totalInPagePlayable": 6872,
-    "verifiedPlayableFeeds": 6870,
+    "totalInPagePlayable": 6783,
+    "verifiedPlayableFeeds": 6781,
     "dynamicLiveFeeds": 2,
-    "liveVideoCameras": 530,
-    "refreshingClipCameras": 899,
+    "liveVideoCameras": 533,
+    "refreshingClipCameras": 807,
     "autoRefreshingClipCameras": 799,
-    "loopingClipCameras": 100,
+    "loopingClipCameras": 8,
     "periodicSnapshotCameras": 5443,
     "staticSnapshotCameras": 5441,
     "dynamicSnapshotCameras": 2,
-    "externalLinkOnlyCameras": 39,
-    "knownUnavailableCameras": 1233,
+    "externalLinkOnlyCameras": 127,
+    "knownUnavailableCameras": 1234,
     "verificationBreakdown": {
-      "continuousLiveVerified": 530,
+      "continuousLiveVerified": 533,
       "playbackVerified": 6250,
-      "playerLoadedOnly": 4,
+      "playerLoadedOnly": 1,
       "embedPermittedOnly": 0,
-      "thumbnailVerifiedOnly": 87,
-      "metadataVerifiedOnly": 40,
-      "unverified": 1233
+      "thumbnailVerifiedOnly": 0,
+      "metadataVerifiedOnly": 126,
+      "unverified": 1234
     },
     "supportedCountriesCount": 31,
     "supportedContinentsCount": 7,
@@ -75,17 +75,17 @@
       {
         "continent": "Asia",
         "count": 2722,
-        "playableCount": 2602
+        "playableCount": 2576
       },
       {
         "continent": "Europe",
         "count": 2606,
-        "playableCount": 2071
+        "playableCount": 2016
       },
       {
         "continent": "North America",
         "count": 2170,
-        "playableCount": 1570
+        "playableCount": 1569
       },
       {
         "continent": "Oceania",
@@ -95,12 +95,12 @@
       {
         "continent": "South America",
         "count": 16,
-        "playableCount": 2
+        "playableCount": 0
       },
       {
         "continent": "Africa",
         "count": 7,
-        "playableCount": 5
+        "playableCount": 0
       },
       {
         "continent": "Antarctica",
@@ -113,18 +113,18 @@
         "code": "US",
         "name": "United States",
         "count": 1667,
-        "playableCount": 1556,
+        "playableCount": 1555,
         "liveVideoCount": 369,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 1186
       },
       {
         "code": "JP",
         "name": "Japan",
         "count": 1527,
-        "playableCount": 1525,
+        "playableCount": 1502,
         "liveVideoCount": 0,
-        "refreshingClipCount": 23,
+        "refreshingClipCount": 0,
         "snapshotCount": 1502
       },
       {
@@ -149,9 +149,9 @@
         "code": "GB",
         "name": "United Kingdom",
         "count": 948,
-        "playableCount": 916,
-        "liveVideoCount": 1,
-        "refreshingClipCount": 856,
+        "playableCount": 862,
+        "liveVideoCount": 4,
+        "refreshingClipCount": 799,
         "snapshotCount": 59
       },
       {
@@ -221,9 +221,9 @@
         "code": "TW",
         "name": "Taiwan",
         "count": 60,
-        "playableCount": 60,
+        "playableCount": 58,
         "liveVideoCount": 58,
-        "refreshingClipCount": 2,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
@@ -275,9 +275,9 @@
         "code": "ZA",
         "name": "South Africa",
         "count": 4,
-        "playableCount": 2,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 2,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
@@ -293,9 +293,9 @@
         "code": "NA",
         "name": "Namibia",
         "count": 2,
-        "playableCount": 2,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 2,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
@@ -320,45 +320,45 @@
         "code": "BR",
         "name": "Brazil",
         "count": 1,
-        "playableCount": 1,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
         "code": "AR",
         "name": "Argentina",
         "count": 1,
-        "playableCount": 1,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
         "code": "KE",
         "name": "Kenya",
         "count": 1,
-        "playableCount": 1,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
         "code": "RO",
         "name": "Romania",
         "count": 1,
-        "playableCount": 1,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
         "code": "AZ",
         "name": "Azerbaijan",
         "count": 1,
-        "playableCount": 1,
+        "playableCount": 0,
         "liveVideoCount": 0,
-        "refreshingClipCount": 1,
+        "refreshingClipCount": 0,
         "snapshotCount": 0
       },
       {
@@ -396,14 +396,14 @@
         "lon": -1.4797
       },
       "totalUkRegistered": 948,
-      "totalUkPlayable": 916,
-      "totalUkLiveVideo": 1,
-      "totalUkRefreshingClips": 856,
+      "totalUkPlayable": 862,
+      "totalUkLiveVideo": 4,
+      "totalUkRefreshingClips": 799,
       "totalUkSnapshots": 59,
-      "totalUkExternalOnly": 30,
+      "totalUkExternalOnly": 84,
       "totalUkUnavailable": 2,
-      "nearestPlayableToBarnsleyKm": 14.5,
-      "nearestPlayableToBarnsleyName": "Wakefield Cathedral — Spire & Cityscape Live Cam",
+      "nearestPlayableToBarnsleyKm": 28.8,
+      "nearestPlayableToBarnsleyName": "Leeds — University of Leeds Parkinson Tower Cam 1",
       "proximityFromBarnsley": [
         {
           "radiusKm": 10,
@@ -416,75 +416,75 @@
         {
           "radiusKm": 25,
           "total": 14,
-          "playable": 5,
+          "playable": 0,
           "liveVideo": 0,
           "snapshot": 0,
-          "externalOnly": 9
+          "externalOnly": 14
         },
         {
           "radiusKm": 50,
           "total": 24,
-          "playable": 13,
-          "liveVideo": 0,
+          "playable": 5,
+          "liveVideo": 2,
           "snapshot": 3,
-          "externalOnly": 11
+          "externalOnly": 19
         },
         {
           "radiusKm": 100,
           "total": 50,
-          "playable": 36,
-          "liveVideo": 1,
+          "playable": 23,
+          "liveVideo": 3,
           "snapshot": 20,
-          "externalOnly": 14
+          "externalOnly": 27
         },
         {
           "radiusKm": 200,
           "total": 78,
-          "playable": 61,
-          "liveVideo": 1,
+          "playable": 37,
+          "liveVideo": 3,
           "snapshot": 34,
-          "externalOnly": 17
+          "externalOnly": 40
         }
       ],
       "nations": [
         {
           "name": "England",
           "total": 897,
-          "playable": 878,
-          "liveVideo": 1,
-          "refreshingClip": 842,
+          "playable": 837,
+          "liveVideo": 3,
+          "refreshingClip": 799,
           "snapshot": 35,
-          "externalOnly": 17,
+          "externalOnly": 58,
           "unavailable": 2
         },
         {
           "name": "Wales",
           "total": 29,
-          "playable": 29,
+          "playable": 23,
           "liveVideo": 0,
-          "refreshingClip": 6,
+          "refreshingClip": 0,
           "snapshot": 23,
-          "externalOnly": 0,
+          "externalOnly": 6,
           "unavailable": 0
         },
         {
           "name": "Scotland",
           "total": 9,
-          "playable": 7,
+          "playable": 1,
           "liveVideo": 0,
-          "refreshingClip": 6,
+          "refreshingClip": 0,
           "snapshot": 1,
-          "externalOnly": 2,
+          "externalOnly": 8,
           "unavailable": 0
         },
         {
           "name": "Northern Ireland",
           "total": 13,
-          "playable": 2,
-          "liveVideo": 0,
-          "refreshingClip": 2,
+          "playable": 1,
+          "liveVideo": 1,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 11,
+          "externalOnly": 12,
           "unavailable": 0
         }
       ],
@@ -492,91 +492,91 @@
         {
           "name": "Yorkshire and the Humber",
           "total": 54,
-          "playable": 40,
-          "liveVideo": 1,
-          "refreshingClip": 14,
+          "playable": 28,
+          "liveVideo": 3,
+          "refreshingClip": 0,
           "snapshot": 25,
-          "externalOnly": 14,
-          "unavailable": 0
+          "externalOnly": 25,
+          "unavailable": 1
         },
         {
           "name": "London",
           "total": 801,
-          "playable": 800,
+          "playable": 799,
           "liveVideo": 0,
-          "refreshingClip": 800,
+          "refreshingClip": 799,
           "snapshot": 0,
-          "externalOnly": 0,
+          "externalOnly": 1,
           "unavailable": 1
         },
         {
           "name": "South East",
           "total": 9,
-          "playable": 9,
+          "playable": 1,
           "liveVideo": 0,
-          "refreshingClip": 8,
+          "refreshingClip": 0,
           "snapshot": 1,
-          "externalOnly": 0,
+          "externalOnly": 8,
           "unavailable": 0
         },
         {
           "name": "South West",
           "total": 10,
-          "playable": 9,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 9,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 0,
-          "unavailable": 1
+          "externalOnly": 10,
+          "unavailable": 0
         },
         {
           "name": "North East",
           "total": 11,
-          "playable": 11,
+          "playable": 9,
           "liveVideo": 0,
-          "refreshingClip": 2,
+          "refreshingClip": 0,
           "snapshot": 9,
-          "externalOnly": 0,
+          "externalOnly": 2,
           "unavailable": 0
         },
         {
           "name": "North West",
           "total": 3,
-          "playable": 2,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 2,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 1,
+          "externalOnly": 3,
           "unavailable": 0
         },
         {
           "name": "West Midlands",
           "total": 3,
-          "playable": 3,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 3,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 0,
+          "externalOnly": 3,
           "unavailable": 0
         },
         {
           "name": "East Midlands",
           "total": 4,
-          "playable": 3,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 3,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 1,
+          "externalOnly": 4,
           "unavailable": 0
         },
         {
           "name": "East of England",
           "total": 2,
-          "playable": 1,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 1,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 1,
+          "externalOnly": 2,
           "unavailable": 0
         }
       ],
@@ -584,42 +584,42 @@
         {
           "name": "South Yorkshire",
           "total": 10,
-          "playable": 3,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 3,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 7,
+          "externalOnly": 10,
           "unavailable": 0
         },
         {
           "name": "West Yorkshire",
           "total": 9,
-          "playable": 6,
-          "liveVideo": 0,
-          "refreshingClip": 6,
+          "playable": 2,
+          "liveVideo": 2,
+          "refreshingClip": 0,
           "snapshot": 0,
-          "externalOnly": 3,
+          "externalOnly": 7,
           "unavailable": 0
         },
         {
           "name": "North Yorkshire",
           "total": 32,
-          "playable": 30,
+          "playable": 26,
           "liveVideo": 1,
-          "refreshingClip": 4,
+          "refreshingClip": 0,
           "snapshot": 25,
-          "externalOnly": 2,
+          "externalOnly": 6,
           "unavailable": 0
         },
         {
           "name": "East Riding of Yorkshire",
           "total": 3,
-          "playable": 1,
+          "playable": 0,
           "liveVideo": 0,
-          "refreshingClip": 1,
+          "refreshingClip": 0,
           "snapshot": 0,
           "externalOnly": 2,
-          "unavailable": 0
+          "unavailable": 1
         }
       ]
     }
@@ -941,14 +941,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/c0AZN6rz8Jk?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/c0AZN6rz8Jk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "copacabana",
@@ -958,7 +958,8 @@
         "featured"
       ],
       "sourceFingerprint": "47947fa611aa5ea5",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "ar-bariloche-patagonia-yt",
@@ -976,14 +977,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/ZXioePuiFIw?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/ZXioePuiFIw/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "patagonia",
@@ -993,7 +994,8 @@
         "featured"
       ],
       "sourceFingerprint": "f4e7f4828465790d",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "na-namib-desert-waterhole-yt",
@@ -1011,14 +1013,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/ydYDqZQpim8?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/ydYDqZQpim8/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "wildlife",
@@ -1029,7 +1031,8 @@
         "featured"
       ],
       "sourceFingerprint": "41e8e52fa7d249c2",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "na-etosha-okaukuejo-yt",
@@ -1047,14 +1050,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/AeMUdOPFcXI?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/AeMUdOPFcXI/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "wildlife",
@@ -1064,7 +1067,8 @@
         "featured"
       ],
       "sourceFingerprint": "4d00de08354137cc",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "ke-chyulu-hills-ol-donyo-yt",
@@ -1082,14 +1086,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/XsOU8JnEpNM?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/XsOU8JnEpNM/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "wildlife",
@@ -1100,7 +1104,8 @@
         "featured"
       ],
       "sourceFingerprint": "c1e91acd451d180e",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "za-tembe-elephant-park-yt",
@@ -1118,14 +1123,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/VUJbDTIYlM4?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/VUJbDTIYlM4/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "wildlife",
@@ -1135,7 +1140,8 @@
         "featured"
       ],
       "sourceFingerprint": "038627b60614daec",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "za-olifants-river-balule-yt",
@@ -1153,14 +1159,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/ItdXaWUVF48?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/ItdXaWUVF48/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "wildlife",
         "hippos",
@@ -1169,7 +1175,8 @@
         "south-africa"
       ],
       "sourceFingerprint": "64848967ce676dcc",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "ro-brasov-council-square-yt",
@@ -1187,14 +1194,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/xxDwVG0TvJ0?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/xxDwVG0TvJ0/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "brasov",
@@ -1204,7 +1211,8 @@
         "featured"
       ],
       "sourceFingerprint": "33fdd5e136361dfd",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "az-baku-azneft-square-yt",
@@ -1222,14 +1230,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/Bb-vF0Gq7RY?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/Bb-vF0Gq7RY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "baku",
@@ -1239,7 +1247,8 @@
         "featured"
       ],
       "sourceFingerprint": "f764bed713f3c34d",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "tw-taichung-gaomei-wetlands-yt",
@@ -1257,14 +1266,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/fjhg3gAnMFg?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/fjhg3gAnMFg/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "wetlands",
@@ -1275,7 +1284,8 @@
         "featured"
       ],
       "sourceFingerprint": "f421f3d836b28033",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "tw-taichung-wanggao-nightview-yt",
@@ -1293,14 +1303,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/tu_gsIkNt-w?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/tu_gsIkNt-w/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "skyline",
         "night-view",
@@ -1309,7 +1319,8 @@
         "taiwan"
       ],
       "sourceFingerprint": "4636dd8d127bd696",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "de-dwd-hohenpeissenberg-s",
@@ -2477,14 +2488,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/o8fTmQErIko?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/o8fTmQErIko/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:00:00Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:00:00Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": null,
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "nextCheckAfter": "2026-12-05T12:00:00Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "Live 4K weather camera on Wincobank Hill looking south-east over the Lower Don Valley, Meadowhall, and Rotherham (~15.6 km S of Barnsley).",
       "tags": [
@@ -2501,7 +2512,8 @@
         "live-video"
       ],
       "sourceFingerprint": "72a489a0c43dde85",
-      "verificationLevel": "metadata_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-wakefield-cathedral",
@@ -2522,14 +2534,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/y2wUAK1yvQE?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/y2wUAK1yvQE/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "Nearest continuous live stream to Barnsley (~14.5 km north) from Wakefield Cathedral spire.",
       "tags": [
@@ -2544,7 +2556,8 @@
         "live-video"
       ],
       "sourceFingerprint": "59347d74b6a53ef7",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-leeds-parkinson-1",
@@ -2565,13 +2578,13 @@
       "playbackUrl": "https://ipcamlive.com/player/player.php?alias=5afa97e2aebc6&autoplay=1&mute=1",
       "playbackType": "embed",
       "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "browserVerified": false,
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "Official University of Leeds Parkinson Tower live stream (~28.8 km north of Barnsley).",
       "tags": [
@@ -2585,7 +2598,7 @@
         "live-video"
       ],
       "sourceFingerprint": "05f7b61f81083f6e",
-      "verificationLevel": "player_loaded"
+      "verificationLevel": "continuous_live_verified"
     },
     {
       "id": "gb-yorkshire-leeds-parkinson-2",
@@ -2606,13 +2619,13 @@
       "playbackUrl": "https://ipcamlive.com/player/player.php?alias=60630e6be4725&autoplay=1&mute=1",
       "playbackType": "embed",
       "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "browserVerified": false,
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -2624,7 +2637,7 @@
         "live-video"
       ],
       "sourceFingerprint": "ffd86d3b4b2a5d93",
-      "verificationLevel": "player_loaded"
+      "verificationLevel": "continuous_live_verified"
     },
     {
       "id": "gb-yorkshire-bradford-city",
@@ -2645,14 +2658,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/Z0QLrYWpImE?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/Z0QLrYWpImE/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "24/7 Bradford city-centre skyline stream (~32.7 km NW of Barnsley) operated by Bradford Broadband Systems.",
       "tags": [
@@ -2665,7 +2678,8 @@
         "live-video"
       ],
       "sourceFingerprint": "3e9801bfd4f0df5d",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-kwvr-oakworth",
@@ -2686,14 +2700,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/LSnDVHJKrXQ?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/LSnDVHJKrXQ/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -2707,7 +2721,8 @@
         "kwvr"
       ],
       "sourceFingerprint": "d2a53509eb7b5f4e",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-york-roc",
@@ -2728,14 +2743,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/vByZX49lCic?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/vByZX49lCic/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "Live stream from Network Rail York Rail Operating Centre looking towards York Station.",
       "tags": [
@@ -2749,7 +2764,8 @@
         "live-video"
       ],
       "sourceFingerprint": "f2da79668004eaba",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-york-sidings",
@@ -2770,14 +2786,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/YzpJc0otTFs?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/YzpJc0otTFs/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -2788,7 +2804,8 @@
         "live-video"
       ],
       "sourceFingerprint": "f356b68faec06281",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-thirsk-market",
@@ -2850,14 +2867,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/BnIq_jumCl8?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/BnIq_jumCl8/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -2869,7 +2886,8 @@
         "pen-y-ghent"
       ],
       "sourceFingerprint": "b373a0fe90cde414",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-horton-2",
@@ -2890,14 +2908,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/pwKtRjDAXik?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/pwKtRjDAXik/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -2907,7 +2925,8 @@
         "settle-carlisle"
       ],
       "sourceFingerprint": "8668067229f99ebe",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-yorkshire-nymr-goathland",
@@ -3527,14 +3546,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/oiLG19R9PmE?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/oiLG19R9PmE/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3545,7 +3564,8 @@
         "ecml"
       ],
       "sourceFingerprint": "8b3738725d4726e9",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-ne-northumberland-embleton",
@@ -3566,14 +3586,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/JZ38uyr-J6o?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/JZ38uyr-J6o/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3584,7 +3604,8 @@
         "dark-sky"
       ],
       "sourceFingerprint": "9d186c271fa86da0",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-nw-windermere-low-wood",
@@ -3605,14 +3626,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/MK6MjpRLPWs?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/MK6MjpRLPWs/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3623,7 +3644,8 @@
         "windermere"
       ],
       "sourceFingerprint": "bec20729c452729c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-nw-crewe-station",
@@ -3644,14 +3666,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/t65TCpcJOPQ?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/t65TCpcJOPQ/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -3661,7 +3683,8 @@
         "wcml"
       ],
       "sourceFingerprint": "413823b2e4de90b4",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-nw-manchester-m60",
@@ -3795,14 +3818,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/33cJCHpH9eU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/33cJCHpH9eU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3813,7 +3836,8 @@
         "severn-valley"
       ],
       "sourceFingerprint": "8ea1842d63fb3a54",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wm-svr-bridgnorth",
@@ -3834,14 +3858,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/Hk7KWsPI_XI?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/Hk7KWsPI_XI/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -3851,7 +3875,8 @@
         "severn-valley"
       ],
       "sourceFingerprint": "e20c1cfbd0c674aa",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wm-svr-highley",
@@ -3872,14 +3897,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/L60Zg6dY0fU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/L60Zg6dY0fU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -3888,7 +3913,8 @@
         "severn-valley"
       ],
       "sourceFingerprint": "1bded573c295cfcd",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-london-abbey-road",
@@ -3909,14 +3935,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/zMCea32gpmg?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/zMCea32gpmg/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3926,7 +3952,8 @@
         "landmark"
       ],
       "sourceFingerprint": "9ae3f5065c2c5fab",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-oxford-broad-street",
@@ -3947,14 +3974,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/h8glPXsnezU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/h8glPXsnezU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -3964,7 +3991,8 @@
         "university-of-oxford"
       ],
       "sourceFingerprint": "d4e3f0087d910bb7",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-banbury",
@@ -3985,14 +4013,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/1FsH5EeOppg?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/1FsH5EeOppg/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4001,7 +4029,8 @@
         "banbury"
       ],
       "sourceFingerprint": "4b50c573a79f3035",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-southampton-port",
@@ -4022,14 +4051,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/QO-hO_kwwmY?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/QO-hO_kwwmY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4041,7 +4070,8 @@
         "harbour"
       ],
       "sourceFingerprint": "f54fd5af36fb7b8e",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-solent-calshot",
@@ -4062,14 +4092,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/WxdeHH9T7Yk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/WxdeHH9T7Yk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4079,7 +4109,8 @@
         "shipping"
       ],
       "sourceFingerprint": "fd224c4b82d6568d",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-iow-cowes",
@@ -4100,14 +4131,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/wYlAi6QhNSA?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/wYlAi6QhNSA/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4117,7 +4148,8 @@
         "solent"
       ],
       "sourceFingerprint": "e97eae177bc2429c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-iow-ryde",
@@ -4138,14 +4170,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/avivSw3B3F0?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/avivSw3B3F0/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4154,7 +4186,8 @@
         "ryde"
       ],
       "sourceFingerprint": "35291695fab377f7",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-bluebell-sheffield-park",
@@ -4175,14 +4208,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/yt0zgnZwKUE?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/yt0zgnZwKUE/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4191,7 +4224,8 @@
         "bluebell-railway"
       ],
       "sourceFingerprint": "851c2b62fb478a03",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-se-bexhill-promenade",
@@ -4251,14 +4285,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/F5Q5ViU8QR0?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/F5Q5ViU8QR0/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4269,7 +4303,8 @@
         "english-channel"
       ],
       "sourceFingerprint": "685dd085fb228e22",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-dorset-lyme-regis",
@@ -4290,14 +4325,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/rulGLEdCHZU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/rulGLEdCHZU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4309,7 +4344,8 @@
         "council"
       ],
       "sourceFingerprint": "09f5ac695f570658",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-dorset-west-bay",
@@ -4330,14 +4366,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/KoB32C-liwI?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/KoB32C-liwI/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4348,7 +4384,8 @@
         "jurassic-coast"
       ],
       "sourceFingerprint": "f58757b7ea6b684f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-dorset-weymouth-harbour",
@@ -4369,14 +4406,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/oXECyHh01Bc?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/oXECyHh01Bc/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4386,7 +4423,8 @@
         "harbour"
       ],
       "sourceFingerprint": "03ab054dae38ae86",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-dorset-weymouth-bay",
@@ -4407,14 +4445,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/rKDXSNTCMDU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/rKDXSNTCMDU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4424,7 +4462,8 @@
         "beach"
       ],
       "sourceFingerprint": "a8c9da3aad0e87b6",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-devon-dawlish",
@@ -4445,14 +4484,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/succ1fhHm7I?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/succ1fhHm7I/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4463,7 +4502,8 @@
         "sea-wall"
       ],
       "sourceFingerprint": "82ed86e43598fb34",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-devon-dartmouth",
@@ -4484,14 +4524,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/c1-8Qg8bQec?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/c1-8Qg8bQec/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4501,7 +4541,8 @@
         "harbour"
       ],
       "sourceFingerprint": "c2021b19d50e510a",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-somerset-blue-anchor",
@@ -4522,14 +4563,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/oURn7l3gpr4?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/oURn7l3gpr4/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4538,7 +4579,8 @@
         "bristol-channel"
       ],
       "sourceFingerprint": "ba25081d56c531cc",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-cornwall-st-ives",
@@ -4559,14 +4601,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/T83mKGf_c3k?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/T83mKGf_c3k/hqdefault.jpg",
-      "status": "unavailable",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": null,
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4577,9 +4619,8 @@
         "atlantic"
       ],
       "sourceFingerprint": "6a0fc291c52df3ba",
-      "verificationLevel": "unverified",
-      "verificationError": "YouTube oEmbed HTTP 401",
-      "note": "YouTube oEmbed HTTP 401"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube oEmbed HTTP 401 (embedding disabled by owner)"
     },
     {
       "id": "gb-sw-cornwall-polzeath",
@@ -4600,14 +4641,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/diIR3SN_c6k?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/diIR3SN_c6k/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4617,7 +4658,8 @@
         "surf"
       ],
       "sourceFingerprint": "67f3679f3c3693d6",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-sw-cornwall-port-isaac",
@@ -4638,14 +4680,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/D38HQbFbMzs?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/D38HQbFbMzs/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -4654,7 +4696,8 @@
         "port-isaac"
       ],
       "sourceFingerprint": "fb18335e16ad952c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-tenby-harbour",
@@ -4675,14 +4718,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/RQwqT7xnZlI?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/RQwqT7xnZlI/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4692,7 +4735,8 @@
         "harbour"
       ],
       "sourceFingerprint": "a88d8c8053c431f5",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-skomer-puffins",
@@ -4713,14 +4757,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/Cj4bM-OoW9g?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/Cj4bM-OoW9g/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4731,7 +4775,8 @@
         "wildlife"
       ],
       "sourceFingerprint": "4637828a0f78500a",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-porthcawl-rnli",
@@ -4752,14 +4797,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/bmNAteGGFpA?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/bmNAteGGFpA/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "wales",
@@ -4768,7 +4813,8 @@
         "coast"
       ],
       "sourceFingerprint": "6fc061905c59fa95",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-ffestiniog-porthmadog",
@@ -4789,14 +4835,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/uMguEDLcyjk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/uMguEDLcyjk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4807,7 +4853,8 @@
         "ffestiniog"
       ],
       "sourceFingerprint": "fa8f9604bce77b0d",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-stornoway-braighe",
@@ -4828,14 +4875,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/j16p-7rG5vk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/j16p-7rG5vk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4846,7 +4893,8 @@
         "coastal-weather"
       ],
       "sourceFingerprint": "148d5cc74cea6ae9",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-fort-william",
@@ -4867,14 +4915,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/2occtpoOu_w?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/2occtpoOu_w/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -4885,7 +4933,8 @@
         "ben-nevis"
       ],
       "sourceFingerprint": "a1661602189ec64f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-linlithgow-canal",
@@ -4906,14 +4955,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/bNHCJhP6WCs?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/bNHCJhP6WCs/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "scotland",
@@ -4922,7 +4971,8 @@
         "canal"
       ],
       "sourceFingerprint": "edb84158ca24d617",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-greenock-clyde",
@@ -4943,14 +4993,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/YTIi7hfssuw?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/YTIi7hfssuw/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "scotland",
@@ -4959,7 +5009,8 @@
         "greenock"
       ],
       "sourceFingerprint": "893d3a5da89e982c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-pitlochry",
@@ -7760,14 +7811,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/TicU6Kvv52c?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/TicU6Kvv52c/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "note": "Companion nest-box live stream on Wakefield Cathedral (~14.5 km north of Barnsley).",
       "tags": [
         "uk",
@@ -7780,7 +7831,8 @@
         "live-video"
       ],
       "sourceFingerprint": "a1c133eb3c0642bc",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-eyorks-bridlington-bay",
@@ -7801,14 +7853,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/1FL9jU-zg_8?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/1FL9jU-zg_8/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "unavailable",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -7819,7 +7871,9 @@
         "yorkshire-coast"
       ],
       "sourceFingerprint": "61a74d8b1bfa537c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: This live event will begin in a few moments.)",
+      "note": "YouTube stream not live (LIVE_STREAM_OFFLINE: This live event will begin in a few moments.)"
     },
     {
       "id": "gb-em-rutland-manton-wide",
@@ -7840,14 +7894,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/V08ET209nvU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/V08ET209nvU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -7859,7 +7913,8 @@
         "osprey"
       ],
       "sourceFingerprint": "74bb6b65893e2386",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-em-rutland-manton-closeup",
@@ -7880,14 +7935,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/CKvLj6ZFNcA?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/CKvLj6ZFNcA/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "england",
@@ -7896,7 +7951,8 @@
         "wildlife"
       ],
       "sourceFingerprint": "56493cb6d16d1b08",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-ee-nene-valley-wansford",
@@ -7917,14 +7973,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/gdwRcLqqmRU?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/gdwRcLqqmRU/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -7935,7 +7991,8 @@
         "railway"
       ],
       "sourceFingerprint": "4671a7927e4e78a3",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-aberystwyth-vor",
@@ -7956,14 +8013,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/86iOOR7wopE?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/86iOOR7wopE/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "wales",
@@ -7972,7 +8029,8 @@
         "mid-wales"
       ],
       "sourceFingerprint": "7c9cbd98e6a9f646",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-wales-aberaeron-harbour",
@@ -7993,14 +8051,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/-0k1tNaQUOY?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/-0k1tNaQUOY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "wales",
@@ -8009,7 +8067,8 @@
         "cardigan-bay"
       ],
       "sourceFingerprint": "3092bd1a9fe02602",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-loch-ness",
@@ -8030,14 +8089,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/IrH--L0WdrY?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/IrH--L0WdrY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "uk",
@@ -8047,7 +8106,8 @@
         "inverness"
       ],
       "sourceFingerprint": "b9d86fd045ee0a7b",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-scotland-rspb-loch-leven",
@@ -8068,14 +8128,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/FhMFae-SZME?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/FhMFae-SZME/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "tags": [
         "uk",
         "scotland",
@@ -8084,7 +8144,8 @@
         "wildlife"
       ],
       "sourceFingerprint": "ce1f7cc1bef7f0f6",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-syorks-peak-multiview",
@@ -8105,14 +8166,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/K2keQ345dDM?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/K2keQ345dDM/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "24/7 live wildlife camera multiview on the Sheffield / Peak District border (~24.8 km SW of Barnsley).",
       "tags": [
@@ -8127,7 +8188,8 @@
         "live-video"
       ],
       "sourceFingerprint": "7c89de315f3d6f99",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-syorks-peak-barnowl",
@@ -8148,14 +8210,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/AorGWrn-vx8?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/AorGWrn-vx8/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "note": "24/7 live barn owl nest camera on the Sheffield / Peak District border (~24.5 km SW of Barnsley).",
       "tags": [
         "uk",
@@ -8169,7 +8231,8 @@
         "live-video"
       ],
       "sourceFingerprint": "46718fecb6286cf1",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-em-peak-meadowview",
@@ -8189,14 +8252,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/64CTnlr9Smo?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/64CTnlr9Smo/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "note": "24/7 live Peak District wildlife nest box camera (~27.1 km SW of Barnsley).",
       "tags": [
         "uk",
@@ -8209,7 +8272,8 @@
         "live-video"
       ],
       "sourceFingerprint": "14e0f0abccf1f5ea",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "gb-ni-rniyc-belfast-lough",
@@ -8228,14 +8292,14 @@
       "sourceUrl": "https://rniyc.org/webcam-tides",
       "playbackUrl": "https://rtsp.me/embed/A64yerKQ/",
       "playbackType": "embed",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
       "browserVerified": false,
       "verificationMethod": "browser_embed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "note": "Live tide and weather webcam overlooking Belfast Lough at Cultra, provided by Royal North of Ireland Yacht Club.",
       "tags": [
@@ -8248,7 +8312,8 @@
         "live-video"
       ],
       "sourceFingerprint": "1f171dae21c1bc6b",
-      "verificationLevel": "player_loaded"
+      "verificationLevel": "player_loaded",
+      "verificationError": "Embedded player loaded, but active video playback progression was not confirmed"
     },
     {
       "id": "gb-ni-bangor-live",
@@ -8268,13 +8333,13 @@
       "playbackUrl": "https://www.churchservices.tv/bangor/embed",
       "playbackType": "embed",
       "status": "verified",
-      "verifiedAt": "2026-12-04T14:33:45.876Z",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "browserVerified": false,
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "note": "Public 24/7 live stream from Bangor, County Down, Northern Ireland.",
       "tags": [
         "uk",
@@ -8284,7 +8349,7 @@
         "live-video"
       ],
       "sourceFingerprint": "e37856effe48da8d",
-      "verificationLevel": "player_loaded"
+      "verificationLevel": "continuous_live_verified"
     },
     {
       "id": "gb-ni-ballyholme-bay-portal",
@@ -8376,14 +8441,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/tk0tfYDxrUA?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/tk0tfYDxrUA/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "volcano",
@@ -8394,7 +8459,8 @@
         "featured"
       ],
       "sourceFingerprint": "b760ef4de395117c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "us-usgs-kilauea-v1cam",
@@ -216024,14 +216090,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/01nT87VRcQk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/01nT87VRcQk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216041,7 +216107,8 @@
         "live-video"
       ],
       "sourceFingerprint": "be18f380bc3519b8",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-372yduhx8dq",
@@ -216059,14 +216126,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/372yduHx8dQ?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/372yduHx8dQ/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216076,7 +216143,8 @@
         "live-video"
       ],
       "sourceFingerprint": "ee3952e7c673adcb",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-5ica9fip_ng",
@@ -216094,14 +216162,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/5Ica9fIP_Ng?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/5Ica9fIP_Ng/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216111,7 +216179,8 @@
         "live-video"
       ],
       "sourceFingerprint": "ca053ea642594a2f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-5hlp34dhcfk",
@@ -216129,14 +216198,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/5hlP34DHcFk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/5hlP34DHcFk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216146,7 +216215,8 @@
         "live-video"
       ],
       "sourceFingerprint": "aa5cf433e049e40f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-abjkht5zrf4",
@@ -216164,14 +216234,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/ABJKHT5ZrF4?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/ABJKHT5ZrF4/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216181,7 +216251,8 @@
         "live-video"
       ],
       "sourceFingerprint": "fa5889e4d2609311",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-ahfqvpje_yk",
@@ -216199,14 +216270,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/AhFQvPJe_Yk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/AhFQvPJe_Yk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216216,7 +216287,8 @@
         "live-video"
       ],
       "sourceFingerprint": "654c1dc51cffa2f8",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-j3xhbugwrqc",
@@ -216234,14 +216306,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/J3xHBUgWRqc?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/J3xHBUgWRqc/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216251,7 +216323,8 @@
         "live-video"
       ],
       "sourceFingerprint": "be6e7bb9a74e6cd3",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-mmebdrfrhya",
@@ -216269,14 +216342,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/MMeBDRfRHyA?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/MMeBDRfRHyA/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216286,7 +216359,8 @@
         "live-video"
       ],
       "sourceFingerprint": "d5ce3de2d6119caf",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-p0jnz4sebsg",
@@ -216304,14 +216378,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/P0jNz4sEbsg?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/P0jNz4sEbsg/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216321,7 +216395,8 @@
         "live-video"
       ],
       "sourceFingerprint": "7169ecb26c494f9f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-qkqhuf0o3yw",
@@ -216339,14 +216414,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/QKqHuf0O3yw?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/QKqHuf0O3yw/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216356,7 +216431,8 @@
         "live-video"
       ],
       "sourceFingerprint": "c4541475f7c04179",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-z37howhigkw",
@@ -216374,14 +216450,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/Z37hOWHiGKw?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/Z37hOWHiGKw/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216391,7 +216467,8 @@
         "live-video"
       ],
       "sourceFingerprint": "ee0050b084e3e0ed",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-bk9vpkisrnq",
@@ -216409,14 +216486,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/bK9vpKisRnQ?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/bK9vpKisRnQ/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216426,7 +216503,8 @@
         "live-video"
       ],
       "sourceFingerprint": "76416348e878e189",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-bamboo-forest",
@@ -216444,14 +216522,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/JLlY6Cg17cc?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/JLlY6Cg17cc/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216461,7 +216539,8 @@
         "live-video"
       ],
       "sourceFingerprint": "1fcdc23f3e456d27",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-cunyppk7enk",
@@ -216479,14 +216558,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/cUnYPpK7ENk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/cUnYPpK7ENk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216496,7 +216575,8 @@
         "live-video"
       ],
       "sourceFingerprint": "6c6988dd66f63001",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-ejaqpcds1cy",
@@ -216514,14 +216594,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/eJAqPCdS1cY?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/eJAqPCdS1cY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216531,7 +216611,8 @@
         "live-video"
       ],
       "sourceFingerprint": "ecbbf808a123f4fb",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-evmpyqnpwxq",
@@ -216549,14 +216630,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/evMpyQnPwxQ?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/evMpyQnPwxQ/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216566,7 +216647,8 @@
         "live-video"
       ],
       "sourceFingerprint": "ebedc26dedc63141",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-iubbyrwiezo",
@@ -216584,14 +216666,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/iUbbYRWIEzo?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/iUbbYRWIEzo/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216601,7 +216683,8 @@
         "live-video"
       ],
       "sourceFingerprint": "4a4994c8bf85d2b7",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-kfxybm56wpk",
@@ -216619,14 +216702,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/kFxyBm56WPk?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/kFxyBm56WPk/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216636,7 +216719,8 @@
         "live-video"
       ],
       "sourceFingerprint": "a56ec3b4304cfe8c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-meqmdnlcpgy",
@@ -216654,14 +216738,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/mEqMdNLcpGY?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/mEqMdNLcpGY/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216671,7 +216755,8 @@
         "live-video"
       ],
       "sourceFingerprint": "a2287e89760c527f",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-niqh-vfzbs4",
@@ -216689,14 +216774,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/niQh-vFZBs4?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/niQh-vFZBs4/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216706,7 +216791,8 @@
         "live-video"
       ],
       "sourceFingerprint": "552643913d1db77a",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-qz2ghbe3zc0",
@@ -216724,14 +216810,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/qZ2ghbe3zc0?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/qZ2ghbe3zc0/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216741,7 +216827,9 @@
         "live-video"
       ],
       "sourceFingerprint": "3a427f469252e290",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: We're experiencing technical difficulties.)",
+      "note": "YouTube stream not live (LIVE_STREAM_OFFLINE: We're experiencing technical difficulties.)"
     },
     {
       "id": "kyoto-tourism-rjqzjpejnc4",
@@ -216759,14 +216847,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/rjQZjpEjnc4?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/rjQZjpEjnc4/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216776,7 +216864,8 @@
         "live-video"
       ],
       "sourceFingerprint": "0439f2fe81470b7c",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "kyoto-tourism-vr7q44pehrm",
@@ -216794,14 +216883,14 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/vR7q44PEhrM?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/vR7q44PEhrM/hqdefault.jpg",
-      "status": "verified",
-      "verifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "verifiedAt": "2026-12-04T16:21:56.906Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z",
+      "verificationMethod": "youtube_iframe_api",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z",
       "featured": true,
       "tags": [
         "kyoto",
@@ -216811,7 +216900,8 @@
         "live-video"
       ],
       "sourceFingerprint": "46ed3e0ec52da2d3",
-      "verificationLevel": "thumbnail_verified"
+      "verificationLevel": "metadata_verified",
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)"
     },
     {
       "id": "osaka-river-kita0001",

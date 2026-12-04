@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:41:53.954Z",
+  "updatedAt": "2026-12-04T16:21:56.906Z",
   "results": {
     "cl-eso-elt-west": {
       "status": "unavailable",
@@ -94,20 +94,26 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "ar-bariloche-patagonia-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f4e7f4828465790d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "br-rio-copacabana-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "47947fa611aa5ea5",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "ca-calgary-cam1": {
       "status": "verified",
@@ -664,12 +670,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "na-namib-desert-waterhole-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "41e8e52fa7d249c2",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-vdot-virginia-us-1-mm-84-sb": {
       "status": "verified",
@@ -1193,12 +1202,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "na-etosha-okaukuejo-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4d00de08354137cc",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-vdot-virginia-us-29-us-29-bus-front-street": {
       "status": "verified",
@@ -1634,12 +1646,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "ke-chyulu-hills-ol-donyo-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "c1e91acd451d180e",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "usgs-ak_approach_to_mendenhall_river_at_melvin_park_near_auke_bay": {
       "status": "verified",
@@ -2111,12 +2126,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "za-tembe-elephant-park-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "038627b60614daec",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "jp-mlit-310497018": {
       "status": "verified",
@@ -2552,12 +2570,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "za-olifants-river-balule-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "64848967ce676dcc",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "nz-122": {
       "status": "verified",
@@ -2948,12 +2969,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "ro-brasov-council-square-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "33fdd5e136361dfd",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-seattle_sdot-us---seattle---3rd-ave-denny-way": {
       "status": "verified",
@@ -3396,12 +3420,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "az-baku-azneft-square-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f764bed713f3c34d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-ladotd_511-us---louisiana---us-190---us-190-at-choctaw-o-neal": {
       "status": "verified",
@@ -3747,12 +3774,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "tw-taichung-gaomei-wetlands-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f421f3d836b28033",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-kita0009": {
       "status": "verified",
@@ -4098,12 +4128,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "tw-taichung-wanggao-nightview-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4636dd8d127bd696",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "jp-mlit-310497007": {
       "status": "verified",
@@ -4382,12 +4415,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "us-usgs-kilauea-live-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "b760ef4de395117c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-min0111": {
       "status": "verified",
@@ -4722,12 +4758,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-01nt87vrcqk": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "be18f380bc3519b8",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-115": {
       "status": "verified",
@@ -4978,12 +5017,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-372yduhx8dq": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ee3952e7c673adcb",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hk-aid01113": {
       "status": "verified",
@@ -5240,12 +5282,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-5ica9fip_ng": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ca053ea642594a2f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-dam-21": {
       "status": "verified",
@@ -5517,12 +5562,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-5hlp34dhcfk": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "aa5cf433e049e40f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "qld-124": {
       "status": "verified",
@@ -5755,12 +5803,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-abjkht5zrf4": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "fa5889e4d2609311",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "jp-mlit-310497010": {
       "status": "verified",
@@ -5992,12 +6043,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-ahfqvpje_yk": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "654c1dc51cffa2f8",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-shi0157": {
       "status": "verified",
@@ -6270,12 +6324,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-j3xhbugwrqc": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "be6e7bb9a74e6cd3",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-266": {
       "status": "verified",
@@ -6518,12 +6575,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-mmebdrfrhya": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "d5ce3de2d6119caf",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-shi0158": {
       "status": "verified",
@@ -6770,12 +6830,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-p0jnz4sebsg": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "7169ecb26c494f9f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-268": {
       "status": "verified",
@@ -6991,12 +7054,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-qkqhuf0o3yw": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "c4541475f7c04179",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "jp-mlit-310497004": {
       "status": "verified",
@@ -7284,12 +7350,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-z37howhigkw": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ee0050b084e3e0ed",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "ee-tln-232": {
       "status": "verified",
@@ -7485,12 +7554,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-bk9vpkisrnq": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "76416348e878e189",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-kita0023": {
       "status": "verified",
@@ -7830,12 +7902,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-bamboo-forest": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "1fcdc23f3e456d27",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-deldot-delaware-us-301-south-of-de-299-split---md-line-weigh-station": {
       "status": "unavailable",
@@ -7978,12 +8053,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-cunyppk7enk": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "6c6988dd66f63001",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "tfl-00001.01426": {
       "status": "verified",
@@ -8147,12 +8225,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-ejaqpcds1cy": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ecbbf808a123f4fb",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-276": {
       "status": "verified",
@@ -8342,12 +8423,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-evmpyqnpwxq": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ebedc26dedc63141",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-kita0027": {
       "status": "verified",
@@ -8561,12 +8645,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-iubbyrwiezo": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4a4994c8bf85d2b7",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-278": {
       "status": "verified",
@@ -8757,12 +8844,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-kfxybm56wpk": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a56ec3b4304cfe8c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-279": {
       "status": "verified",
@@ -8969,12 +9059,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-meqmdnlcpgy": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a2287e89760c527f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "tfl-00001.01437": {
       "status": "verified",
@@ -9190,12 +9283,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-niqh-vfzbs4": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "552643913d1db77a",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "ee-tln-182": {
       "status": "verified",
@@ -9351,12 +9447,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-qz2ghbe3zc0": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "3a427f469252e290",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: We're experiencing technical difficulties.)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "osaka-river-min0053": {
       "status": "verified",
@@ -9570,12 +9669,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-rjqzjpejnc4": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "0439f2fe81470b7c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "us-seattle_sdot-us---seattle---lake-city-way-ne-ne-95th-st": {
       "status": "unavailable",
@@ -9765,12 +9867,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-vr7q44pehrm": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "46ed3e0ec52da2d3",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "hyogo-river-139": {
       "status": "verified",
@@ -65202,12 +65307,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "gb-yorkshire-wakefield-cathedral": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "59347d74b6a53ef7",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-yorkshire-robin-hoods-bay": {
       "status": "verified",
@@ -65242,12 +65350,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-bradford-city": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "3e9801bfd4f0df5d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-12924": {
       "status": "verified",
@@ -65266,12 +65377,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-kwvr-oakworth": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "d2a53509eb7b5f4e",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284907": {
       "status": "verified",
@@ -65285,9 +65399,11 @@
       "status": "verified",
       "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "05f7b61f81083f6e",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-pitlochry": {
       "status": "verified",
@@ -65298,12 +65414,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-york-roc": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f2da79668004eaba",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284908": {
       "status": "verified",
@@ -65349,9 +65468,11 @@
       "status": "verified",
       "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "ffd86d3b4b2a5d93",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-yorkshire-thirsk-market": {
       "status": "verified",
@@ -65362,12 +65483,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-york-sidings": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f356b68faec06281",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-durham-58": {
       "status": "verified",
@@ -65410,12 +65534,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-horton-2": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "8668067229f99ebe",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284924": {
       "status": "verified",
@@ -65426,12 +65553,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-yorkshire-horton-1": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "b373a0fe90cde414",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-durham-49": {
       "status": "verified",
@@ -65458,28 +65588,37 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-ne-northumberland-embleton": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "9d186c271fa86da0",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-ni-rniyc-belfast-lough": {
-      "status": "verified",
-      "browserVerified": true,
+      "status": "external_only",
+      "browserVerified": false,
       "verificationMethod": "browser_embed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "verificationLevel": "player_loaded",
+      "sourceFingerprint": "1f171dae21c1bc6b",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "Embedded player loaded, but active video playback progression was not confirmed",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-ne-newcastle-central": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "8b3738725d4726e9",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-12923": {
       "status": "verified",
@@ -65509,17 +65648,22 @@
       "status": "verified",
       "browserVerified": true,
       "verificationMethod": "browser_embed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
-      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "e37856effe48da8d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": "2026-12-04T16:21:56.906Z",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nw-windermere-low-wood": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "bec20729c452729c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284928": {
       "status": "verified",
@@ -65562,12 +65706,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-nw-crewe-station": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "413823b2e4de90b4",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-108": {
       "status": "verified",
@@ -65578,12 +65725,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-wm-svr-bewdley-south": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "8ea1842d63fb3a54",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284940": {
       "status": "verified",
@@ -65618,20 +65768,26 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-wm-svr-bridgnorth": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "e20c1cfbd0c674aa",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-wm-svr-highley": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "1bded573c295cfcd",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-durham-51": {
       "status": "verified",
@@ -65658,12 +65814,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-london-abbey-road": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "9ae3f5065c2c5fab",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284950": {
       "status": "verified",
@@ -65674,12 +65833,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-banbury": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4b50c573a79f3035",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284951": {
       "status": "verified",
@@ -65690,12 +65852,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-southampton-port": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f54fd5af36fb7b8e",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284952": {
       "status": "verified",
@@ -65722,20 +65887,26 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-solent-calshot": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "fd224c4b82d6568d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-se-oxford-broad-street": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "d4e3f0087d910bb7",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284953": {
       "status": "verified",
@@ -65770,20 +65941,26 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-iow-cowes": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "e97eae177bc2429c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-se-iow-ryde": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "35291695fab377f7",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284955": {
       "status": "verified",
@@ -65834,12 +66011,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-dover-strait": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "685dd085fb228e22",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-10888-cam-1": {
       "status": "verified",
@@ -65850,12 +66030,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-sw-dorset-lyme-regis": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "09f5ac695f570658",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-trafficwales-n14156284958": {
       "status": "verified",
@@ -65866,77 +66049,103 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-sw-dorset-west-bay": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "f58757b7ea6b684f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-dorset-weymouth-harbour": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "03ab054dae38ae86",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-dorset-weymouth-bay": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a8c9da3aad0e87b6",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-devon-dartmouth": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "c2021b19d50e510a",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-devon-dawlish": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "82ed86e43598fb34",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-cornwall-st-ives": {
-      "status": "unavailable",
+      "status": "external_only",
       "browserVerified": false,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "6a0fc291c52df3ba",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": null,
-      "verificationError": "YouTube oEmbed HTTP 401",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube oEmbed HTTP 401 (embedding disabled by owner)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-somerset-blue-anchor": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ba25081d56c531cc",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-cornwall-port-isaac": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "fb18335e16ad952c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-sw-cornwall-polzeath": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "67f3679f3c3693d6",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-10888-cam-2": {
       "status": "verified",
@@ -65955,20 +66164,26 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-wales-skomer-puffins": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4637828a0f78500a",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-wales-tenby-harbour": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a88d8c8053c431f5",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-12918": {
       "status": "verified",
@@ -65979,12 +66194,15 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-wales-porthcawl-rnli": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "6fc061905c59fa95",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-nycc-12920": {
       "status": "verified",
@@ -65995,148 +66213,213 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-scotland-fort-william": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a1661602189ec64f",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-greenock-clyde": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "893d3a5da89e982c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-stornoway-braighe": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "148d5cc74cea6ae9",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-se-bluebell-sheffield-park": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "851c2b62fb478a03",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-linlithgow-canal": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "edb84158ca24d617",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-eyorks-bridlington-bay": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "61a74d8b1bfa537c",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: This live event will begin in a few moments.)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-yorkshire-wakefield-nestbox": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "a1c133eb3c0642bc",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-loch-ness": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "b9d86fd045ee0a7b",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-scotland-rspb-loch-leven": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "ce1f7cc1bef7f0f6",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-wales-aberaeron-harbour": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "3092bd1a9fe02602",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-wales-ffestiniog-porthmadog": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "fa8f9604bce77b0d",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-em-rutland-manton-closeup": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "56493cb6d16d1b08",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-wales-aberystwyth-vor": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "7c9cbd98e6a9f646",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-ee-nene-valley-wansford": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "4671a7927e4e78a3",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-em-rutland-manton-wide": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "74bb6b65893e2386",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-syorks-peak-barnowl": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "46718fecb6286cf1",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-syorks-peak-multiview": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "7c89de315f3d6f99",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     },
     "gb-em-peak-meadowview": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "14e0f0abccf1f5ea",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
+    },
+    "gb-syorks-sheffield-wincobank": {
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "72a489a0c43dde85",
+      "lastVerifiedAt": "2026-12-04T16:21:56.906Z",
+      "lastSuccessAt": null,
+      "verificationError": "YouTube IFrame API disabled third-party embed (error 150)",
+      "nextCheckAfter": "2026-12-05T16:21:56.906Z"
     }
   }
 }
