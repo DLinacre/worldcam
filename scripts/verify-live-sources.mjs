@@ -275,6 +275,28 @@ async function main() {
     console.log(`[verify] Full catalog mode: testing all ${targets.length} cameras (concurrency=${CONCURRENCY})...`);
   }
 
+  // Interleave cameras round-robin across hostnames so global workers never convoy behind one host's 10-slot cap
+  const bucketsByHost = new Map();
+  for (const cam of targets) {
+    let host = 'default';
+    try {
+      host = new URL(cam.playbackUrl || cam.sourceUrl).hostname;
+    } catch {}
+    if (!bucketsByHost.has(host)) bucketsByHost.set(host, []);
+    bucketsByHost.get(host).push(cam);
+  }
+  const interleaved = [];
+  let remainingTargets = targets.length;
+  while (remainingTargets > 0) {
+    for (const bucket of bucketsByHost.values()) {
+      if (bucket.length > 0) {
+        interleaved.push(bucket.shift());
+        remainingTargets -= 1;
+      }
+    }
+  }
+  targets = interleaved;
+
   const { server, url: harnessUrl } = await startHarnessServer();
   const browser = await chromium.launch({
     headless: true,

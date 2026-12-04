@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ExternalLink, Globe2, Heart, Play } from 'lucide-react';
+import { ExternalLink, Globe2, Heart, Play, ShieldCheck } from 'lucide-react';
 import type { CameraProvider, CameraRecord } from '@/lib/types';
 import { CATEGORY_LABELS, countryFlagEmoji, PLAYBACK_LABELS } from '@/lib/catalog';
 
@@ -77,19 +77,30 @@ export function CameraListView({
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                      cam.status === 'unavailable'
-                        ? 'bg-rose-500/15 text-rose-400'
-                        : cam.status === 'external_only'
-                        ? 'bg-slate-500/15 text-slate-400'
-                        : cam.playbackType === 'image'
-                        ? 'bg-sky-500/15 text-sky-500 dark:text-sky-300'
-                        : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
-                    }`}
-                  >
-                    {PLAYBACK_LABELS[cam.playbackType]}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        cam.status === 'unavailable'
+                          ? 'bg-rose-500/15 text-rose-400'
+                          : cam.status === 'external_only'
+                          ? 'bg-slate-500/15 text-slate-400'
+                          : cam.playbackType === 'image'
+                          ? 'bg-sky-500/15 text-sky-500 dark:text-sky-300'
+                          : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                      }`}
+                    >
+                      {PLAYBACK_LABELS[cam.playbackType]}
+                    </span>
+                    {cam.browserVerified && (
+                      <span
+                        title="Empirically verified in headless Chromium"
+                        className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-300"
+                      >
+                        <ShieldCheck className="h-3 w-3" />
+                        Verified
+                      </span>
+                    )}
+                  </div>
 
                   <button
                     type="button"

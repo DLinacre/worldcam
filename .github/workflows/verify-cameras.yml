@@ -6,7 +6,7 @@ on:
       commit_results:
         description: 'Commit empirical browser verification results & rebuilt catalog back to branch'
         required: false
-        default: false
+        default: true
         type: boolean
       sample_per_provider:
         description: 'Cameras per provider to verify (0 = full catalog)'
@@ -27,12 +27,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
       - name: Setup Node.js 26
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '26.x'
           cache: 'npm'
@@ -56,8 +56,8 @@ jobs:
           npm run catalog:build
           node scripts/build-catalog.mjs --validate-only
 
-      - name: Commit updated verification results on manual dispatch or branch audit
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_results != false }}
+      - name: Commit updated verification results on manual dispatch
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_results != 'false' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -68,8 +68,9 @@ jobs:
           fi
 
       - name: Upload browser verification report artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-camera-verification-report
           path: provider-verification.json
+          if-no-files-found: ignore
