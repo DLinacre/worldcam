@@ -19,15 +19,18 @@ import {
   DEFAULT_FILTERS,
   detectActivePreset,
   filterCameras,
+  isDirectlyPlayable,
 } from '@/lib/catalog';
 import { GAZETTEER_PLACES, type GazetteerPlace } from '@/lib/gazetteer';
 import {
   clearRecentlyViewed,
   loadFavourites,
   loadRecentlyViewed,
+  loadRegionPreference,
   loadSpinPreference,
   loadThemePreference,
   recordRecentlyViewed,
+  saveRegionPreference,
   saveSpinPreference,
   saveThemePreference,
   toggleFavouriteId,
@@ -72,7 +75,9 @@ export function WorldCamApp({
   const [catalogLoading, setCatalogLoading] = useState<boolean>(!initialCameras);
   const [catalogError, setCatalogError] = useState<string | null>(null);
 
-  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<FilterState>(
+    () => buildPresetState('barnsley').filters
+  );
   const [activeView, setActiveView] = useState<ActiveViewMode>('globe');
   const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
   const [showCoverageModal, setShowCoverageModal] = useState(false);
@@ -103,7 +108,10 @@ export function WorldCamApp({
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
-  // Hydrate URL query parameters for shareable regional deep-links (?preset=barnsley, ?region=..., etc.)
+  // Hydrate initial region focus:
+  // 1) Explicit URL query params (?preset=..., ?country=..., etc.)
+  // 2) User's saved region preference in localStorage (never overwritten on reopen)
+  // 3) Brand-new user default: Barnsley (50 km radius, nearest-first)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const sp = new URLSearchParams(window.location.search);
@@ -127,19 +135,48 @@ export function WorldCamApp({
 
     if (country || nation || region || subregion || radius || delivery || q) {
       queueMicrotask(() => {
-        setFilters((prev) => ({
-          ...prev,
-          query: q ?? prev.query,
-          countryCode: country ?? (nation || region || subregion ? 'GB' : prev.countryCode),
-          ukNation: (nation as UkNation) ?? prev.ukNation ?? 'all',
-          ukRegion: region ?? prev.ukRegion ?? 'all',
-          ukSubRegion: subregion ?? prev.ukSubRegion ?? 'all',
-          radiusKm: radius && Number.isFinite(Number(radius)) ? Number(radius) : prev.radiusKm,
-          sortByNearest: Boolean(radius) || prev.sortByNearest,
-          deliveryMode: (delivery as StreamDeliveryFilter) ?? prev.deliveryMode ?? 'all',
-        }));
+        setFilters({
+          ...DEFAULT_FILTERS,
+          query: q ?? '',
+          countryCode: country ?? (nation || region || subregion ? 'GB' : 'all'),
+          ukNation: (nation as UkNation) ?? 'all',
+          ukRegion: region ?? 'all',
+          ukSubRegion: subregion ?? 'all',
+          radiusKm: radius && Number.isFinite(Number(radius)) ? Number(radius) : null,
+          sortByNearest: Boolean(radius),
+          deliveryMode: (delivery as StreamDeliveryFilter) ?? 'all',
+        });
       });
+      return;
     }
+
+    const saved = loadRegionPreference();
+    if (saved) {
+      if (saved.preset !== 'custom' && VALID_PRESETS.has(saved.preset)) {
+        const built = buildPresetState(saved.preset);
+        queueMicrotask(() => {
+          setFilters(built.filters);
+          setFlyToTarget({ ...built.flyTo, nonce: Date.now() });
+        });
+        return;
+      }
+      if (saved.filters) {
+        queueMicrotask(() => {
+          setFilters({
+            ...DEFAULT_FILTERS,
+            ...saved.filters,
+          });
+        });
+        return;
+      }
+    }
+
+    // First-use default: Barnsley (50 km, nearest-first)
+    const firstUse = buildPresetState('barnsley');
+    queueMicrotask(() => {
+      setFilters(firstUse.filters);
+      setFlyToTarget({ ...firstUse.flyTo, nonce: Date.now() });
+    });
   }, []);
 
   // Load camera catalog JSON if not pre-supplied (e.g. unit tests pass initialCameras directly)
@@ -212,7 +249,76 @@ export function WorldCamApp({
     [allCameras, filters, providersById]
   );
 
+  const { activePlayableCount, activeExternalCount } = useMemo(() => {
+    let playable = 0;
+    let external = 0;
+    for (const cam of filteredCameras) {
+      if (isDirectlyPlayable(cam)) {
+        playable++;
+      } else if (cam.playbackType === 'external' || cam.status === 'external_only') {
+        external++;
+      }
+    }
+    return { activePlayableCount: playable, activeExternalCount: external };
+  }, [filteredCameras]);
+
+  // Global search autocomplete prioritizes active regional matches, then includes global hits
+  const quickCameraMatches = useMemo(() => {
+    const q = filters.query.trim();
+    if (!q) return filteredCameras.slice(0, 8);
+    const localHits = filteredCameras.slice(0, 6);
+    if (localHits.length >= 6) return localHits;
+    const seen = new Set(localHits.map((c) => c.id));
+    const globalHits = filterCameras(
+      allCameras,
+      { ...DEFAULT_FILTERS, query: q },
+      providersById
+    );
+    const combined = [...localHits];
+    for (const cam of globalHits) {
+      if (!seen.has(cam.id)) {
+        combined.push(cam);
+        seen.add(cam.id);
+        if (combined.length >= 8) break;
+      }
+    }
+    return combined;
+  }, [allCameras, filteredCameras, filters.query, providersById]);
+
   const activePreset = useMemo(() => detectActivePreset(filters), [filters]);
+
+  const handleUpdateFilters = useCallback(
+    (next: FilterState) => {
+      setFilters(next);
+      const detected = detectActivePreset(next);
+      if (detected) {
+        saveRegionPreference({
+          preset: detected,
+        });
+      } else {
+        const persistedFilters: Partial<FilterState> = {
+          continent: next.continent,
+          countryCode: next.countryCode,
+          ukNation: next.ukNation,
+          ukRegion: next.ukRegion,
+          ukSubRegion: next.ukSubRegion,
+          city: next.city,
+          category: next.category,
+          playbackType: next.playbackType,
+          deliveryMode: next.deliveryMode,
+          providerId: next.providerId,
+          onlyPlayable: next.onlyPlayable,
+          radiusKm: next.radiusKm,
+          sortByNearest: next.sortByNearest,
+        };
+        saveRegionPreference({
+          preset: 'custom',
+          filters: persistedFilters,
+        });
+      }
+    },
+    []
+  );
 
   const selectedIndex = useMemo(
     () =>
@@ -239,6 +345,9 @@ export function WorldCamApp({
       setFlyToTarget({
         ...built.flyTo,
         nonce: Date.now(),
+      });
+      saveRegionPreference({
+        preset,
       });
       syncUrlParams({
         preset: preset === 'world' ? null : preset,
@@ -458,11 +567,13 @@ export function WorldCamApp({
         summary={summary}
         query={filters.query}
         onQueryChange={(q) => setFilters((prev) => ({ ...prev, query: q }))}
-        quickCameraMatches={filteredCameras}
+        quickCameraMatches={quickCameraMatches}
         onSelectCamera={handleSelectCamera}
         onFlyToPlace={handleFlyToPlace}
         activePreset={activePreset}
         onSelectPreset={handleSelectPreset}
+        activePlayableCount={activePlayableCount}
+        activeExternalCount={activeExternalCount}
         usingCustomLocation={usingCustomLocation}
         locationStatusMessage={locationStatusMessage}
         onRequestMyLocation={handleRequestMyLocation}
@@ -487,7 +598,7 @@ export function WorldCamApp({
             providers={providers}
             summary={summary}
             filters={filters}
-            onChangeFilters={setFilters}
+            onChangeFilters={handleUpdateFilters}
             favourites={favourites}
             recentEntries={recentEntries}
             onToggleFavourite={handleToggleFavourite}
@@ -540,6 +651,7 @@ export function WorldCamApp({
           ) : (
             <LiveWallView
               cameras={filteredCameras}
+              allCameras={allCameras}
               favourites={favourites}
               isOnline={isOnline}
               onSelectCamera={handleSelectCamera}
@@ -582,7 +694,7 @@ export function WorldCamApp({
                   providers={providers}
                   summary={summary}
                   filters={filters}
-                  onChangeFilters={setFilters}
+                  onChangeFilters={handleUpdateFilters}
                   favourites={favourites}
                   recentEntries={recentEntries}
                   onToggleFavourite={handleToggleFavourite}
@@ -615,6 +727,8 @@ export function WorldCamApp({
           onNext={handleNextCamera}
           onToggleFavourite={handleToggleFavourite}
           onFlyToCamera={handleFlyToCamera}
+          allCameras={allCameras}
+          onSelectCamera={handleSelectCamera}
         />
       )}
 
@@ -626,14 +740,16 @@ export function WorldCamApp({
           generatedAt={generatedAt}
           onClose={() => setShowCoverageModal(false)}
           onSelectCountry={(code) => {
-            setFilters((prev) => ({
-              ...prev,
+            handleUpdateFilters({
+              ...filters,
               countryCode: code,
               ukNation: 'all',
               ukRegion: 'all',
               ukSubRegion: 'all',
               city: 'all',
-            }));
+              radiusKm: null,
+              sortByNearest: false,
+            });
             setActiveView('globe');
             handleFlyToCountry(code);
           }}

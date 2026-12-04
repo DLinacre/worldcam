@@ -230,9 +230,10 @@ export function GlobeView({
         container: containerRef.current,
         style: theme === 'dark' ? DARK_STYLE_URL : LIGHT_STYLE_URL,
         center: [BARNSLEY_CENTER.lon, BARNSLEY_CENTER.lat],
-        zoom: 7.5,
+        zoom: 9.6,
         minZoom: 1.1,
         maxZoom: 18,
+        maxTileCacheSize: 96,
         attributionControl: false,
       });
     } catch (err) {
@@ -302,6 +303,7 @@ export function GlobeView({
     });
 
     map.on('mousemove', 'camera-points', (e) => {
+      if (window.matchMedia?.('(pointer: coarse)').matches) return;
       map.getCanvas().style.cursor = 'pointer';
       const f = e.features?.[0];
       if (!f?.properties) return;
@@ -336,7 +338,17 @@ export function GlobeView({
     map.on('touchend', onEndInteract);
     map.on('dragend', onEndInteract);
 
+    // Keep WebGL canvas smoothly synced on mobile orientation & drawer layout changes
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        map.resize();
+      });
+      resizeObserver.observe(containerRef.current);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       map.remove();
       mapRef.current = null;
     };

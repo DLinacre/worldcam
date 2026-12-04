@@ -12,7 +12,7 @@ describe('Keyless Public REST API Routes (/api/health, /api/cameras, /api/provid
 
     const body = await res.json();
     expect(body.status).toBe('ok');
-    expect(body.version).toBe('2.1.0');
+    expect(body.version).toBe('2.2.0');
     expect(body.requiresApiKey).toBe(false);
     expect(body.freeForever).toBeUndefined();
     expect(body.summary.totalInPagePlayable).toBe(
@@ -20,6 +20,11 @@ describe('Keyless Public REST API Routes (/api/health, /api/cameras, /api/provid
         body.summary.refreshingClipCameras +
         body.summary.periodicSnapshotCameras
     );
+    expect(
+      (body.summary.autoRefreshingClipCameras ?? 0) +
+        (body.summary.loopingClipCameras ?? 0)
+    ).toBe(body.summary.refreshingClipCameras);
+    expect(body.summary.verificationBreakdown).toBeTruthy();
     expect(body.summary.ukCoverage).toBeTruthy();
     expect(body.summary.ukCoverage.nations).toHaveLength(4);
     expect(body.summary.ukCoverage.englishRegions).toHaveLength(9);

@@ -1,6 +1,6 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CameraViewerModal } from '@/components/CameraViewerModal';
 import { SidebarExplorer } from '@/components/SidebarExplorer';
 import { DEFAULT_FILTERS } from '@/lib/catalog';
@@ -78,6 +78,7 @@ const TFL_CLIP_CAMERA: CameraRecord = {
   sourceUrl: 'https://tfl.gov.uk/traffic/status/',
   playbackUrl: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.mp4',
   playbackType: 'mp4',
+  refreshSeconds: 300,
   status: 'verified',
   verifiedAt: '2026-12-04T10:00:00Z',
 };
@@ -130,6 +131,10 @@ const MOCK_SUMMARY: CoverageSummary = {
 };
 
 describe('CameraViewerModal & Sidebar Honest States', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    delete (window as Window & { YT?: unknown }).YT;
+  });
   it('never pretends live feeds work when offline', () => {
     render(
       <CameraViewerModal
@@ -232,6 +237,130 @@ describe('CameraViewerModal & Sidebar Honest States', () => {
 
     expect(screen.getByTestId('modal-delivery-badge')).toHaveTextContent('REFRESHING VIDEO CLIP');
     expect(screen.getByText(/from Barnsley/i)).toBeInTheDocument();
+  });
+
+  it('labels non-refreshing MP4 clips truthfully as LOOPING VIDEO CLIP and refreshes timed MP4 clips with cache-busting', () => {
+    vi.useFakeTimers();
+    const loopingCam: CameraRecord = {
+      ...TFL_CLIP_CAMERA,
+      id: 'de-hessen-loop',
+      refreshSeconds: undefined,
+    };
+
+    const { unmount } = render(
+      <CameraViewerModal
+        camera={loopingCam}
+        provider={MOCK_PROVIDER}
+        isOnline={true}
+        isFavourite={false}
+        hasPrev={false}
+        hasNext={false}
+        onClose={() => {}}
+        onPrev={() => {}}
+        onNext={() => {}}
+        onToggleFavourite={() => {}}
+        onFlyToCamera={() => {}}
+      />
+    );
+    expect(screen.getByTestId('modal-delivery-badge')).toHaveTextContent('LOOPING VIDEO CLIP');
+    expect(screen.getByTestId('manual-refresh-btn')).toHaveTextContent('Reload Clip');
+    unmount();
+
+    // Timed MP4 clip (refreshSeconds: 300) reloads with cache-busted _wc_t param after countdown
+    const { container } = render(
+      <CameraViewerModal
+        camera={{ ...TFL_CLIP_CAMERA, refreshSeconds: 10 }}
+        provider={MOCK_PROVIDER}
+        isOnline={true}
+        isFavourite={false}
+        hasPrev={false}
+        hasNext={false}
+        onClose={() => {}}
+        onPrev={() => {}}
+        onNext={() => {}}
+        onToggleFavourite={() => {}}
+        onFlyToCamera={() => {}}
+      />
+    );
+
+    const video = container.querySelector('video')!;
+    expect(video).toBeTruthy();
+    expect(video.src).toBe('https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.mp4');
+
+    // Simulate initial clip loaded
+    fireEvent.loadedData(video);
+
+    // Advance 10 seconds -> automatic cache-busted MP4 reload
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(video.src).toContain('_wc_t=');
+  });
+
+  it('handles YouTube IFrame Player API errors (embed disabled / video unavailable) honestly with fallback alternatives', async () => {
+    let capturedOnError: ((e: { data: number }) => void) | undefined;
+
+    (window as unknown as { YT: unknown }).YT = {
+      PlayerState: {
+        UNSTARTED: -1,
+        ENDED: 0,
+        PLAYING: 1,
+        PAUSED: 2,
+        BUFFERING: 3,
+        CUED: 5,
+      },
+      Player: class MockYTPlayer {
+        constructor(
+          _el: HTMLElement | string,
+          opts: { events?: { onError?: (e: { data: number }) => void } }
+        ) {
+          capturedOnError = opts.events?.onError;
+        }
+        destroy() {}
+        mute() {}
+        unMute() {}
+        playVideo() {}
+        getIframe() {
+          return null;
+        }
+      },
+    };
+
+    render(
+      <CameraViewerModal
+        camera={{
+          ...WAKEFIELD_CAMERA,
+          verificationMethod: 'youtube_iframe_api',
+          verificationLevel: 'continuous_live_verified',
+        }}
+        provider={MOCK_PROVIDER}
+        isOnline={true}
+        isFavourite={false}
+        hasPrev={false}
+        hasNext={false}
+        onClose={() => {}}
+        onPrev={() => {}}
+        onNext={() => {}}
+        onToggleFavourite={() => {}}
+        onFlyToCamera={() => {}}
+        allCameras={[WAKEFIELD_CAMERA, TFL_CLIP_CAMERA]}
+        onSelectCamera={() => {}}
+      />
+    );
+
+    // Wait microtask for loadYouTubeIframeApi().then(...)
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(capturedOnError).toBeTypeOf('function');
+
+    act(() => {
+      capturedOnError!({ data: 150 });
+    });
+
+    expect(screen.getByTestId('viewer-error-state')).toBeInTheDocument();
+    expect(screen.getByText(/disabled third-party embedded playback/i)).toBeInTheDocument();
+    expect(screen.getByText('Westminster Bridge JamCam')).toBeInTheDocument();
   });
 
   it('shows honest empty-state card with nearest verified playable alternatives when 0 cameras match', () => {

@@ -37,9 +37,29 @@ export type VerificationMethodType =
   | 'browser_hls'
   | 'browser_mjpeg'
   | 'browser_embed'
+  | 'youtube_iframe_api'
   | 'youtube_oembed'
   | 'dynamic_api'
   | 'not_applicable';
+
+export type VerificationLevel =
+  | 'continuous_live_verified'
+  | 'playback_verified'
+  | 'player_loaded'
+  | 'embed_permitted'
+  | 'thumbnail_verified'
+  | 'metadata_verified'
+  | 'unverified';
+
+export interface VerificationBreakdown {
+  continuousLiveVerified: number;
+  playbackVerified: number;
+  playerLoadedOnly: number;
+  embedPermittedOnly: number;
+  thumbnailVerifiedOnly: number;
+  metadataVerifiedOnly: number;
+  unverified: number;
+}
 
 export type StreamDeliveryFilter = 'all' | 'live_video' | 'refreshing_clip' | 'snapshot';
 
@@ -92,6 +112,8 @@ export interface CameraRecord {
   lastSuccessAt?: string | null;
   browserVerified?: boolean;
   verificationMethod?: VerificationMethodType;
+  verificationLevel?: VerificationLevel;
+  sourceFingerprint?: string;
   verificationError?: string | null;
   nextCheckAfter?: string;
   featured?: boolean;
@@ -162,11 +184,14 @@ export interface CoverageSummary {
   dynamicLiveFeeds: number;
   liveVideoCameras: number;
   refreshingClipCameras: number;
+  autoRefreshingClipCameras?: number;
+  loopingClipCameras?: number;
   periodicSnapshotCameras: number;
   staticSnapshotCameras: number;
   dynamicSnapshotCameras: number;
   externalLinkOnlyCameras: number;
   knownUnavailableCameras: number;
+  verificationBreakdown?: VerificationBreakdown;
   supportedCountriesCount: number;
   supportedContinentsCount: number;
   verifiedProvidersCount: number;

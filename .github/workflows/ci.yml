@@ -9,14 +9,15 @@ on:
     branches:
       - main
 
+# Least-privilege read-only token for all CI build, unit, E2E, and verification checks
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify-and-build:
     name: Typecheck, Lint, Clean-Clone Catalog Build, Unit Tests, Next Build & E2E
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -57,23 +58,14 @@ jobs:
       - name: Run Playwright Desktop & Android E2E suite
         run: npm run test:e2e
 
-      - name: Empirical Chromium verification of any newly added UK feeds
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/arena/')
-        run: |
-          node scripts/verify-live-sources.mjs --country=GB --unverified-only --concurrency=10 --min-live-ratio=0.70 --write --json-out uk-new-verification.json
-          if ! git diff --quiet data/upstream/verification-results.json; then
-            npm run catalog:build
-            node scripts/build-catalog.mjs --validate-only
-            npm test
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/upstream/verification-results.json public/data/catalog.json
-            git commit -m "chore(catalog): record empirical Chromium verification for UK feeds"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-
       - name: Stratified real-browser verification across all camera providers
-        run: node scripts/verify-live-sources.mjs --sample=3 --min-live-ratio=0.55 --json-out provider-verification.json
+        run: |
+          node scripts/verify-live-sources.mjs \
+            --sample=3 \
+            --min-live-ratio=0.55 \
+            --json-out provider-verification.json \
+            --markdown-out provider-verification.md
+          cat provider-verification.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload live provider verification artifact
         uses: actions/upload-artifact@v7
@@ -82,5 +74,5 @@ jobs:
           name: provider-verification-report
           path: |
             provider-verification.json
-            uk-new-verification.json
+            provider-verification.md
           if-no-files-found: ignore

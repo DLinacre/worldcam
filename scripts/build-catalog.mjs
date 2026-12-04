@@ -216,12 +216,17 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+function computeSourceFingerprint(cam) {
+  const raw = `${cam.playbackType}|${cam.playbackUrl || ''}|${cam.fallbackUrl || ''}|${cam.sourceUrl || ''}`;
+  return crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16);
+}
+
 function inferVerificationMethod(cam) {
   if (cam.status === 'external_only' || cam.status === 'unavailable') return 'not_applicable';
   if (cam.status === 'dynamic') return 'dynamic_api';
   if (cam.playbackType === 'embed') {
     return String(cam.playbackUrl || '').includes('youtube')
-      ? 'youtube_oembed'
+      ? 'youtube_iframe_api'
       : 'browser_embed';
   }
   if (cam.playbackType === 'hls') return 'browser_hls';
@@ -230,12 +235,35 @@ function inferVerificationMethod(cam) {
   return 'browser_img';
 }
 
+function inferVerificationLevel(cam) {
+  if (cam.status === 'unavailable') return 'unverified';
+  if (cam.status === 'external_only' || cam.playbackType === 'external') return 'metadata_verified';
+  if (!cam.browserVerified) {
+    return 'metadata_verified';
+  }
+  if (cam.verificationMethod === 'youtube_oembed') {
+    return 'thumbnail_verified';
+  }
+  if (cam.playbackType === 'hls' || cam.playbackType === 'mjpeg') {
+    return 'continuous_live_verified';
+  }
+  if (cam.playbackType === 'embed') {
+    return cam.verificationMethod === 'youtube_iframe_api' || cam.verificationMethod === 'browser_embed'
+      ? 'continuous_live_verified'
+      : 'thumbnail_verified';
+  }
+  return 'playback_verified';
+}
+
 function isLiveVideoPlayback(pt) {
   return pt === 'hls' || pt === 'mjpeg' || pt === 'embed';
 }
 
-function isRefreshingClipPlayback(pt) {
-  return pt === 'mp4';
+function isContinuousLiveCamera(cam) {
+  const playable =
+    (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
+  if (!playable || !isLiveVideoPlayback(cam.playbackType)) return false;
+  return cam.verificationLevel === 'continuous_live_verified';
 }
 
 function makeUkRegionBucket(name) {
@@ -266,10 +294,22 @@ function computeSummary(cameras, providers) {
   let dynamicLiveFeeds = 0;
   let liveVideoCameras = 0;
   let refreshingClipCameras = 0;
+  let autoRefreshingClipCameras = 0;
+  let loopingClipCameras = 0;
   let staticSnapshotCameras = 0;
   let dynamicSnapshotCameras = 0;
   let externalLinkOnlyCameras = 0;
   let knownUnavailableCameras = 0;
+
+  const verificationBreakdown = {
+    continuousLiveVerified: 0,
+    playbackVerified: 0,
+    playerLoadedOnly: 0,
+    embedPermittedOnly: 0,
+    thumbnailVerifiedOnly: 0,
+    metadataVerifiedOnly: 0,
+    unverified: 0,
+  };
 
   const playbackTypeCounts = { hls: 0, mjpeg: 0, mp4: 0, image: 0, embed: 0, external: 0 };
   const categoryCounts = {
@@ -333,9 +373,18 @@ function computeSummary(cameras, providers) {
   for (const cam of cameras) {
     const playable =
       (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
-    const liveVideo = playable && isLiveVideoPlayback(cam.playbackType);
-    const refreshingClip = playable && isRefreshingClipPlayback(cam.playbackType);
+    const liveVideo = isContinuousLiveCamera(cam);
     const snapshot = playable && cam.playbackType === 'image';
+    const refreshingClip = playable && !liveVideo && !snapshot;
+
+    const vLevel = cam.verificationLevel || inferVerificationLevel(cam);
+    if (vLevel === 'continuous_live_verified') verificationBreakdown.continuousLiveVerified++;
+    else if (vLevel === 'playback_verified') verificationBreakdown.playbackVerified++;
+    else if (vLevel === 'player_loaded') verificationBreakdown.playerLoadedOnly++;
+    else if (vLevel === 'embed_permitted') verificationBreakdown.embedPermittedOnly++;
+    else if (vLevel === 'thumbnail_verified') verificationBreakdown.thumbnailVerifiedOnly++;
+    else if (vLevel === 'metadata_verified') verificationBreakdown.metadataVerifiedOnly++;
+    else verificationBreakdown.unverified++;
 
     if (cam.status === 'verified') verifiedPlayableFeeds++;
     else if (cam.status === 'dynamic') dynamicLiveFeeds++;
@@ -343,8 +392,14 @@ function computeSummary(cameras, providers) {
     else knownUnavailableCameras++;
 
     if (liveVideo) liveVideoCameras++;
-    else if (refreshingClip) refreshingClipCameras++;
-    else if (snapshot) {
+    else if (refreshingClip) {
+      refreshingClipCameras++;
+      if (cam.playbackType === 'mp4' && typeof cam.refreshSeconds === 'number' && cam.refreshSeconds > 0) {
+        autoRefreshingClipCameras++;
+      } else {
+        loopingClipCameras++;
+      }
+    } else if (snapshot) {
       if (cam.status === 'dynamic') dynamicSnapshotCameras++;
       else staticSnapshotCameras++;
     }
@@ -429,11 +484,14 @@ function computeSummary(cameras, providers) {
     dynamicLiveFeeds,
     liveVideoCameras,
     refreshingClipCameras,
+    autoRefreshingClipCameras,
+    loopingClipCameras,
     periodicSnapshotCameras: staticSnapshotCameras + dynamicSnapshotCameras,
     staticSnapshotCameras,
     dynamicSnapshotCameras,
     externalLinkOnlyCameras,
     knownUnavailableCameras,
+    verificationBreakdown,
     supportedCountriesCount: countryMap.size,
     supportedContinentsCount: continentMap.size,
     verifiedProvidersCount: providers.length,
@@ -594,6 +652,8 @@ async function main() {
         : {}),
       ...(raw.tags?.length ? { tags: Array.from(new Set(raw.tags)) } : {}),
     };
+    cam.sourceFingerprint = computeSourceFingerprint(cam);
+    cam.verificationLevel = raw.verificationLevel || inferVerificationLevel(cam);
 
     cameras.push(cam);
   }
@@ -1433,9 +1493,22 @@ async function main() {
     const verData = JSON.parse(fs.readFileSync(verificationFile, 'utf8'));
     const byId = new Map(Object.entries(verData.results || {}));
     let applied = 0;
+    let skippedModified = 0;
     for (const cam of cameras) {
       const rec = byId.get(cam.id);
-      if (!rec) continue;
+      if (!rec) {
+        cam.verificationLevel = inferVerificationLevel(cam);
+        continue;
+      }
+
+      // If camera URL or playbackType was modified since last verification, force fresh verification
+      if (rec.sourceFingerprint && rec.sourceFingerprint !== cam.sourceFingerprint) {
+        skippedModified++;
+        cam.browserVerified = false;
+        cam.verificationLevel = inferVerificationLevel(cam);
+        continue;
+      }
+
       applied++;
       if (rec.status) cam.status = rec.status === 'live' ? 'verified' : rec.status;
       if (rec.lastVerifiedAt) {
@@ -1445,6 +1518,37 @@ async function main() {
       if (rec.lastSuccessAt !== undefined) cam.lastSuccessAt = rec.lastSuccessAt;
       if (rec.browserVerified !== undefined) cam.browserVerified = rec.browserVerified;
       if (rec.verificationMethod) cam.verificationMethod = rec.verificationMethod;
+
+      // Never treat legacy youtube_oembed or generic browser_embed without explicit 2.2 verificationLevel
+      // as conclusive continuous live video playback: mark browserVerified=false so 2.2 verifier re-tests it
+      if (
+        cam.playbackType === 'embed' &&
+        !rec.verificationLevel &&
+        (cam.verificationMethod === 'youtube_oembed' || cam.verificationMethod === 'browser_embed')
+      ) {
+        cam.browserVerified = false;
+        cam.verificationLevel =
+          cam.verificationMethod === 'youtube_oembed' ? 'thumbnail_verified' : 'player_loaded';
+      } else if (rec.verificationLevel) {
+        cam.verificationLevel = rec.verificationLevel;
+        // If 2.2 verifier established that an embed cannot be conclusively played in-page
+        // (e.g. player_loaded / embed_permitted / thumbnail_verified) while source page is live,
+        // convert honestly to external_only rather than claiming verified in-page playback
+        if (
+          cam.playbackType === 'embed' &&
+          cam.status === 'verified' &&
+          rec.verificationLevel !== 'continuous_live_verified' &&
+          rec.verificationLevel !== 'playback_verified'
+        ) {
+          cam.status = 'external_only';
+          cam.playbackType = 'external';
+          cam.playbackUrl = cam.sourceUrl;
+          cam.browserVerified = false;
+        }
+      } else {
+        cam.verificationLevel = inferVerificationLevel(cam);
+      }
+
       if (rec.verificationError) {
         cam.verificationError = rec.verificationError;
         if (cam.status === 'unavailable' && !cam.note) cam.note = rec.verificationError;
@@ -1454,9 +1558,21 @@ async function main() {
       if (rec.nextCheckAfter) cam.nextCheckAfter = rec.nextCheckAfter;
       if (cam.status === 'unavailable') {
         cam.browserVerified = false;
+        cam.verificationLevel = 'unverified';
+      } else if (cam.status === 'external_only') {
+        cam.browserVerified = false;
+        if (
+          cam.verificationLevel === 'continuous_live_verified' ||
+          cam.verificationLevel === 'playback_verified' ||
+          cam.verificationLevel === 'unverified'
+        ) {
+          cam.verificationLevel = 'metadata_verified';
+        }
       }
     }
-    console.log(`[verification] Applied ${applied} empirical verification records from verification-results.json`);
+    console.log(
+      `[verification] Applied ${applied} empirical verification records (${skippedModified} modified feeds queued for fresh check)`
+    );
   }
 
   if (cameras.length < MIN_CAMERAS) {
@@ -1468,7 +1584,7 @@ async function main() {
   const summary = computeSummary(cameras, providers);
 
   const catalog = {
-    version: '2.1.0',
+    version: '2.2.0',
     generatedAt: BUILD_TIMESTAMP,
     provenance: {
       schemaVersion: lock.schemaVersion,

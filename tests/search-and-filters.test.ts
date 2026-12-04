@@ -29,7 +29,9 @@ const SAMPLE_CAMERAS: CameraRecord[] = [
     sourceUrl: 'https://tfl.gov.uk/traffic/status/',
     playbackUrl: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.mp4',
     playbackType: 'mp4',
+    refreshSeconds: 300,
     status: 'verified',
+    verificationLevel: 'playback_verified',
     verifiedAt: '2026-12-04T10:00:00Z',
     featured: true,
   },
@@ -50,6 +52,8 @@ const SAMPLE_CAMERAS: CameraRecord[] = [
     playbackUrl: 'https://www.youtube-nocookie.com/embed/y2wUAK1yvQE',
     playbackType: 'embed',
     status: 'verified',
+    verificationMethod: 'youtube_iframe_api',
+    verificationLevel: 'continuous_live_verified',
     verifiedAt: '2026-12-04T10:00:00Z',
   },
   {
@@ -85,6 +89,8 @@ const SAMPLE_CAMERAS: CameraRecord[] = [
     playbackUrl: 'https://www.youtube-nocookie.com/embed/MMeBDRfRHyA',
     playbackType: 'embed',
     status: 'verified',
+    verificationMethod: 'youtube_iframe_api',
+    verificationLevel: 'continuous_live_verified',
     verifiedAt: '2026-12-04T10:00:00Z',
   },
 ];
@@ -133,9 +139,19 @@ describe('Search, UK Regional Filtering, Geospatial Radius & Gazetteer Logic', (
     expect(nearby25.map((c) => c.id)).toEqual(['cam-barnsley-m1', 'cam-wakefield']);
   });
 
-  it('distinguishes LIVE VIDEO vs REFRESHING VIDEO CLIP vs OFFICIAL EXTERNAL LINK badges truthfully', () => {
+  it('distinguishes LIVE VIDEO vs REFRESHING VIDEO CLIP vs LOOPING VIDEO CLIP vs UNVERIFIED vs OFFICIAL EXTERNAL LINK badges truthfully', () => {
     expect(getDeliveryBadge(SAMPLE_CAMERAS[0]).shortLabel).toBe('REFRESHING VIDEO CLIP');
+    expect(
+      getDeliveryBadge({ ...SAMPLE_CAMERAS[0], refreshSeconds: undefined }).shortLabel
+    ).toBe('LOOPING VIDEO CLIP');
     expect(getDeliveryBadge(SAMPLE_CAMERAS[1]).shortLabel).toBe('LIVE VIDEO');
+    expect(
+      getDeliveryBadge({
+        ...SAMPLE_CAMERAS[1],
+        verificationMethod: 'youtube_oembed',
+        verificationLevel: 'thumbnail_verified',
+      }).shortLabel
+    ).toBe('UNVERIFIED');
     expect(getDeliveryBadge(SAMPLE_CAMERAS[2]).shortLabel).toBe('OFFICIAL EXTERNAL LINK');
   });
 

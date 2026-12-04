@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import {
   AlertTriangle,
@@ -28,12 +28,23 @@ import {
   BARNSLEY_CENTER,
   CATEGORY_LABELS,
   countryFlagEmoji,
+  findNearestCameras,
   formatDistanceKm,
   getDeliveryBadge,
+  getEffectiveVerificationLevel,
   haversineKm,
+  isDirectlyPlayable,
   PLAYBACK_LABELS,
+  VERIFICATION_LEVEL_LABELS,
 } from '@/lib/catalog';
 import { appendCacheBuster, resolveSingaporeLtaCamera } from '@/lib/dynamic-resolvers';
+import { formatRefreshTimestampUtc } from '@/lib/media-refresh';
+import {
+  describeYouTubePlayerError,
+  extractYouTubeVideoId,
+  loadYouTubeIframeApi,
+  type YTPlayerInstance,
+} from '@/lib/youtube';
 
 interface CameraViewerModalProps {
   camera: CameraRecord;
@@ -47,6 +58,38 @@ interface CameraViewerModalProps {
   onNext: () => void;
   onToggleFavourite: (cameraId: string) => void;
   onFlyToCamera: (camera: CameraRecord) => void;
+  allCameras?: CameraRecord[];
+  onSelectCamera?: (camera: CameraRecord) => void;
+}
+
+function safeReloadAndPlay(video: HTMLVideoElement | null, src: string): void {
+  if (!video) return;
+  try {
+    video.src = src;
+    if (typeof video.load === 'function') {
+      video.load();
+    }
+    if (typeof video.play === 'function') {
+      const maybePromise = video.play();
+      if (maybePromise && typeof maybePromise.catch === 'function') {
+        maybePromise.catch(() => {
+          // Autoplay blocked until user interaction
+        });
+      }
+    }
+  } catch {
+    // Ignore jsdom / detached media errors
+  }
+}
+function releaseVideoDecoder(video: HTMLVideoElement | null): void {
+  if (!video) return;
+  try {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  } catch {
+    // Ignore detached cleanup errors
+  }
 }
 
 export function CameraViewerModal(props: CameraViewerModalProps) {
@@ -65,11 +108,17 @@ function CameraViewerInner({
   onNext,
   onToggleFavourite,
   onFlyToCamera,
+  allCameras,
+  onSelectCamera,
 }: CameraViewerModalProps) {
   const playerShellRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const mp4VideoRef = useRef<HTMLVideoElement | null>(null);
+  const ytHostRef = useRef<HTMLDivElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
   const hlsRecoveryAttemptedRef = useRef<boolean>(false);
+  const lastGoodMp4UrlRef = useRef<string | null>(null);
+  const recoveringMp4Ref = useRef<boolean>(false);
 
   const [mediaState, setMediaState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -77,28 +126,65 @@ function CameraViewerInner({
   const [consecutiveErrors, setConsecutiveErrors] = useState<number>(0);
   const [lastFrameLoadedAt, setLastFrameLoadedAt] = useState<number | null>(null);
   const [isStaleWarning, setIsStaleWarning] = useState<boolean>(false);
+  const [staleWarningReason, setStaleWarningReason] = useState<string | null>(null);
+  const [isRefreshingBackground, setIsRefreshingBackground] = useState<boolean>(false);
   const [useFallbackImage, setUseFallbackImage] = useState(false);
   const [usingSecondaryUrl, setUsingSecondaryUrl] = useState(false);
   const [resolvedDynamicUrl, setResolvedDynamicUrl] = useState<string | null>(null);
   const [resolvedTimestamp, setResolvedTimestamp] = useState<string | null>(null);
+  const [verifiedSnapshotUrl, setVerifiedSnapshotUrl] = useState<string | null>(null);
+  const [useStandardYouTubeIframe, setUseStandardYouTubeIframe] = useState(false);
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isTheatreFallback, setIsTheatreFallback] = useState(false);
 
-  const baseRefreshSec = camera.refreshSeconds ?? 60;
+  const isSnapshotMode =
+    camera.playbackType === 'image' || (useFallbackImage && Boolean(camera.fallbackUrl));
+  const supportsTimedClipRefresh =
+    camera.playbackType === 'mp4' &&
+    !useFallbackImage &&
+    typeof camera.refreshSeconds === 'number' &&
+    camera.refreshSeconds > 0;
+  const supportsTimedAutoRefresh =
+    supportsTimedClipRefresh ||
+    (isSnapshotMode && Boolean(camera.refreshSeconds || useFallbackImage));
+
+  const baseRefreshSec =
+    camera.refreshSeconds ?? (camera.playbackType === 'mp4' ? 300 : 60);
   const effectiveBackoffSec =
     consecutiveErrors > 0
       ? Math.min(900, baseRefreshSec * Math.pow(2, Math.min(consecutiveErrors, 4)))
       : baseRefreshSec;
 
   const [secondsUntilRefresh, setSecondsUntilRefresh] = useState<number | null>(
-    camera.refreshSeconds ?? null
+    supportsTimedAutoRefresh ? baseRefreshSec : null
   );
+
+  const youtubeVideoId = useMemo(
+    () =>
+      camera.playbackType === 'embed'
+        ? extractYouTubeVideoId(camera.playbackUrl)
+        : null,
+    [camera.playbackType, camera.playbackUrl]
+  );
+
+  const nearbyAlternatives = useMemo(() => {
+    if (!allCameras || allCameras.length === 0) return [];
+    const playablePool = allCameras.filter(
+      (c) => c.id !== camera.id && isDirectlyPlayable(c)
+    );
+    return findNearestCameras(playablePool, camera.lat, camera.lon, 3, 2500);
+  }, [allCameras, camera.id, camera.lat, camera.lon]);
 
   // Keyboard navigation: Esc, Left, Right, F
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (isTheatreFallback) {
+          setIsTheatreFallback(false);
+          return;
+        }
         onClose();
       } else if (e.key === 'ArrowLeft' && hasPrev) {
         onPrev();
@@ -110,15 +196,33 @@ function CameraViewerInner({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [camera.id, hasNext, hasPrev, onClose, onNext, onPrev, onToggleFavourite]);
+  }, [
+    camera.id,
+    hasNext,
+    hasPrev,
+    isTheatreFallback,
+    onClose,
+    onNext,
+    onPrev,
+    onToggleFavourite,
+  ]);
 
-  // Track native fullscreen changes
+  // Track native + webkit fullscreen changes
   useEffect(() => {
     const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      const fsActive = Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement);
+      setIsFullscreen(fsActive);
+      if (fsActive) {
+        setIsTheatreFallback(false);
+      }
     };
     document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('webkitfullscreenchange', onFsChange);
+    };
   }, []);
 
   // Resolve Singapore LTA real-time timestamped image URLs directly in browser
@@ -131,6 +235,14 @@ function CameraViewerInner({
     resolveSingaporeLtaCamera(camera.dynamicKey, refreshNonce > 0, controller.signal)
       .then((resolved) => {
         if (!resolved) {
+          if (lastFrameLoadedAt) {
+            setConsecutiveErrors((c) => c + 1);
+            setIsStaleWarning(true);
+            setStaleWarningReason(
+              `Camera #${camera.dynamicKey} omitted from latest LTA batch — showing last verified frame.`
+            );
+            return;
+          }
           setMediaState('error');
           setConsecutiveErrors((c) => c + 1);
           setErrorMessage(
@@ -140,11 +252,21 @@ function CameraViewerInner({
         }
         setErrorMessage(null);
         setConsecutiveErrors(0);
+        setIsStaleWarning(false);
+        setStaleWarningReason(null);
         setResolvedDynamicUrl(resolved.imageUrl);
         setResolvedTimestamp(resolved.timestamp);
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
+        if (lastFrameLoadedAt) {
+          setConsecutiveErrors((c) => c + 1);
+          setIsStaleWarning(true);
+          setStaleWarningReason(
+            `LTA refresh failed (${err instanceof Error ? err.message : 'network error'}) — retrying with backoff.`
+          );
+          return;
+        }
         setMediaState('error');
         setConsecutiveErrors((c) => c + 1);
         setErrorMessage(
@@ -153,9 +275,9 @@ function CameraViewerInner({
       });
 
     return () => controller.abort();
-  }, [camera.dynamicKey, camera.dynamicResolver, isOnline, refreshNonce]);
+  }, [camera.dynamicKey, camera.dynamicResolver, isOnline, lastFrameLoadedAt, refreshNonce]);
 
-  // HLS playback lifecycle (HLS.js with automatic media/network recovery + Safari fallback)
+  // HLS playback lifecycle (HLS.js with automatic media/network recovery + Safari fallback + clean decoder release)
   useEffect(() => {
     if (
       !isOnline ||
@@ -189,6 +311,7 @@ function CameraViewerInner({
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         setErrorMessage(null);
         setConsecutiveErrors(0);
+        setLastFrameLoadedAt(Date.now());
         setMediaState('ready');
         video.play().catch(() => {
           // Autoplay blocked until user interaction; controls remain active
@@ -198,14 +321,16 @@ function CameraViewerInner({
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (!data.fatal) return;
 
-        // Attempt a single automatic recovery before degrading or showing error
         if (!hlsRecoveryAttemptedRef.current) {
           hlsRecoveryAttemptedRef.current = true;
           if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
             hls.recoverMediaError();
             return;
           }
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && data.details !== 'manifestLoadError') {
+          if (
+            data.type === Hls.ErrorTypes.NETWORK_ERROR &&
+            data.details !== 'manifestLoadError'
+          ) {
             hls.startLoad();
             return;
           }
@@ -214,7 +339,6 @@ function CameraViewerInner({
         hls.destroy();
         hlsRef.current = null;
 
-        // Automatically degrade to snapshot fallback if the agency provides one (e.g. Vegvesen / Caltrans)
         if (camera.fallbackUrl) {
           setUseFallbackImage(true);
           setMediaState('loading');
@@ -235,12 +359,14 @@ function CameraViewerInner({
       return () => {
         hls.destroy();
         hlsRef.current = null;
+        releaseVideoDecoder(video);
       };
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = streamUrl;
       const onLoaded = () => {
         setErrorMessage(null);
         setConsecutiveErrors(0);
+        setLastFrameLoadedAt(Date.now());
         setMediaState('ready');
         video.play().catch(() => {});
       };
@@ -260,8 +386,7 @@ function CameraViewerInner({
       return () => {
         video.removeEventListener('loadedmetadata', onLoaded);
         video.removeEventListener('error', onErr);
-        video.removeAttribute('src');
-        video.load();
+        releaseVideoDecoder(video);
       };
     } else {
       queueMicrotask(() => {
@@ -280,52 +405,326 @@ function CameraViewerInner({
     useFallbackImage,
   ]);
 
-  // Auto-refresh timer for still snapshot cameras with exponential backoff when errors occur
+  // Official YouTube IFrame Player API integration (detects unavailable/private/embed-restricted streams at runtime)
   useEffect(() => {
-    const isSnapshotMode =
-      camera.playbackType === 'image' || (useFallbackImage && Boolean(camera.fallbackUrl));
-    if (!isOnline || !isSnapshotMode || (!camera.refreshSeconds && !useFallbackImage)) {
+    if (
+      !isOnline ||
+      camera.playbackType !== 'embed' ||
+      useFallbackImage ||
+      camera.status === 'unavailable' ||
+      !youtubeVideoId ||
+      useStandardYouTubeIframe ||
+      !ytHostRef.current
+    ) {
       return;
     }
-    if (mediaState === 'loading') return;
 
-    const interval = window.setInterval(() => {
+    let cancelled = false;
+    let player: YTPlayerInstance | null = null;
+    const hostEl = ytHostRef.current;
+    hostEl.innerHTML = '';
+    const mountNode = document.createElement('div');
+    mountNode.className = 'h-full min-h-[320px] w-full sm:min-h-[440px]';
+    hostEl.appendChild(mountNode);
+
+    const readyFallbackTimer = window.setTimeout(() => {
+      if (!cancelled) {
+        setMediaState((prev) => (prev === 'loading' ? 'ready' : prev));
+      }
+    }, 9000);
+
+    loadYouTubeIframeApi(7000)
+      .then((yt) => {
+        if (cancelled) return;
+        player = new yt.Player(mountNode, {
+          videoId: youtubeVideoId,
+          width: '100%',
+          height: '100%',
+          playerVars: {
+            autoplay: 1,
+            mute: 1,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: (event) => {
+              if (cancelled) return;
+              const iframe = event.target.getIframe?.();
+              if (iframe) {
+                iframe.setAttribute('title', camera.name);
+                iframe.setAttribute('allowfullscreen', 'true');
+                iframe.setAttribute(
+                  'allow',
+                  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen'
+                );
+                iframe.setAttribute('data-testid', 'youtube-embed-iframe');
+                iframe.className =
+                  'h-full min-h-[320px] w-full border-0 sm:min-h-[440px]';
+              }
+              try {
+                event.target.mute();
+                event.target.playVideo();
+              } catch {
+                // Autoplay gesture required on some mobile browsers
+              }
+              setMediaState((prev) => (prev === 'loading' ? 'ready' : prev));
+            },
+            onStateChange: (event) => {
+              if (cancelled) return;
+              if (
+                event.data === yt.PlayerState.PLAYING ||
+                event.data === yt.PlayerState.BUFFERING
+              ) {
+                setErrorMessage(null);
+                setConsecutiveErrors(0);
+                setMediaState('ready');
+                if (event.data === yt.PlayerState.PLAYING) {
+                  setLastFrameLoadedAt(Date.now());
+                }
+              }
+            },
+            onError: (event) => {
+              if (cancelled) return;
+              const code = Number(event.data);
+              setConsecutiveErrors((c) => c + 1);
+              setMediaState('error');
+              setErrorMessage(describeYouTubePlayerError(code));
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setUseStandardYouTubeIframe(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(readyFallbackTimer);
+      try {
+        player?.destroy();
+      } catch {
+        // Ignore teardown errors
+      }
+      hostEl.innerHTML = '';
+    };
+  }, [
+    camera.id,
+    camera.name,
+    camera.playbackType,
+    camera.status,
+    isOnline,
+    refreshNonce,
+    useFallbackImage,
+    useStandardYouTubeIframe,
+    youtubeVideoId,
+  ]);
+
+  // Safe MP4 refreshing clip loader + decoder cleanup on unmount / camera switch
+  const targetMp4Url = useMemo(() => {
+    if (camera.playbackType !== 'mp4' || useFallbackImage || !camera.playbackUrl) {
+      return null;
+    }
+    return appendCacheBuster(camera.playbackUrl, refreshNonce);
+  }, [camera.playbackType, camera.playbackUrl, refreshNonce, useFallbackImage]);
+
+  useEffect(() => {
+    if (
+      !isOnline ||
+      camera.playbackType !== 'mp4' ||
+      useFallbackImage ||
+      camera.status === 'unavailable' ||
+      !targetMp4Url
+    ) {
+      return;
+    }
+
+    const video = mp4VideoRef.current;
+    if (!video) return;
+
+    recoveringMp4Ref.current = false;
+    safeReloadAndPlay(video, targetMp4Url);
+  }, [camera.id, camera.playbackType, camera.status, isOnline, targetMp4Url, useFallbackImage]);
+
+  // Always release MP4 hardware decoder on modal close or camera switch
+  useEffect(() => {
+    const video = mp4VideoRef.current;
+    return () => {
+      releaseVideoDecoder(video);
+    };
+  }, [camera.id]);
+
+  // Compute candidate image URL for snapshots / MJPEG
+  const candidateImageUrl = useMemo((): string | null => {
+    if (camera.dynamicResolver === 'singapore-lta') {
+      return resolvedDynamicUrl
+        ? appendCacheBuster(resolvedDynamicUrl, refreshNonce)
+        : null;
+    }
+    if (useFallbackImage && camera.fallbackUrl) {
+      return appendCacheBuster(camera.fallbackUrl, refreshNonce);
+    }
+    const base =
+      usingSecondaryUrl && camera.fallbackUrl ? camera.fallbackUrl : camera.playbackUrl;
+    if (!base) return null;
+    return camera.playbackType === 'mjpeg'
+      ? appendCacheBuster(base, refreshNonce)
+      : appendCacheBuster(base, refreshNonce);
+  }, [
+    camera.dynamicResolver,
+    camera.fallbackUrl,
+    camera.playbackType,
+    camera.playbackUrl,
+    refreshNonce,
+    resolvedDynamicUrl,
+    useFallbackImage,
+    usingSecondaryUrl,
+  ]);
+
+  // Preload subsequent snapshot refreshes offscreen so failed refreshes keep last valid frame visible
+  useEffect(() => {
+    if (
+      !isOnline ||
+      !isSnapshotMode ||
+      camera.status === 'unavailable' ||
+      !candidateImageUrl
+    ) {
+      return;
+    }
+
+    // Initial load: rendered directly by visible <img>; subsequent refreshes preload offscreen
+    if (refreshNonce === 0 || !verifiedSnapshotUrl) {
+      return;
+    }
+
+    let cancelled = false;
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+
+    probe.onload = () => {
+      if (cancelled) return;
+      setIsRefreshingBackground(false);
+      if (probe.naturalWidth > 0) {
+        setVerifiedSnapshotUrl(candidateImageUrl);
+        setDimensions({ w: probe.naturalWidth, h: probe.naturalHeight });
+        setConsecutiveErrors(0);
+        setLastFrameLoadedAt(Date.now());
+        setIsStaleWarning(false);
+        setStaleWarningReason(null);
+        setSecondsUntilRefresh(baseRefreshSec);
+        setMediaState('ready');
+      } else {
+        setConsecutiveErrors((prev) => {
+          const nextErr = prev + 1;
+          setSecondsUntilRefresh(
+            Math.min(900, baseRefreshSec * Math.pow(2, Math.min(nextErr, 4)))
+          );
+          return nextErr;
+        });
+        setIsStaleWarning(true);
+        setStaleWarningReason(
+          'Snapshot refresh returned an empty image — keeping previous frame and retrying with backoff.'
+        );
+      }
+    };
+
+    probe.onerror = () => {
+      if (cancelled) return;
+      setIsRefreshingBackground(false);
+      setConsecutiveErrors((prev) => {
+        const nextErr = prev + 1;
+        setSecondsUntilRefresh(
+          Math.min(900, baseRefreshSec * Math.pow(2, Math.min(nextErr, 4)))
+        );
+        return nextErr;
+      });
+      setIsStaleWarning(true);
+      setStaleWarningReason(
+        'Latest snapshot refresh failed — keeping last verified frame and retrying with backoff.'
+      );
+    };
+
+    probe.src = candidateImageUrl;
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseRefreshSec, camera.id, camera.status, candidateImageUrl, isOnline, isSnapshotMode]);
+
+  // Unified timed auto-refresh countdown for BOTH refreshing MP4 clips and still snapshots
+  // Pauses cleanly when document is hidden and refreshes immediately on return if overdue
+  useEffect(() => {
+    if (!isOnline || !supportsTimedAutoRefresh) {
+      return;
+    }
+    if (mediaState === 'loading' && lastFrameLoadedAt === null) return;
+
+    const tick = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        return;
+      }
       setSecondsUntilRefresh((prev) => {
         const target = effectiveBackoffSec;
         if (prev === null) return target;
         if (prev <= 1) {
+          setIsRefreshingBackground(true);
           setRefreshNonce(Date.now());
           return target;
         }
         return prev - 1;
       });
 
-      if (lastFrameLoadedAt && Date.now() - lastFrameLoadedAt > baseRefreshSec * 3000) {
+      if (lastFrameLoadedAt && Date.now() - lastFrameLoadedAt > baseRefreshSec * 2500) {
         setIsStaleWarning(true);
       }
-    }, 1000);
+    };
 
-    return () => window.clearInterval(interval);
+    const interval = window.setInterval(tick, 1000);
+
+    const onVisibilityChange = () => {
+      if (
+        document.visibilityState !== 'hidden' &&
+        lastFrameLoadedAt &&
+        Date.now() - lastFrameLoadedAt >= effectiveBackoffSec * 1000
+      ) {
+        setSecondsUntilRefresh(effectiveBackoffSec);
+        setRefreshNonce(Date.now());
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [
     baseRefreshSec,
     camera.id,
-    camera.playbackType,
-    camera.refreshSeconds,
-    camera.fallbackUrl,
     effectiveBackoffSec,
     isOnline,
     lastFrameLoadedAt,
     mediaState,
-    useFallbackImage,
+    supportsTimedAutoRefresh,
   ]);
 
-  const handleManualRefresh = useCallback(() => {
-    setMediaState('loading');
+  const handleManualRefresh = () => {
+    if (lastFrameLoadedAt === null) {
+      setMediaState('loading');
+    } else {
+      setIsRefreshingBackground(true);
+    }
     setErrorMessage(null);
     setConsecutiveErrors(0);
-    setSecondsUntilRefresh(camera.refreshSeconds ?? 60);
+    setIsStaleWarning(false);
+    setStaleWarningReason(null);
+    setSecondsUntilRefresh(
+      supportsTimedAutoRefresh ? (camera.refreshSeconds ?? 60) : null
+    );
     setRefreshNonce(Date.now());
-  }, [camera.refreshSeconds]);
+  };
 
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
@@ -345,39 +744,88 @@ function CameraViewerInner({
   };
 
   const handleToggleFullscreen = async () => {
-    const el = playerShellRef.current;
-    if (!el) return;
-    try {
-      if (!document.fullscreenElement) {
-        await el.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const activeFs = doc.fullscreenElement ?? doc.webkitFullscreenElement;
+    if (activeFs) {
+      try {
+        if (doc.exitFullscreen) {
+          await doc.exitFullscreen();
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
+        }
+      } catch {
+        // Ignore
       }
+      setIsFullscreen(false);
+      return;
+    }
+
+    if (isTheatreFallback) {
+      setIsTheatreFallback(false);
+      return;
+    }
+
+    const el = playerShellRef.current as
+      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+      | null;
+    const activeVideo = (mp4VideoRef.current ?? videoRef.current) as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+
+    try {
+      if (el?.requestFullscreen) {
+        await el.requestFullscreen();
+        return;
+      }
+      if (el?.webkitRequestFullscreen) {
+        await el.webkitRequestFullscreen();
+        return;
+      }
+      if (activeVideo?.webkitEnterFullscreen) {
+        activeVideo.webkitEnterFullscreen();
+        return;
+      }
+      setIsTheatreFallback(true);
     } catch {
-      // Ignore if fullscreen disallowed
+      setIsTheatreFallback(true);
     }
   };
 
-  const computeActiveImageUrl = (): string | null => {
-    if (camera.dynamicResolver === 'singapore-lta') {
-      return resolvedDynamicUrl
-        ? appendCacheBuster(resolvedDynamicUrl, refreshNonce)
-        : null;
-    }
-    if (useFallbackImage && camera.fallbackUrl) {
-      return appendCacheBuster(camera.fallbackUrl, refreshNonce);
-    }
-    const base = usingSecondaryUrl && camera.fallbackUrl ? camera.fallbackUrl : camera.playbackUrl;
-    if (!base) return null;
-    return camera.playbackType === 'mjpeg' ? base : appendCacheBuster(base, refreshNonce);
-  };
-
-  const activeImageUrl = computeActiveImageUrl();
   const deliveryBadge = getDeliveryBadge(camera);
+  const verificationLevel = getEffectiveVerificationLevel(camera);
   const barnsleyDistanceKm =
     camera.countryCode === 'GB'
       ? haversineKm(BARNSLEY_CENTER.lat, BARNSLEY_CENTER.lon, camera.lat, camera.lon)
       : null;
+
+  const renderNearbyAlternatives = () => {
+    if (!onSelectCamera || nearbyAlternatives.length === 0) return null;
+    return (
+      <div className="mt-4 w-full max-w-lg border-t border-slate-800 pt-3 text-left">
+        <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          Nearest Verified Playable Cameras
+        </div>
+        <div className="grid gap-1.5 sm:grid-cols-3">
+          {nearbyAlternatives.map(({ camera: alt, distanceKm }) => (
+            <button
+              key={alt.id}
+              type="button"
+              onClick={() => onSelectCamera(alt)}
+              className="flex flex-col rounded-lg border border-slate-700/80 bg-slate-900/90 p-2 text-left text-xs transition hover:border-sky-500"
+            >
+              <span className="truncate font-semibold text-white">{alt.name}</span>
+              <span className="mt-0.5 text-[10px] text-emerald-400">
+                {countryFlagEmoji(alt.countryCode)} {alt.city} · {formatDistanceKm(distanceKm)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
   const renderPlayerStage = () => {
     // 1. Honest Offline Handling
@@ -394,7 +842,11 @@ function CameraViewerInner({
           <p className="max-w-md text-sm text-slate-300">
             WorldCam caches camera locations, licences, and directory metadata for offline browsing,
             but never simulates or spoofs live camera feeds when offline. Reconnect to load the live
-            stream from <span className="font-medium text-white">{provider?.operator ?? camera.country}</span>.
+            stream from{' '}
+            <span className="font-medium text-white">
+              {provider?.operator ?? camera.country}
+            </span>
+            .
           </p>
         </div>
       );
@@ -427,6 +879,7 @@ function CameraViewerInner({
             Check Official Operator Status
             <ExternalLink className="h-4 w-4" />
           </a>
+          {renderNearbyAlternatives()}
         </div>
       );
     }
@@ -458,6 +911,7 @@ function CameraViewerInner({
             Open Official Live Camera Page
             <ExternalLink className="h-4 w-4" />
           </a>
+          {renderNearbyAlternatives()}
         </div>
       );
     }
@@ -472,16 +926,21 @@ function CameraViewerInner({
           <div className="rounded-full bg-amber-500/15 p-3.5 text-amber-400">
             <AlertTriangle className="h-8 w-8" />
           </div>
-          <h3 className="text-base font-semibold text-white">Live Feed Temporarily Unreachable</h3>
+          <h3 className="text-base font-semibold text-white">
+            Live Feed Temporarily Unreachable
+          </h3>
           <p className="max-w-lg text-xs leading-relaxed text-slate-300">
             {errorMessage ||
               'The upstream camera server did not respond or rejected cross-origin browser playback.'}
           </p>
-          {consecutiveErrors > 0 && camera.playbackType === 'image' && secondsUntilRefresh !== null && (
-            <p className="text-[11px] text-amber-300/90">
-              Auto-retrying with backoff in {secondsUntilRefresh}s (attempt #{consecutiveErrors + 1})
-            </p>
-          )}
+          {consecutiveErrors > 0 &&
+            supportsTimedAutoRefresh &&
+            secondsUntilRefresh !== null && (
+              <p className="text-[11px] text-amber-300/90">
+                Auto-retrying with backoff in {secondsUntilRefresh}s (attempt #
+                {consecutiveErrors + 1})
+              </p>
+            )}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
@@ -515,11 +974,28 @@ function CameraViewerInner({
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
+          {renderNearbyAlternatives()}
         </div>
       );
     }
 
-    // 5. Official Public Live Embed (YouTube oEmbed-verified)
+    // 5a. Official YouTube IFrame Player API Embed (verifies playing state & catches error codes)
+    if (
+      camera.playbackType === 'embed' &&
+      !useFallbackImage &&
+      youtubeVideoId &&
+      !useStandardYouTubeIframe
+    ) {
+      return (
+        <div
+          ref={ytHostRef}
+          data-testid="youtube-player-host"
+          className="h-full min-h-[320px] w-full sm:min-h-[440px]"
+        />
+      );
+    }
+
+    // 5b. Non-YouTube Official Embed or Fallback YouTube Iframe
     if (camera.playbackType === 'embed' && !useFallbackImage && camera.playbackUrl) {
       return (
         <iframe
@@ -530,7 +1006,10 @@ function CameraViewerInner({
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
-          onLoad={() => setMediaState('ready')}
+          onLoad={() => {
+            setLastFrameLoadedAt(Date.now());
+            setMediaState('ready');
+          }}
         />
       );
     }
@@ -551,6 +1030,7 @@ function CameraViewerInner({
             if (v.videoWidth && v.videoHeight) {
               setDimensions({ w: v.videoWidth, h: v.videoHeight });
             }
+            setLastFrameLoadedAt(Date.now());
             setMediaState('ready');
           }}
           className="max-h-[68vh] w-full bg-black object-contain"
@@ -558,12 +1038,11 @@ function CameraViewerInner({
       );
     }
 
-    // 7. Authorised MP4 Live Loop (TfL JamCams, Hessen Mobil)
+    // 7. Authorised MP4 Clip (Auto-refreshing clip when refreshSeconds > 0, or honest Looping Clip)
     if (camera.playbackType === 'mp4' && !useFallbackImage && camera.playbackUrl) {
       return (
         <video
-          key={`${camera.id}-${refreshNonce}`}
-          src={appendCacheBuster(camera.playbackUrl, refreshNonce)}
+          ref={mp4VideoRef}
           poster={camera.fallbackUrl || camera.previewUrl || undefined}
           controls
           loop
@@ -571,21 +1050,59 @@ function CameraViewerInner({
           playsInline
           autoPlay
           onLoadedData={(e) => {
+            setIsRefreshingBackground(false);
+            if (recoveringMp4Ref.current) {
+              recoveringMp4Ref.current = false;
+              setMediaState('ready');
+              return;
+            }
             const v = e.currentTarget;
             if (v.videoWidth && v.videoHeight) {
               setDimensions({ w: v.videoWidth, h: v.videoHeight });
             }
+            lastGoodMp4UrlRef.current = v.currentSrc || targetMp4Url;
             setConsecutiveErrors(0);
+            setLastFrameLoadedAt(Date.now());
+            setIsStaleWarning(false);
+            setStaleWarningReason(null);
+            if (supportsTimedClipRefresh) {
+              setSecondsUntilRefresh(baseRefreshSec);
+            }
             setMediaState('ready');
           }}
           onError={() => {
+            setIsRefreshingBackground(false);
+            // Playback recovery: if an earlier clip loaded cleanly, keep playing it and display a stale-feed warning with backoff
+            if (
+              lastGoodMp4UrlRef.current &&
+              mp4VideoRef.current &&
+              !recoveringMp4Ref.current
+            ) {
+              recoveringMp4Ref.current = true;
+              setConsecutiveErrors((prev) => {
+                const nextErr = prev + 1;
+                setSecondsUntilRefresh(
+                  Math.min(900, baseRefreshSec * Math.pow(2, Math.min(nextErr, 4)))
+                );
+                return nextErr;
+              });
+              setIsStaleWarning(true);
+              setStaleWarningReason(
+                'Latest video clip refresh failed — replaying last verified clip and retrying with backoff.'
+              );
+              safeReloadAndPlay(mp4VideoRef.current, lastGoodMp4UrlRef.current);
+              return;
+            }
+
             if (camera.fallbackUrl) {
               setUseFallbackImage(true);
               setMediaState('loading');
             } else {
               setConsecutiveErrors((c) => c + 1);
               setMediaState('error');
-              setErrorMessage('Authorised MP4 clip is temporarily unavailable from upstream server.');
+              setErrorMessage(
+                'Authorised MP4 clip is temporarily unavailable from upstream server.'
+              );
             }
           }}
           className="max-h-[68vh] w-full bg-black object-contain"
@@ -594,7 +1111,12 @@ function CameraViewerInner({
     }
 
     // 8. MJPEG Live Stream or Periodic Snapshot
-    if (!activeImageUrl) {
+    const imgUrlToRender =
+      camera.playbackType === 'mjpeg'
+        ? candidateImageUrl
+        : verifiedSnapshotUrl || candidateImageUrl;
+
+    if (!imgUrlToRender) {
       return (
         <div className="flex h-full min-h-[280px] items-center justify-center text-sm text-slate-400">
           Resolving live open-data camera feed…
@@ -605,23 +1127,35 @@ function CameraViewerInner({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        key={`${camera.id}-${activeImageUrl}`}
-        src={activeImageUrl}
+        src={imgUrlToRender}
         alt={`${camera.name} — ${camera.city}, ${camera.country}`}
         onLoad={(e) => {
           const img = e.currentTarget;
           if (img.naturalWidth && img.naturalHeight) {
             setDimensions({ w: img.naturalWidth, h: img.naturalHeight });
+          } else if (!lastFrameLoadedAt) {
+            setMediaState('error');
+            setErrorMessage('Camera endpoint returned an empty 0×0 image.');
+            return;
           }
+          setIsRefreshingBackground(false);
+          setVerifiedSnapshotUrl(img.currentSrc || imgUrlToRender);
           setConsecutiveErrors(0);
-          setLastFrameLoadedAt(Date.now());
+          setLastFrameLoadedAt((prev) => prev ?? Date.now());
           setIsStaleWarning(false);
-          setSecondsUntilRefresh(camera.refreshSeconds ?? 60);
+          setStaleWarningReason(null);
+          setSecondsUntilRefresh(baseRefreshSec);
           setMediaState('ready');
         }}
         onError={() => {
-          if (!usingSecondaryUrl && camera.fallbackUrl && camera.fallbackUrl !== camera.playbackUrl) {
+          setIsRefreshingBackground(false);
+          if (
+            !usingSecondaryUrl &&
+            camera.fallbackUrl &&
+            camera.fallbackUrl !== camera.playbackUrl
+          ) {
             setUsingSecondaryUrl(true);
+            setVerifiedSnapshotUrl(null);
             setMediaState('loading');
             return;
           }
@@ -629,7 +1163,7 @@ function CameraViewerInner({
             const nextErr = prev + 1;
             const nextWait = Math.min(
               900,
-              (camera.refreshSeconds ?? 60) * Math.pow(2, Math.min(nextErr, 4))
+              baseRefreshSec * Math.pow(2, Math.min(nextErr, 4))
             );
             setSecondsUntilRefresh(nextWait);
             return nextErr;
@@ -651,14 +1185,20 @@ function CameraViewerInner({
       role="dialog"
       aria-modal="true"
       aria-labelledby="camera-viewer-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-2 backdrop-blur-md sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-1.5 backdrop-blur-md sm:p-5"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 text-slate-100 shadow-2xl">
-        {/* Top Navigation Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-3">
+      <div
+        className={`flex w-full flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 text-slate-100 shadow-2xl ${
+          isTheatreFallback
+            ? 'h-[98dvh] max-w-[98vw]'
+            : 'max-h-[95dvh] max-w-5xl'
+        }`}
+      >
+        {/* Top Navigation Bar (compact in landscape mobile) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/80 px-3.5 py-2.5 sm:px-4 sm:py-3 max-lg:landscape:py-1.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
@@ -670,7 +1210,7 @@ function CameraViewerInner({
             </button>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2
                   id="camera-viewer-title"
                   className="truncate text-sm font-semibold text-white sm:text-base"
@@ -679,7 +1219,7 @@ function CameraViewerInner({
                 </h2>
                 <span
                   data-testid="modal-delivery-badge"
-                  className={`hidden shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wider sm:inline-block ${
+                  className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wider ${
                     deliveryBadge.badgeKind === 'live_video'
                       ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
                       : deliveryBadge.badgeKind === 'refreshing_clip'
@@ -694,7 +1234,7 @@ function CameraViewerInner({
                   {deliveryBadge.shortLabel}
                 </span>
               </div>
-              <p className="flex flex-wrap items-center gap-1.5 truncate text-xs text-slate-400">
+              <p className="flex flex-wrap items-center gap-1.5 truncate text-xs text-slate-400 max-lg:landscape:hidden">
                 <span>{countryFlagEmoji(camera.countryCode)}</span>
                 <span>
                   {camera.city}
@@ -755,7 +1295,9 @@ function CameraViewerInner({
                   : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700'
               }`}
             >
-              <Heart className={`h-4 w-4 ${isFavourite ? 'fill-rose-400 text-rose-400' : ''}`} />
+              <Heart
+                className={`h-4 w-4 ${isFavourite ? 'fill-rose-400 text-rose-400' : ''}`}
+              />
               <span className="hidden md:inline">{isFavourite ? 'Saved' : 'Save'}</span>
             </button>
 
@@ -790,11 +1332,12 @@ function CameraViewerInner({
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           {/* Video / Image Stage */}
           <div
             ref={playerShellRef}
-            className="relative flex min-h-[280px] w-full items-center justify-center bg-black sm:min-h-[400px]"
+            data-testid="viewer-media-stage"
+            className="relative flex min-h-[240px] w-full items-center justify-center bg-black sm:min-h-[400px]"
           >
             {mediaState === 'loading' &&
               isOnline &&
@@ -808,69 +1351,91 @@ function CameraViewerInner({
 
             {renderPlayerStage()}
 
-            {/* Stale snapshot warning badge */}
+            {/* Stale Feed Warning Banner (for both refreshing MP4 clips and snapshots) */}
             {isStaleWarning && mediaState === 'ready' && (
-              <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-amber-500/40 bg-amber-950/85 px-2.5 py-1 text-[11px] text-amber-200 backdrop-blur-md">
-                Snapshot cadence delayed upstream — click Refresh to re-probe
+              <div
+                role="alert"
+                data-testid="stale-feed-warning"
+                className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-950/90 px-2.5 py-1.5 text-[11px] text-amber-200 backdrop-blur-md"
+              >
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span>
+                  {staleWarningReason ||
+                    'Feed update delayed upstream — click Refresh to re-probe'}
+                  {secondsUntilRefresh !== null ? ` (retry in ${secondsUntilRefresh}s)` : ''}
+                </span>
               </div>
             )}
 
             {/* Floating Stage Controls (Refresh / Video-Still Switch / Fullscreen) */}
-            {isOnline && camera.playbackType !== 'external' && camera.status !== 'unavailable' && (
-              <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
-                {(camera.playbackType === 'image' || useFallbackImage) && (
-                  <button
-                    type="button"
-                    onClick={handleManualRefresh}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:text-white"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5 text-sky-400" />
-                    <span>
-                      Refresh
-                      {secondsUntilRefresh !== null ? ` (${secondsUntilRefresh}s)` : ''}
-                    </span>
-                  </button>
-                )}
-
-                {camera.fallbackUrl &&
-                  (camera.playbackType === 'mp4' || camera.playbackType === 'hls') && (
+            {isOnline &&
+              camera.playbackType !== 'external' &&
+              camera.status !== 'unavailable' && (
+                <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
+                  {(camera.playbackType === 'image' ||
+                    camera.playbackType === 'mp4' ||
+                    useFallbackImage) && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setUseFallbackImage((v) => !v);
-                        setMediaState('loading');
-                      }}
+                      data-testid="manual-refresh-btn"
+                      onClick={handleManualRefresh}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:text-white"
                     >
-                      {useFallbackImage ? (
-                        <>
-                          <Video className="h-3.5 w-3.5 text-emerald-400" />
-                          Live Video
-                        </>
-                      ) : (
-                        <>
-                          <ImageIcon className="h-3.5 w-3.5 text-sky-400" />
-                          Still Snapshot
-                        </>
-                      )}
+                      <RefreshCw
+                        className={`h-3.5 w-3.5 text-sky-400 ${
+                          isRefreshingBackground ? 'animate-spin' : ''
+                        }`}
+                      />
+                      <span>
+                        {supportsTimedAutoRefresh
+                          ? `Refresh${
+                              secondsUntilRefresh !== null ? ` (${secondsUntilRefresh}s)` : ''
+                            }`
+                          : 'Reload Clip'}
+                      </span>
                     </button>
                   )}
 
-                <button
-                  type="button"
-                  onClick={handleToggleFullscreen}
-                  title="Toggle Fullscreen"
-                  aria-label="Toggle Fullscreen"
-                  className="rounded-lg border border-slate-700/80 bg-slate-950/85 p-1.5 text-slate-200 backdrop-blur-md hover:text-white"
-                >
-                  {isFullscreen ? (
-                    <Minimize2 className="h-4 w-4" />
-                  ) : (
-                    <Maximize2 className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-            )}
+                  {camera.fallbackUrl &&
+                    (camera.playbackType === 'mp4' || camera.playbackType === 'hls') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUseFallbackImage((v) => !v);
+                          setMediaState('loading');
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:text-white"
+                      >
+                        {useFallbackImage ? (
+                          <>
+                            <Video className="h-3.5 w-3.5 text-emerald-400" />
+                            Live Video
+                          </>
+                        ) : (
+                          <>
+                            <ImageIcon className="h-3.5 w-3.5 text-sky-400" />
+                            Still Snapshot
+                          </>
+                        )}
+                      </button>
+                    )}
+
+                  <button
+                    type="button"
+                    data-testid="fullscreen-toggle-btn"
+                    onClick={handleToggleFullscreen}
+                    title="Toggle Fullscreen"
+                    aria-label="Toggle Fullscreen"
+                    className="rounded-lg border border-slate-700/80 bg-slate-950/85 p-1.5 text-slate-200 backdrop-blur-md hover:text-white"
+                  >
+                    {isFullscreen || isTheatreFallback ? (
+                      <Minimize2 className="h-4 w-4" />
+                    ) : (
+                      <Maximize2 className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+              )}
           </div>
 
           {/* Rich Metadata, Provenance, Attribution & Legal Compliance Panel */}
@@ -905,12 +1470,13 @@ function CameraViewerInner({
                     : 'Operator Outage'}
                 </span>
 
-                {camera.browserVerified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-medium text-teal-300 ring-1 ring-teal-500/30">
-                    <CheckCircle2 className="h-3 w-3" />
-                    Browser Verified
-                  </span>
-                )}
+                <span
+                  data-testid="verification-level-badge"
+                  className="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-medium text-teal-300 ring-1 ring-teal-500/30"
+                >
+                  <CheckCircle2 className="h-3 w-3" />
+                  {VERIFICATION_LEVEL_LABELS[verificationLevel]}
+                </span>
 
                 <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">
                   {PLAYBACK_LABELS[camera.playbackType]}
@@ -934,6 +1500,24 @@ function CameraViewerInner({
               )}
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+                {lastFrameLoadedAt && (
+                  <span
+                    data-testid="last-refresh-status"
+                    className="inline-flex items-center gap-1 text-sky-300"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    Updated {formatRefreshTimestampUtc(lastFrameLoadedAt)}
+                  </span>
+                )}
+
+                {camera.playbackType === 'mp4' && !useFallbackImage && (
+                  <span className="text-purple-300">
+                    {supportsTimedClipRefresh
+                      ? `Auto-refreshing clip every ${Math.round(baseRefreshSec / 60)}m`
+                      : 'Looping clip (no timed upstream refresh)'}
+                  </span>
+                )}
+
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5 text-slate-500" />
                   Last verified:{' '}
@@ -974,7 +1558,7 @@ function CameraViewerInner({
             <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold uppercase tracking-wider text-slate-400">
-                  Source & Attribution
+                  Source &amp; Attribution
                 </span>
                 <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
                   Zero Proxy · Keyless
@@ -990,7 +1574,9 @@ function CameraViewerInner({
                 </div>
                 <div>
                   <dt className="inline text-slate-500">Attribution: </dt>
-                  <dd className="inline">{provider?.attribution ?? 'Official Public Operator'}</dd>
+                  <dd className="inline">
+                    {provider?.attribution ?? 'Official Public Operator'}
+                  </dd>
                 </div>
                 <div>
                   <dt className="inline text-slate-500">Licence: </dt>
@@ -1012,7 +1598,7 @@ function CameraViewerInner({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-sky-400 hover:underline"
                     >
-                      Licence & Terms <ExternalLink className="h-3 w-3" />
+                      Licence &amp; Terms <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 )}

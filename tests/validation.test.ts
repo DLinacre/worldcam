@@ -79,4 +79,81 @@ describe('URL & Legal Compliance Validation', () => {
     };
     expect(validateCameraRecord(compliantExternalCam, map).valid).toBe(true);
   });
+
+  it('forbids claiming continuous_live_verified from youtube_oembed, mp4 clips, snapshots, or external links', () => {
+    const embedProvider: CameraProvider = {
+      id: 'yt-prov',
+      name: 'Public Live Channel',
+      operator: 'Public Broadcaster',
+      country: 'United Kingdom',
+      countryCode: 'GB',
+      website: 'https://www.youtube.com/',
+      termsUrl: 'https://www.youtube.com/t/terms',
+      license: 'YouTube Standard Embed',
+      attribution: 'Public Broadcaster',
+      embedPermitted: true,
+      playbackTypes: ['embed', 'mp4', 'image', 'external'],
+      requiresApiKey: false,
+      requiresRegistration: false,
+      corsNote: 'Iframe embed permitted',
+      verificationMethod: 'YouTube IFrame API',
+      lastVerifiedAt: '2026-12-04T10:00:00Z',
+    };
+    const map = new Map([[embedProvider.id, embedProvider]]);
+
+    const baseEmbed: CameraRecord = {
+      id: 'gb-test-yt',
+      name: 'Sheffield Weather Cam',
+      country: 'United Kingdom',
+      countryCode: 'GB',
+      city: 'Sheffield',
+      lat: 53.4153,
+      lon: -1.4336,
+      category: 'weather',
+      providerId: 'yt-prov',
+      sourceUrl: 'https://www.youtube.com/watch?v=o8fTmQErIko',
+      playbackUrl: 'https://www.youtube-nocookie.com/embed/o8fTmQErIko',
+      playbackType: 'embed',
+      status: 'verified',
+      verificationMethod: 'youtube_iframe_api',
+      verificationLevel: 'continuous_live_verified',
+      verifiedAt: '2026-12-04T15:00:00Z',
+    };
+
+    expect(validateCameraRecord(baseEmbed, map).valid).toBe(true);
+
+    // oEmbed alone must never claim continuous_live_verified
+    expect(
+      validateCameraRecord(
+        { ...baseEmbed, verificationMethod: 'youtube_oembed' },
+        map
+      ).valid
+    ).toBe(false);
+
+    // MP4 clip must never claim continuous_live_verified
+    expect(
+      validateCameraRecord(
+        {
+          ...baseEmbed,
+          playbackType: 'mp4',
+          playbackUrl: 'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.mp4',
+          verificationMethod: 'browser_video',
+        },
+        map
+      ).valid
+    ).toBe(false);
+
+    // Snapshot image must never claim continuous_live_verified
+    expect(
+      validateCameraRecord(
+        {
+          ...baseEmbed,
+          playbackType: 'image',
+          playbackUrl: 'https://weathercam.digitraffic.fi/C0150301.jpg',
+          verificationMethod: 'browser_img',
+        },
+        map
+      ).valid
+    ).toBe(false);
+  });
 });

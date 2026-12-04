@@ -35,6 +35,8 @@ interface HeaderBarProps {
   onFlyToPlace: (place: GazetteerPlace) => void;
   activePreset: RegionPreset | null;
   onSelectPreset: (preset: RegionPreset) => void;
+  activePlayableCount?: number;
+  activeExternalCount?: number;
   usingCustomLocation: boolean;
   locationStatusMessage: string | null;
   onRequestMyLocation: () => void;
@@ -67,6 +69,8 @@ export function HeaderBar({
   onFlyToPlace,
   activePreset,
   onSelectPreset,
+  activePlayableCount,
+  activeExternalCount,
   usingCustomLocation,
   locationStatusMessage,
   onRequestMyLocation,
@@ -359,6 +363,7 @@ export function HeaderBar({
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={isActive}
                 data-testid={`preset-${preset.id}`}
                 onClick={() => onSelectPreset(preset.id)}
                 className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
@@ -373,6 +378,24 @@ export function HeaderBar({
               </button>
             );
           })}
+          {typeof activePlayableCount === 'number' && (
+            <span
+              data-testid="active-filter-breakdown"
+              className="hidden shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300 md:inline-flex"
+            >
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                {activePlayableCount.toLocaleString()} playable
+              </span>
+              {typeof activeExternalCount === 'number' && activeExternalCount > 0 && (
+                <>
+                  <span className="text-slate-400">·</span>
+                  <span className="text-slate-500 dark:text-slate-400">
+                    {activeExternalCount.toLocaleString()} official links
+                  </span>
+                </>
+              )}
+            </span>
+          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">

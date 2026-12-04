@@ -6,6 +6,7 @@ import type {
   FilterState,
   PlaybackType,
   RegionPreset,
+  VerificationLevel,
 } from './types';
 
 export const BARNSLEY_CENTER = {
@@ -67,6 +68,43 @@ export const PLAYBACK_LABELS: Record<PlaybackType, string> = {
   external: 'Official External Link',
 };
 
+export const VERIFICATION_LEVEL_LABELS: Record<VerificationLevel, string> = {
+  continuous_live_verified: 'Continuous Live Verified',
+  playback_verified: 'Playback Verified',
+  player_loaded: 'Player Loaded',
+  embed_permitted: 'Embed Permitted',
+  thumbnail_verified: 'Thumbnail Verified',
+  metadata_verified: 'Metadata Verified',
+  unverified: 'Unverified',
+};
+
+export function getEffectiveVerificationLevel(camera: CameraRecord): VerificationLevel {
+  if (camera.verificationLevel) return camera.verificationLevel;
+  if (camera.status === 'unavailable') return 'unverified';
+  if (camera.status === 'external_only' || camera.playbackType === 'external') {
+    return 'metadata_verified';
+  }
+  if (camera.status === 'dynamic') return 'playback_verified';
+  if (camera.playbackType === 'image') return 'playback_verified';
+  if (camera.playbackType === 'mp4') return 'playback_verified';
+  if (camera.playbackType === 'hls' || camera.playbackType === 'mjpeg') {
+    return camera.browserVerified === false ? 'metadata_verified' : 'continuous_live_verified';
+  }
+  if (camera.playbackType === 'embed') {
+    if (camera.verificationMethod === 'youtube_iframe_api') {
+      return 'continuous_live_verified';
+    }
+    if (camera.verificationMethod === 'youtube_oembed') {
+      return 'thumbnail_verified';
+    }
+    if (camera.verificationMethod === 'browser_embed') {
+      return 'player_loaded';
+    }
+    return 'embed_permitted';
+  }
+  return 'metadata_verified';
+}
+
 export type DeliveryBadgeKind =
   | 'live_video'
   | 'refreshing_clip'
@@ -93,7 +131,26 @@ export function isRefreshingClipPlayback(playbackType: PlaybackType): boolean {
   return playbackType === 'mp4';
 }
 
-export function getDeliveryBadge(camera: CameraRecord): {
+export function hasAutoRefreshInterval(camera: Pick<CameraRecord, 'refreshSeconds'>): boolean {
+  return typeof camera.refreshSeconds === 'number' && Number.isFinite(camera.refreshSeconds) && camera.refreshSeconds > 0;
+}
+
+export function isContinuousLiveCamera(camera: CameraRecord): boolean {
+  if (!isDirectlyPlayable(camera)) return false;
+  if (!isLiveVideoPlayback(camera.playbackType)) return false;
+  if (
+    camera.verificationLevel !== undefined &&
+    camera.verificationLevel !== 'continuous_live_verified'
+  ) {
+    return false;
+  }
+  return true;
+}
+
+export function getDeliveryBadge(
+  camera: CameraRecord,
+  options?: { refreshDegraded?: boolean }
+): {
   label: string;
   shortLabel: string;
   badgeKind: DeliveryBadgeKind;
@@ -115,7 +172,17 @@ export function getDeliveryBadge(camera: CameraRecord): {
         };
   }
   if (isRefreshingClipPlayback(camera.playbackType)) {
-    const cadence = camera.refreshSeconds ? ` · ${Math.round(camera.refreshSeconds / 60)}m` : '';
+    const canRefresh = hasAutoRefreshInterval(camera) && !options?.refreshDegraded;
+    if (!canRefresh) {
+      return {
+        label: 'Looping Video Clip',
+        shortLabel: 'LOOPING VIDEO CLIP',
+        badgeKind: 'refreshing_clip',
+        isLiveVideo: false,
+      };
+    }
+    const sec = camera.refreshSeconds!;
+    const cadence = sec >= 120 ? ` · ${Math.round(sec / 60)}m` : ` · ${sec}s`;
     return {
       label: `Refreshing Video Clip${cadence}`,
       shortLabel: 'REFRESHING VIDEO CLIP',
@@ -124,6 +191,23 @@ export function getDeliveryBadge(camera: CameraRecord): {
     };
   }
   if (isLiveVideoPlayback(camera.playbackType)) {
+    if (!isContinuousLiveCamera(camera)) {
+      const effLevel = getEffectiveVerificationLevel(camera);
+      if (effLevel === 'playback_verified') {
+        return {
+          label: 'Looping Video Clip',
+          shortLabel: 'LOOPING VIDEO CLIP',
+          badgeKind: 'refreshing_clip',
+          isLiveVideo: false,
+        };
+      }
+      return {
+        label: 'Unverified Stream',
+        shortLabel: 'UNVERIFIED',
+        badgeKind: 'external',
+        isLiveVideo: false,
+      };
+    }
     return {
       label: PLAYBACK_LABELS[camera.playbackType],
       shortLabel: 'LIVE VIDEO',
@@ -224,9 +308,18 @@ export function filterCameras(
       return false;
     }
     if (filters.deliveryMode === 'live_video') {
-      if (!isDirectlyPlayable(cam) || !isLiveVideoPlayback(cam.playbackType)) return false;
+      if (!isContinuousLiveCamera(cam)) return false;
     } else if (filters.deliveryMode === 'refreshing_clip') {
-      if (!isDirectlyPlayable(cam) || !isRefreshingClipPlayback(cam.playbackType)) return false;
+      if (
+        !isDirectlyPlayable(cam) ||
+        !(
+          isRefreshingClipPlayback(cam.playbackType) ||
+          (isLiveVideoPlayback(cam.playbackType) &&
+            cam.verificationLevel === 'playback_verified')
+        )
+      ) {
+        return false;
+      }
     } else if (filters.deliveryMode === 'snapshot') {
       if (!isDirectlyPlayable(cam) || cam.playbackType !== 'image') return false;
     }

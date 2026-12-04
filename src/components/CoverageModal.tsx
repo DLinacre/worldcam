@@ -86,12 +86,14 @@ export function CoverageModal({
             </div>
 
             <div className="rounded-xl border border-purple-500/30 bg-purple-950/20 p-3">
-              <div className="text-[11px] text-purple-300">Refreshing Clips</div>
+              <div className="text-[11px] text-purple-300">Video Clips</div>
               <div className="mt-1 text-xl font-bold text-purple-300">
                 {refreshingClips.toLocaleString()}
               </div>
               <div className="mt-0.5 text-[10px] text-purple-400/80">
-                Periodic MP4 video clips
+                {typeof summary.autoRefreshingClipCameras === 'number'
+                  ? `${summary.autoRefreshingClipCameras.toLocaleString()} refreshing · ${(summary.loopingClipCameras ?? 0).toLocaleString()} looping`
+                  : 'Periodic MP4 video clips'}
               </div>
             </div>
 
@@ -126,6 +128,62 @@ export function CoverageModal({
               </div>
             </div>
           </div>
+
+          {/* 6-Tier Playback Verification Breakdown */}
+          {summary.verificationBreakdown && (
+            <div
+              data-testid="coverage-verification-breakdown"
+              className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5"
+            >
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                Playback Verification Evidence Tiers (Never Claimed from Thumbnail/oEmbed Alone)
+              </div>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-2.5 py-1.5">
+                  <div className="text-[10px] text-emerald-300">Continuous Live</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.continuousLiveVerified.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-teal-500/30 bg-teal-950/20 px-2.5 py-1.5">
+                  <div className="text-[10px] text-teal-300">Playback Verified</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.playbackVerified.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-sky-500/30 bg-sky-950/20 px-2.5 py-1.5">
+                  <div className="text-[10px] text-sky-300">Player Loaded</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.playerLoadedOnly.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-indigo-500/30 bg-indigo-950/20 px-2.5 py-1.5">
+                  <div className="text-[10px] text-indigo-300">Embed Permitted</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.embedPermittedOnly.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-300">Thumbnail Verified</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.thumbnailVerifiedOnly.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-400">Metadata Verified</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.metadataVerifiedOnly.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-rose-500/20 bg-rose-950/20 px-2.5 py-1.5">
+                  <div className="text-[10px] text-rose-300">Unavailable</div>
+                  <div className="text-sm font-bold text-white">
+                    {summary.verificationBreakdown.unverified.toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* UK, England, Yorkshire & Barnsley Regional Coverage Breakdown */}
           {uk && (

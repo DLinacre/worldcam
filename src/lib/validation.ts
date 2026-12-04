@@ -5,6 +5,7 @@ import type {
   CameraRecord,
   CatalogPayload,
   PlaybackType,
+  VerificationLevel,
   VerificationMethodType,
 } from './types';
 
@@ -41,9 +42,20 @@ const VALID_VERIFICATION_METHODS = new Set<VerificationMethodType>([
   'browser_hls',
   'browser_mjpeg',
   'browser_embed',
+  'youtube_iframe_api',
   'youtube_oembed',
   'dynamic_api',
   'not_applicable',
+]);
+
+const VALID_VERIFICATION_LEVELS = new Set<VerificationLevel>([
+  'continuous_live_verified',
+  'playback_verified',
+  'player_loaded',
+  'embed_permitted',
+  'thumbnail_verified',
+  'metadata_verified',
+  'unverified',
 ]);
 
 const FORBIDDEN_QUERY_KEY_PATTERNS = [
@@ -183,6 +195,35 @@ export function validateCameraRecord(
   ) {
     errors.push(
       `Camera ${camera.id}: invalid verificationMethod "${camera.verificationMethod}"`
+    );
+  }
+
+  if (
+    camera.verificationLevel !== undefined &&
+    !VALID_VERIFICATION_LEVELS.has(camera.verificationLevel)
+  ) {
+    errors.push(
+      `Camera ${camera.id}: invalid verificationLevel "${camera.verificationLevel}"`
+    );
+  }
+
+  // Never allow a camera to claim continuous_live_verified solely via youtube_oembed or thumbnail
+  if (
+    camera.verificationLevel === 'continuous_live_verified' &&
+    camera.verificationMethod === 'youtube_oembed'
+  ) {
+    errors.push(
+      `Camera ${camera.id}: cannot claim continuous_live_verified using youtube_oembed alone`
+    );
+  }
+
+  // Never allow recorded/looping MP4 clips or still images to claim continuous_live_verified
+  if (
+    camera.verificationLevel === 'continuous_live_verified' &&
+    (camera.playbackType === 'mp4' || camera.playbackType === 'image' || camera.playbackType === 'external')
+  ) {
+    errors.push(
+      `Camera ${camera.id}: ${camera.playbackType} cannot claim continuous_live_verified`
     );
   }
 
