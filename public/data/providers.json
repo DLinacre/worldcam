@@ -117,7 +117,7 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Served over HTTPS from s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk with MP4 clips + JPG stills.",
+    "corsNote": "Served over HTTPS from s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk as short refreshing MP4 video clips (~5–10s updated every 5 minutes) + JPG stills.",
     "verificationMethod": "Live HTTP 206 Range & browser <video> verification on jamcams.tfl.gov.uk (2026-12-04)",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
@@ -881,6 +881,210 @@
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on images.wsdot.wa.gov and tripcheck.com.",
     "verificationMethod": "Browser <img> & HTTPS endpoint verification on images.wsdot.wa.gov & tripcheck.com (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "northyorks-uk",
+    "name": "North Yorkshire Council Road & Weather Station Cameras",
+    "operator": "North Yorkshire Council",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.northyorks.gov.uk/roads-parking-and-travel/winter-service/road-cameras-and-weather-conditions",
+    "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "license": "UK Open Government Licence v3.0 (OGL v3.0)",
+    "attribution": "© North Yorkshire Council · Contains public sector information licensed under OGL v3.0",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS periodic snapshots from www.northyorks.gov.uk/nycc_weather_cameras/cameras/ updated every 10 minutes 24/7 across Selby, Harrogate, Yorkshire Dales, North York Moors, and Yorkshire Coast.",
+    "verificationMethod": "Council portal & headless Chromium <img> verification on www.northyorks.gov.uk (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "durham-uk",
+    "name": "Durham County Council Road Weather Cameras",
+    "operator": "Durham County Council",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.durham.gov.uk/weathercameras",
+    "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "license": "UK Open Government Licence v3.0 (OGL v3.0)",
+    "attribution": "© Durham County Council · Licensed under OGL v3.0",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS snapshots from www.durham.gov.uk/weathercameras?action=Camera&camId=* updated every 10 minutes across County Durham & North Pennines.",
+    "verificationMethod": "Council portal & headless Chromium <img> verification on www.durham.gov.uk (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "traffic-wales-uk",
+    "name": "Traffic Wales / Trafnidiaeth Cymru Trunk Road Cameras",
+    "operator": "Welsh Government — Traffic Wales",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://traffic.wales/cctv-cameras",
+    "termsUrl": "https://traffic.wales/copyright-statement",
+    "license": "UK Open Government Licence v3.0 (Crown Copyright — Welsh Government)",
+    "attribution": "© Crown copyright (Welsh Government · Traffic Wales) · OGL v3.0",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS snapshots from members.traffic.wales/cctvimages/*.jpg licensed explicitly under OGL v3.0.",
+    "verificationMethod": "Traffic Wales copyright audit & headless Chromium <img> verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "trafficwatch-ni-uk",
+    "name": "TrafficWatchNI Trunk & Urban Traffic Cameras",
+    "operator": "Department for Infrastructure (Northern Ireland) — TrafficWatchNI",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.trafficwatchni.com/twni/cameras",
+    "termsUrl": "https://www.trafficwatchni.com/twni/crown-copyright",
+    "license": "UK Open Government Licence v3.0 (Crown Copyright — DfI NI)",
+    "attribution": "© Crown copyright · Department for Infrastructure Northern Ireland (TrafficWatchNI)",
+    "embedPermitted": false,
+    "playbackTypes": [
+      "external"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Department for Infrastructure NI cctv.trafficwatchni.com enforces Referer/hotlink restrictions on cross-origin <img> requests; catalogued as official external portal links.",
+    "verificationMethod": "Chromium cross-origin <img> check + official portal link HTTP 200 check",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "yorkshire-live-uk",
+    "name": "Yorkshire Cathedral, University, Municipal & Heritage Live Streams",
+    "operator": "Wakefield Peregrine Project, University of Leeds, Bradford Broadband Systems, Visit Thirsk & NYMR",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://sustainability.leeds.ac.uk/peregrines/",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Public Live Embeds & Municipal Tourism Streams",
+    "attribution": "Courtesy of Wakefield Peregrine Project, University of Leeds, Bradford Broadband Systems, Visit Thirsk & NYMR",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "hls",
+      "embed",
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Includes Wakefield Cathedral Spire Cam (14.5 km N of Barnsley), Leeds Parkinson Tower ipcamlive embeds, Bradford City Centre YouTube Live, Thirsk Market Place HLS (.m3u8), NYMR Goathland FreeCam (paid NYMR member streams excluded), and Robin Hood's Bay coastal snapshot.",
+    "verificationMethod": "YouTube oEmbed, HLS segment check & headless Chromium verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "railcam-uk",
+    "name": "Railcam UK & Heritage Railway Public Live Streams",
+    "operator": "Railcam UK, Network Rail, KWVR, Severn Valley Railway, Bluebell Railway & Ffestiniog Railway",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.youtube.com/@RailcamUKLive",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official YouTube Public Live Embed",
+    "attribution": "Courtesy of Railcam UK and partner heritage/national railways",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Public free-to-view YouTube live embeds including York ROC (Network Rail partnership), York Sidings, KWVR Oakworth, Horton-in-Ribblesdale, Newcastle, Crewe, Dawlish, Severn Valley, Bluebell, West Somerset & Ffestiniog.",
+    "verificationMethod": "YouTube oEmbed 200 OK & headless Chromium thumbnail verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "england-live-uk",
+    "name": "English Council, University, Harbour & Coastal Live Streams",
+    "operator": "Dorset Council, University of Oxford, Solent Ships, Abbey Road Studios & Regional Harbour Operators",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.dorsetcouncil.gov.uk/",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Council / Institutional YouTube Public Embed & HTTPS Snapshots",
+    "attribution": "Courtesy of Dorset Council, Oxford Martin School, Solent Ships & respective local operators",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed",
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Public YouTube live embeds and HTTPS coastal snapshots across North East, Cumbria, Oxford, London, Southampton/Solent, Isle of Wight, Sussex, Kent, Dorset, Devon & Cornwall.",
+    "verificationMethod": "YouTube oEmbed 200 OK & headless Chromium verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "scotland-wales-live-uk",
+    "name": "Scottish, Welsh & Northern Irish Public Live Streams",
+    "operator": "Scottish, Welsh & Northern Irish Civic, Yacht Club, Harbour & Wildlife Operators",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.cne-siar.gov.uk/",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Council / Charity YouTube Public Embed & HTTPS Snapshots",
+    "attribution": "Stream courtesy of respective Scottish, Welsh & Northern Irish public camera operators",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed",
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Public HTTPS YouTube and browser iframe embeds explicitly published for third-party web viewing (verified for X-Frame-Options / frame-ancestors).",
+    "verificationMethod": "YouTube oEmbed 200 OK & headless Chromium verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "national-highways-uk",
+    "name": "National Highways — Traffic England Official Portal",
+    "operator": "National Highways (Department for Transport)",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.trafficengland.com/",
+    "termsUrl": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/traffic-cameracctv-services/",
+    "license": "Crown Copyright · National Highways HETC Terms (No Unauthorized Image Rebroadcasting)",
+    "attribution": "National Highways — Traffic England (Official External Portal Link)",
+    "embedPermitted": false,
+    "playbackTypes": [
+      "external"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "National Highways VIH / HETC Clause 2.7 & 2.11 prohibits unauthorized image rebroadcasting without media-partner approval; WorldCam links transparently to official Traffic England motorway pages (including M1 J34–J38 around Barnsley, Sheffield, Rotherham, Doncaster, M62 & A63) and never counts them as in-app playable.",
+    "verificationMethod": "National Highways VIH & HETC Terms legal audit (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "uk-restricted-portals",
+    "name": "UK Municipal, River & Heritage Official Webcam Portals (External Link Only)",
+    "operator": "Farson Digital Watercams, University of Sheffield, Virtual Huddersfield, Traffic Scotland & Local Operators",
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "website": "https://www.traffic.gov.scot/traffic-cameras",
+    "termsUrl": "https://trafficscotland.org/copyright",
+    "license": "Operator Copyright / Anti-Hotlinking Terms — Official Source Link Only",
+    "attribution": "Respective Official UK Camera Operators (Linked Externally)",
+    "embedPermitted": false,
+    "playbackTypes": [
+      "external"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Respects Farson Digital Watercams copyright (Penistone River Don in Barnsley Borough), Traffic Scotland no-image-hyperlinking rules, Virtual Huddersfield copyright, HTTP-only endpoints (Nottingham Travelwise, Hull EWWA), and institutional portals without proxying or hotlinking.",
+    "verificationMethod": "Operator copyright & HTTPS mixed-content audit (2026-12-04)",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   }
 ]

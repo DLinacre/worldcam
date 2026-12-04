@@ -1,7 +1,10 @@
+import type { FilterState, RegionPreset } from './types';
+
 const FAVOURITES_KEY = 'worldcam:favourites:v1';
 const RECENT_KEY = 'worldcam:recent:v1';
 const THEME_KEY = 'worldcam:theme:v1';
 const SPIN_KEY = 'worldcam:spin:v1';
+const REGION_PREF_KEY = 'worldcam:region-pref:v1';
 
 const MAX_RECENT_ITEMS = 30;
 
@@ -94,3 +97,48 @@ export function loadSpinPreference(): boolean {
 export function saveSpinPreference(enabled: boolean): void {
   safeWriteJson(SPIN_KEY, enabled);
 }
+
+export interface SavedRegionPreference {
+  preset: RegionPreset | 'custom';
+  filters?: Partial<FilterState>;
+  savedAt: string;
+}
+
+const VALID_REGION_PRESETS = new Set<string>([
+  'barnsley',
+  'south_yorkshire',
+  'yorkshire',
+  'england',
+  'uk',
+  'world',
+  'custom',
+]);
+
+export function loadRegionPreference(): SavedRegionPreference | null {
+  const raw = safeReadJson<unknown>(REGION_PREF_KEY, null);
+  if (!raw || typeof raw !== 'object') return null;
+  const candidate = raw as Partial<SavedRegionPreference>;
+  if (typeof candidate.preset !== 'string' || !VALID_REGION_PRESETS.has(candidate.preset)) {
+    return null;
+  }
+  return {
+    preset: candidate.preset as RegionPreset | 'custom',
+    filters:
+      candidate.filters && typeof candidate.filters === 'object'
+        ? candidate.filters
+        : undefined,
+    savedAt: typeof candidate.savedAt === 'string' ? candidate.savedAt : '',
+  };
+}
+
+export function saveRegionPreference(pref: {
+  preset: RegionPreset | 'custom';
+  filters?: Partial<FilterState>;
+}): void {
+  safeWriteJson<SavedRegionPreference>(REGION_PREF_KEY, {
+    preset: pref.preset,
+    filters: pref.filters,
+    savedAt: new Date().toISOString(),
+  });
+}
+

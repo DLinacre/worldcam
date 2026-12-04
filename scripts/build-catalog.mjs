@@ -199,28 +199,123 @@ function cleanSlug(str) {
     .slice(0, 72);
 }
 
+const BARNSLEY_CENTER = {
+  name: 'Barnsley, South Yorkshire',
+  lat: 53.5526,
+  lon: -1.4797,
+};
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function computeSourceFingerprint(cam) {
+  const raw = `${cam.playbackType}|${cam.playbackUrl || ''}|${cam.fallbackUrl || ''}|${cam.sourceUrl || ''}`;
+  return crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16);
+}
+
 function inferVerificationMethod(cam) {
   if (cam.status === 'external_only' || cam.status === 'unavailable') return 'not_applicable';
   if (cam.status === 'dynamic') return 'dynamic_api';
-  if (cam.playbackType === 'embed') return 'youtube_oembed';
+  if (cam.playbackType === 'embed') {
+    return String(cam.playbackUrl || '').includes('youtube')
+      ? 'youtube_iframe_api'
+      : 'browser_embed';
+  }
   if (cam.playbackType === 'hls') return 'browser_hls';
   if (cam.playbackType === 'mp4') return 'browser_video';
   if (cam.playbackType === 'mjpeg') return 'browser_mjpeg';
   return 'browser_img';
 }
 
+function inferVerificationLevel(cam) {
+  if (cam.status === 'unavailable') return 'unverified';
+  if (cam.status === 'external_only' || cam.playbackType === 'external') return 'metadata_verified';
+  if (!cam.browserVerified) {
+    return 'metadata_verified';
+  }
+  if (cam.verificationMethod === 'youtube_oembed') {
+    return 'thumbnail_verified';
+  }
+  if (cam.playbackType === 'hls' || cam.playbackType === 'mjpeg') {
+    return 'continuous_live_verified';
+  }
+  if (cam.playbackType === 'embed') {
+    return cam.verificationMethod === 'youtube_iframe_api' || cam.verificationMethod === 'browser_embed'
+      ? 'continuous_live_verified'
+      : 'thumbnail_verified';
+  }
+  return 'playback_verified';
+}
+
 function isLiveVideoPlayback(pt) {
-  return pt === 'hls' || pt === 'mp4' || pt === 'mjpeg' || pt === 'embed';
+  return pt === 'hls' || pt === 'mjpeg' || pt === 'embed';
+}
+
+function isContinuousLiveCamera(cam) {
+  const playable =
+    (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
+  if (!playable || !isLiveVideoPlayback(cam.playbackType)) return false;
+  return cam.verificationLevel === 'continuous_live_verified';
+}
+
+function makeUkRegionBucket(name) {
+  return {
+    name,
+    total: 0,
+    playable: 0,
+    liveVideo: 0,
+    embedPermitted: 0,
+    refreshingClip: 0,
+    snapshot: 0,
+    externalOnly: 0,
+    unavailable: 0,
+  };
+}
+
+function accumulateUkBucket(
+  bucket,
+  { playable, liveVideo, embedPermitted, refreshingClip, snapshot, status }
+) {
+  bucket.total++;
+  if (playable) bucket.playable++;
+  if (liveVideo) bucket.liveVideo++;
+  if (embedPermitted) bucket.embedPermitted++;
+  if (refreshingClip) bucket.refreshingClip++;
+  if (snapshot) bucket.snapshot++;
+  if (status === 'external_only') bucket.externalOnly++;
+  if (status === 'unavailable') bucket.unavailable++;
 }
 
 function computeSummary(cameras, providers) {
   let verifiedPlayableFeeds = 0;
   let dynamicLiveFeeds = 0;
   let liveVideoCameras = 0;
+  let embedPermittedCameras = 0;
+  let refreshingClipCameras = 0;
+  let autoRefreshingClipCameras = 0;
+  let loopingClipCameras = 0;
   let staticSnapshotCameras = 0;
   let dynamicSnapshotCameras = 0;
   let externalLinkOnlyCameras = 0;
   let knownUnavailableCameras = 0;
+
+  const verificationBreakdown = {
+    continuousLiveVerified: 0,
+    playbackVerified: 0,
+    playerLoadedOnly: 0,
+    embedPermittedOnly: 0,
+    thumbnailVerifiedOnly: 0,
+    metadataVerifiedOnly: 0,
+    unverified: 0,
+  };
 
   const playbackTypeCounts = { hls: 0, mjpeg: 0, mp4: 0, image: 0, embed: 0, external: 0 };
   const categoryCounts = {
@@ -236,11 +331,70 @@ function computeSummary(cameras, providers) {
   const continentMap = new Map();
   const countryMap = new Map();
 
+  // UK & Yorkshire breakdown accumulators
+  let totalUkRegistered = 0;
+  let totalUkPlayable = 0;
+  let totalUkLiveVideo = 0;
+  let totalUkEmbedPermitted = 0;
+  let totalUkRefreshingClips = 0;
+  let totalUkSnapshots = 0;
+  let totalUkExternalOnly = 0;
+  let totalUkUnavailable = 0;
+  let nearestPlayableToBarnsleyKm = null;
+  let nearestPlayableToBarnsleyName = null;
+
+  const proximityRadii = [10, 25, 50, 100, 200];
+  const proximityBuckets = proximityRadii.map((radiusKm) => ({
+    radiusKm,
+    total: 0,
+    playable: 0,
+    liveVideo: 0,
+    embedPermitted: 0,
+    snapshot: 0,
+    externalOnly: 0,
+  }));
+
+  const ukNationsOrder = ['England', 'Wales', 'Scotland', 'Northern Ireland'];
+  const ukNationBuckets = new Map(ukNationsOrder.map((n) => [n, makeUkRegionBucket(n)]));
+
+  const englishRegionsOrder = [
+    'Yorkshire and the Humber',
+    'London',
+    'South East',
+    'South West',
+    'North East',
+    'North West',
+    'West Midlands',
+    'East Midlands',
+    'East of England',
+  ];
+  const englishRegionBuckets = new Map(englishRegionsOrder.map((r) => [r, makeUkRegionBucket(r)]));
+
+  const yorkshireSubOrder = [
+    'South Yorkshire',
+    'West Yorkshire',
+    'North Yorkshire',
+    'East Riding of Yorkshire',
+  ];
+  const yorkshireSubBuckets = new Map(yorkshireSubOrder.map((s) => [s, makeUkRegionBucket(s)]));
+
   for (const cam of cameras) {
     const playable =
       (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
-    const liveVideo = playable && isLiveVideoPlayback(cam.playbackType);
+    const liveVideo = isContinuousLiveCamera(cam);
     const snapshot = playable && cam.playbackType === 'image';
+    const embedPermitted =
+      playable && isLiveVideoPlayback(cam.playbackType) && !liveVideo;
+    const refreshingClip = playable && !liveVideo && !embedPermitted && !snapshot;
+
+    const vLevel = cam.verificationLevel || inferVerificationLevel(cam);
+    if (vLevel === 'continuous_live_verified') verificationBreakdown.continuousLiveVerified++;
+    else if (vLevel === 'playback_verified') verificationBreakdown.playbackVerified++;
+    else if (vLevel === 'player_loaded') verificationBreakdown.playerLoadedOnly++;
+    else if (vLevel === 'embed_permitted') verificationBreakdown.embedPermittedOnly++;
+    else if (vLevel === 'thumbnail_verified') verificationBreakdown.thumbnailVerifiedOnly++;
+    else if (vLevel === 'metadata_verified') verificationBreakdown.metadataVerifiedOnly++;
+    else verificationBreakdown.unverified++;
 
     if (cam.status === 'verified') verifiedPlayableFeeds++;
     else if (cam.status === 'dynamic') dynamicLiveFeeds++;
@@ -248,7 +402,15 @@ function computeSummary(cameras, providers) {
     else knownUnavailableCameras++;
 
     if (liveVideo) liveVideoCameras++;
-    else if (snapshot) {
+    else if (embedPermitted) embedPermittedCameras++;
+    else if (refreshingClip) {
+      refreshingClipCameras++;
+      if (cam.playbackType === 'mp4' && typeof cam.refreshSeconds === 'number' && cam.refreshSeconds > 0) {
+        autoRefreshingClipCameras++;
+      } else {
+        loopingClipCameras++;
+      }
+    } else if (snapshot) {
       if (cam.status === 'dynamic') dynamicSnapshotCameras++;
       else staticSnapshotCameras++;
     }
@@ -269,13 +431,63 @@ function computeSummary(cameras, providers) {
       count: 0,
       playableCount: 0,
       liveVideoCount: 0,
+      refreshingClipCount: 0,
       snapshotCount: 0,
     };
     country.count++;
     if (playable) country.playableCount++;
     if (liveVideo) country.liveVideoCount++;
+    if (refreshingClip) country.refreshingClipCount++;
     if (snapshot) country.snapshotCount++;
     countryMap.set(cam.countryCode, country);
+
+    if (cam.countryCode === 'GB') {
+      totalUkRegistered++;
+      if (playable) totalUkPlayable++;
+      if (liveVideo) totalUkLiveVideo++;
+      if (embedPermitted) totalUkEmbedPermitted++;
+      if (refreshingClip) totalUkRefreshingClips++;
+      if (snapshot) totalUkSnapshots++;
+      if (cam.status === 'external_only') totalUkExternalOnly++;
+      if (cam.status === 'unavailable') totalUkUnavailable++;
+
+      const distKm = haversineKm(BARNSLEY_CENTER.lat, BARNSLEY_CENTER.lon, cam.lat, cam.lon);
+      if (playable && (nearestPlayableToBarnsleyKm === null || distKm < nearestPlayableToBarnsleyKm)) {
+        nearestPlayableToBarnsleyKm = Number(distKm.toFixed(1));
+        nearestPlayableToBarnsleyName = cam.name;
+      }
+
+      for (const pb of proximityBuckets) {
+        if (distKm <= pb.radiusKm) {
+          pb.total++;
+          if (playable) pb.playable++;
+          if (liveVideo) pb.liveVideo++;
+          if (embedPermitted) pb.embedPermitted++;
+          if (snapshot) pb.snapshot++;
+          if (cam.status === 'external_only') pb.externalOnly++;
+        }
+      }
+
+      const flags = { playable, liveVideo, embedPermitted, refreshingClip, snapshot, status: cam.status };
+      if (cam.ukNation) {
+        if (!ukNationBuckets.has(cam.ukNation)) {
+          ukNationBuckets.set(cam.ukNation, makeUkRegionBucket(cam.ukNation));
+        }
+        accumulateUkBucket(ukNationBuckets.get(cam.ukNation), flags);
+      }
+      if (cam.ukNation === 'England' && cam.ukRegion) {
+        if (!englishRegionBuckets.has(cam.ukRegion)) {
+          englishRegionBuckets.set(cam.ukRegion, makeUkRegionBucket(cam.ukRegion));
+        }
+        accumulateUkBucket(englishRegionBuckets.get(cam.ukRegion), flags);
+      }
+      if (cam.ukRegion === 'Yorkshire and the Humber' && cam.ukSubRegion) {
+        if (!yorkshireSubBuckets.has(cam.ukSubRegion)) {
+          yorkshireSubBuckets.set(cam.ukSubRegion, makeUkRegionBucket(cam.ukSubRegion));
+        }
+        accumulateUkBucket(yorkshireSubBuckets.get(cam.ukSubRegion), flags);
+      }
+    }
   }
 
   return {
@@ -284,11 +496,16 @@ function computeSummary(cameras, providers) {
     verifiedPlayableFeeds,
     dynamicLiveFeeds,
     liveVideoCameras,
+    embedPermittedCameras,
+    refreshingClipCameras,
+    autoRefreshingClipCameras,
+    loopingClipCameras,
     periodicSnapshotCameras: staticSnapshotCameras + dynamicSnapshotCameras,
     staticSnapshotCameras,
     dynamicSnapshotCameras,
     externalLinkOnlyCameras,
     knownUnavailableCameras,
+    verificationBreakdown,
     supportedCountriesCount: countryMap.size,
     supportedContinentsCount: continentMap.size,
     verifiedProvidersCount: providers.length,
@@ -298,6 +515,23 @@ function computeSummary(cameras, providers) {
       .map(([continent, s]) => ({ continent, count: s.count, playableCount: s.playableCount }))
       .sort((a, b) => b.count - a.count),
     countries: Array.from(countryMap.values()).sort((a, b) => b.count - a.count),
+    ukCoverage: {
+      barnsleyCenter: BARNSLEY_CENTER,
+      totalUkRegistered,
+      totalUkPlayable,
+      totalUkLiveVideo,
+      totalUkEmbedPermitted,
+      totalUkRefreshingClips,
+      totalUkSnapshots,
+      totalUkExternalOnly,
+      totalUkUnavailable,
+      nearestPlayableToBarnsleyKm,
+      nearestPlayableToBarnsleyName,
+      proximityFromBarnsley: proximityBuckets,
+      nations: Array.from(ukNationBuckets.values()),
+      englishRegions: Array.from(englishRegionBuckets.values()),
+      yorkshireSubRegions: Array.from(yorkshireSubBuckets.values()),
+    },
   };
 }
 
@@ -317,8 +551,17 @@ function validateCommittedCatalog() {
   if (s.periodicSnapshotCameras !== s.staticSnapshotCameras + s.dynamicSnapshotCameras) {
     throw new Error('Summary periodicSnapshotCameras mismatch');
   }
+  if (
+    s.totalInPagePlayable !==
+    s.liveVideoCameras +
+      (s.embedPermittedCameras ?? 0) +
+      (s.refreshingClipCameras ?? 0) +
+      s.periodicSnapshotCameras
+  ) {
+    throw new Error('Summary delivery breakdown mismatch');
+  }
   console.log(
-    `[catalog:validate] OK: ${catalog.cameras.length} cameras across ${s.supportedCountriesCount} countries & ${providers.length} providers.`
+    `[catalog:validate] OK: ${catalog.cameras.length} cameras across ${s.supportedCountriesCount} countries & ${providers.length} providers (UK: ${s.ukCoverage?.totalUkRegistered ?? 0}).`
   );
 }
 
@@ -394,6 +637,9 @@ async function main() {
       countryCode: raw.countryCode,
       city: String(raw.city || 'Regional').trim(),
       ...(raw.region ? { region: String(raw.region).trim() } : {}),
+      ...(raw.ukNation ? { ukNation: raw.ukNation } : {}),
+      ...(raw.ukRegion ? { ukRegion: String(raw.ukRegion).trim() } : {}),
+      ...(raw.ukSubRegion ? { ukSubRegion: String(raw.ukSubRegion).trim() } : {}),
       ...(raw.continent ? { continent: raw.continent } : {}),
       lat: Number(lat.toFixed(6)),
       lon: Number(lon.toFixed(6)),
@@ -414,7 +660,8 @@ async function main() {
       lastVerifiedAt: raw.lastVerifiedAt || BUILD_TIMESTAMP,
       lastSuccessAt: playable ? raw.lastSuccessAt ?? null : null,
       browserVerified: Boolean(raw.browserVerified ?? false),
-      verificationMethod: raw.verificationMethod || inferVerificationMethod({ status, playbackType }),
+      verificationMethod:
+        raw.verificationMethod || inferVerificationMethod({ status, playbackType, playbackUrl }),
       ...(raw.verificationError ? { verificationError: raw.verificationError } : {}),
       nextCheckAfter: NEXT_CHECK_AFTER,
       ...(featured ? { featured: true } : {}),
@@ -423,6 +670,8 @@ async function main() {
         : {}),
       ...(raw.tags?.length ? { tags: Array.from(new Set(raw.tags)) } : {}),
     };
+    cam.sourceFingerprint = computeSourceFingerprint(cam);
+    cam.verificationLevel = raw.verificationLevel || inferVerificationLevel(cam);
 
     cameras.push(cam);
   }
@@ -430,6 +679,10 @@ async function main() {
   // 1. Curated Landmarks & Direct Agency Portals
   const curated = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'curated-landmarks.json'), 'utf8'));
   for (const c of curated.cameras) addCamera(c);
+
+  // 1b. WorldCam 2.1 Barnsley, Yorkshire, England & UK Expansion
+  const ukExpansion = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'uk-expansion.json'), 'utf8'));
+  for (const c of ukExpansion.cameras) addCamera(c);
 
   // 2. USGS Volcanoes (HVO + AshCam API)
   const usgsVolcanoes = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'usgs-volcanoes.json'), 'utf8'));
@@ -790,14 +1043,17 @@ async function main() {
     atlasBySrc.get(item.src).push(item);
   }
 
-  // 8a. Transport for London (TfL) JamCams — all ~800 MP4 video + JPG fallback
+  // 8a. Transport for London (TfL) JamCams — all ~800 refreshing MP4 clips + JPG fallback
   for (const c of (atlasBySrc.get('TfL JamCams') || []).filter((x) => x.video && x.img)) {
     addCamera(
       {
         id: cleanSlug(c.id),
         name: `London — ${c.name}`,
         city: 'London',
-        region: 'Greater London',
+        region: 'London',
+        ukNation: 'England',
+        ukRegion: 'London',
+        ukSubRegion: 'Greater London',
         country: 'United Kingdom',
         countryCode: 'GB',
         continent: 'Europe',
@@ -813,7 +1069,7 @@ async function main() {
         status: 'verified',
         refreshSeconds: 300,
         featured: c.name.includes('Westminster') || c.name.includes('Tower Bridge') || c.name.includes('Piccadilly'),
-        tags: ['london', 'uk', 'tfl', 'jamcam', 'mp4'],
+        tags: ['london', 'england', 'uk', 'tfl', 'jamcam', 'mp4', 'refreshing-clip'],
       },
       { dedupePole: true }
     );
@@ -1255,9 +1511,22 @@ async function main() {
     const verData = JSON.parse(fs.readFileSync(verificationFile, 'utf8'));
     const byId = new Map(Object.entries(verData.results || {}));
     let applied = 0;
+    let skippedModified = 0;
     for (const cam of cameras) {
       const rec = byId.get(cam.id);
-      if (!rec) continue;
+      if (!rec) {
+        cam.verificationLevel = inferVerificationLevel(cam);
+        continue;
+      }
+
+      // If camera URL or playbackType was modified since last verification, force fresh verification
+      if (rec.sourceFingerprint && rec.sourceFingerprint !== cam.sourceFingerprint) {
+        skippedModified++;
+        cam.browserVerified = false;
+        cam.verificationLevel = inferVerificationLevel(cam);
+        continue;
+      }
+
       applied++;
       if (rec.status) cam.status = rec.status === 'live' ? 'verified' : rec.status;
       if (rec.lastVerifiedAt) {
@@ -1267,6 +1536,38 @@ async function main() {
       if (rec.lastSuccessAt !== undefined) cam.lastSuccessAt = rec.lastSuccessAt;
       if (rec.browserVerified !== undefined) cam.browserVerified = rec.browserVerified;
       if (rec.verificationMethod) cam.verificationMethod = rec.verificationMethod;
+
+      // Never treat legacy youtube_oembed or generic browser_embed without explicit 2.2 verificationLevel
+      // as conclusive continuous live video playback: mark browserVerified=false so 2.2 verifier re-tests it
+      if (
+        cam.playbackType === 'embed' &&
+        !rec.verificationLevel &&
+        (cam.verificationMethod === 'youtube_oembed' || cam.verificationMethod === 'browser_embed')
+      ) {
+        cam.browserVerified = false;
+        cam.verificationLevel =
+          cam.verificationMethod === 'youtube_oembed' ? 'thumbnail_verified' : 'player_loaded';
+      } else if (rec.verificationLevel) {
+        cam.verificationLevel = rec.verificationLevel;
+        // Convert non-confirmed generic embeds (e.g. player_loaded / thumbnail_verified) to external_only,
+        // while keeping embed_permitted YouTube embeds playable in-page for real users with browserVerified=false
+        // (so they are NEVER claimed as continuous_live_verified or LIVE VIDEO).
+        if (
+          cam.playbackType === 'embed' &&
+          cam.status === 'verified' &&
+          rec.verificationLevel !== 'continuous_live_verified' &&
+          rec.verificationLevel !== 'playback_verified' &&
+          rec.verificationLevel !== 'embed_permitted'
+        ) {
+          cam.status = 'external_only';
+          cam.playbackType = 'external';
+          cam.playbackUrl = cam.sourceUrl;
+          cam.browserVerified = false;
+        }
+      } else {
+        cam.verificationLevel = inferVerificationLevel(cam);
+      }
+
       if (rec.verificationError) {
         cam.verificationError = rec.verificationError;
         if (cam.status === 'unavailable' && !cam.note) cam.note = rec.verificationError;
@@ -1276,9 +1577,25 @@ async function main() {
       if (rec.nextCheckAfter) cam.nextCheckAfter = rec.nextCheckAfter;
       if (cam.status === 'unavailable') {
         cam.browserVerified = false;
+        cam.verificationLevel = 'unverified';
+      } else if (cam.status === 'external_only') {
+        cam.browserVerified = false;
+        if (cam.playbackType !== 'external') {
+          cam.playbackType = 'external';
+          cam.playbackUrl = cam.sourceUrl;
+        }
+        if (
+          cam.verificationLevel === 'continuous_live_verified' ||
+          cam.verificationLevel === 'playback_verified' ||
+          cam.verificationLevel === 'unverified'
+        ) {
+          cam.verificationLevel = 'metadata_verified';
+        }
       }
     }
-    console.log(`[verification] Applied ${applied} empirical verification records from verification-results.json`);
+    console.log(
+      `[verification] Applied ${applied} empirical verification records (${skippedModified} modified feeds queued for fresh check)`
+    );
   }
 
   if (cameras.length < MIN_CAMERAS) {
@@ -1290,7 +1607,7 @@ async function main() {
   const summary = computeSummary(cameras, providers);
 
   const catalog = {
-    version: '2.0.0',
+    version: '2.2.0',
     generatedAt: BUILD_TIMESTAMP,
     provenance: {
       schemaVersion: lock.schemaVersion,
@@ -1311,7 +1628,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'providers.json'), `${JSON.stringify(providers, null, 2)}\n`);
 
   console.log(
-    `[catalog:build] Generated WorldCam v${catalog.version}: ${summary.totalRegisteredCameras} total entries (${summary.totalInPagePlayable} playable in-page: ${summary.liveVideoCameras} live video + ${summary.periodicSnapshotCameras} periodic snapshots [${summary.staticSnapshotCameras} static + ${summary.dynamicSnapshotCameras} dynamic API], ${summary.externalLinkOnlyCameras} external_only, ${summary.knownUnavailableCameras} unavailable) across ${summary.supportedCountriesCount} countries & ${summary.supportedContinentsCount} continents.`
+    `[catalog:build] Generated WorldCam v${catalog.version}: ${summary.totalRegisteredCameras} total entries (${summary.totalInPagePlayable} playable in-page: ${summary.liveVideoCameras} live video + ${summary.refreshingClipCameras} refreshing clips + ${summary.periodicSnapshotCameras} periodic snapshots [${summary.staticSnapshotCameras} static + ${summary.dynamicSnapshotCameras} dynamic API], ${summary.externalLinkOnlyCameras} external_only, ${summary.knownUnavailableCameras} unavailable) across ${summary.supportedCountriesCount} countries & ${summary.supportedContinentsCount} continents (UK: ${summary.ukCoverage.totalUkRegistered} total / ${summary.ukCoverage.totalUkPlayable} playable).`
   );
 }
 

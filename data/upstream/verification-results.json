@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:37:34.763Z",
+  "updatedAt": "2026-12-04T16:46:31.790Z",
   "results": {
     "cl-eso-elt-west": {
       "status": "unavailable",
@@ -95,19 +95,25 @@
     },
     "ar-bariloche-patagonia-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f4e7f4828465790d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "br-rio-copacabana-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "47947fa611aa5ea5",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "ca-calgary-cam1": {
       "status": "verified",
@@ -665,11 +671,14 @@
     },
     "na-namib-desert-waterhole-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "41e8e52fa7d249c2",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-vdot-virginia-us-1-mm-84-sb": {
       "status": "verified",
@@ -1194,11 +1203,14 @@
     },
     "na-etosha-okaukuejo-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4d00de08354137cc",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-vdot-virginia-us-29-us-29-bus-front-street": {
       "status": "verified",
@@ -1635,11 +1647,14 @@
     },
     "ke-chyulu-hills-ol-donyo-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "c1e91acd451d180e",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "usgs-ak_approach_to_mendenhall_river_at_melvin_park_near_auke_bay": {
       "status": "verified",
@@ -2111,12 +2126,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "za-tembe-elephant-park-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "038627b60614daec",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "jp-mlit-310497018": {
       "status": "verified",
@@ -2553,11 +2571,14 @@
     },
     "za-olifants-river-balule-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "64848967ce676dcc",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "nz-122": {
       "status": "verified",
@@ -2949,11 +2970,14 @@
     },
     "ro-brasov-council-square-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "33fdd5e136361dfd",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-seattle_sdot-us---seattle---3rd-ave-denny-way": {
       "status": "verified",
@@ -3397,11 +3421,14 @@
     },
     "az-baku-azneft-square-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f764bed713f3c34d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-ladotd_511-us---louisiana---us-190---us-190-at-choctaw-o-neal": {
       "status": "verified",
@@ -3748,11 +3775,14 @@
     },
     "tw-taichung-gaomei-wetlands-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f421f3d836b28033",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-kita0009": {
       "status": "verified",
@@ -4099,11 +4129,14 @@
     },
     "tw-taichung-wanggao-nightview-yt": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4636dd8d127bd696",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "jp-mlit-310497007": {
       "status": "verified",
@@ -4382,12 +4415,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "us-usgs-kilauea-live-yt": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "b760ef4de395117c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-min0111": {
       "status": "verified",
@@ -4723,11 +4759,14 @@
     },
     "kyoto-tourism-01nt87vrcqk": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "be18f380bc3519b8",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-115": {
       "status": "verified",
@@ -4979,11 +5018,14 @@
     },
     "kyoto-tourism-372yduhx8dq": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ee3952e7c673adcb",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hk-aid01113": {
       "status": "verified",
@@ -5240,12 +5282,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-5ica9fip_ng": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "ca053ea642594a2f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-dam-21": {
       "status": "verified",
@@ -5518,11 +5563,14 @@
     },
     "kyoto-tourism-5hlp34dhcfk": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "aa5cf433e049e40f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "qld-124": {
       "status": "verified",
@@ -5756,11 +5804,14 @@
     },
     "kyoto-tourism-abjkht5zrf4": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "fa5889e4d2609311",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "jp-mlit-310497010": {
       "status": "verified",
@@ -5993,11 +6044,14 @@
     },
     "kyoto-tourism-ahfqvpje_yk": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "654c1dc51cffa2f8",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-shi0157": {
       "status": "verified",
@@ -6271,11 +6325,14 @@
     },
     "kyoto-tourism-j3xhbugwrqc": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "be6e7bb9a74e6cd3",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-266": {
       "status": "verified",
@@ -6519,11 +6576,14 @@
     },
     "kyoto-tourism-mmebdrfrhya": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "d5ce3de2d6119caf",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-shi0158": {
       "status": "verified",
@@ -6771,11 +6831,14 @@
     },
     "kyoto-tourism-p0jnz4sebsg": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "7169ecb26c494f9f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-268": {
       "status": "verified",
@@ -6992,11 +7055,14 @@
     },
     "kyoto-tourism-qkqhuf0o3yw": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "c4541475f7c04179",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "jp-mlit-310497004": {
       "status": "verified",
@@ -7285,11 +7351,14 @@
     },
     "kyoto-tourism-z37howhigkw": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ee0050b084e3e0ed",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "ee-tln-232": {
       "status": "verified",
@@ -7486,11 +7555,14 @@
     },
     "kyoto-tourism-bk9vpkisrnq": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "76416348e878e189",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-kita0023": {
       "status": "verified",
@@ -7831,11 +7903,14 @@
     },
     "kyoto-tourism-bamboo-forest": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "1fcdc23f3e456d27",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-deldot-delaware-us-301-south-of-de-299-split---md-line-weigh-station": {
       "status": "unavailable",
@@ -7979,11 +8054,14 @@
     },
     "kyoto-tourism-cunyppk7enk": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "6c6988dd66f63001",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "tfl-00001.01426": {
       "status": "verified",
@@ -8148,11 +8226,14 @@
     },
     "kyoto-tourism-ejaqpcds1cy": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ecbbf808a123f4fb",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-276": {
       "status": "verified",
@@ -8343,11 +8424,14 @@
     },
     "kyoto-tourism-evmpyqnpwxq": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ebedc26dedc63141",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-kita0027": {
       "status": "verified",
@@ -8562,11 +8646,14 @@
     },
     "kyoto-tourism-iubbyrwiezo": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4a4994c8bf85d2b7",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-278": {
       "status": "verified",
@@ -8758,11 +8845,14 @@
     },
     "kyoto-tourism-kfxybm56wpk": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a56ec3b4304cfe8c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-279": {
       "status": "verified",
@@ -8970,11 +9060,14 @@
     },
     "kyoto-tourism-meqmdnlcpgy": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a2287e89760c527f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "tfl-00001.01437": {
       "status": "verified",
@@ -9191,11 +9284,14 @@
     },
     "kyoto-tourism-niqh-vfzbs4": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "552643913d1db77a",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "ee-tln-182": {
       "status": "verified",
@@ -9351,12 +9447,15 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-qz2ghbe3zc0": {
-      "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "3a427f469252e290",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: We're experiencing technical difficulties.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-min0053": {
       "status": "verified",
@@ -9571,11 +9670,14 @@
     },
     "kyoto-tourism-rjqzjpejnc4": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "0439f2fe81470b7c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "us-seattle_sdot-us---seattle---lake-city-way-ne-ne-95th-st": {
       "status": "unavailable",
@@ -9766,11 +9868,14 @@
     },
     "kyoto-tourism-vr7q44pehrm": {
       "status": "verified",
-      "browserVerified": true,
-      "verificationMethod": "youtube_oembed",
-      "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "46ed3e0ec52da2d3",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-river-139": {
       "status": "verified",
@@ -65200,6 +65305,1121 @@
       "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+    },
+    "gb-yorkshire-wakefield-cathedral": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "59347d74b6a53ef7",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-yorkshire-robin-hoods-bay": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-3382": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156166681": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-bexhill-promenade": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-bradford-city": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "3e9801bfd4f0df5d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-12924": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-12": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-kwvr-oakworth": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "d2a53509eb7b5f4e",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284907": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-leeds-parkinson-1": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "05f7b61f81083f6e",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T16:46:31.790Z",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-pitlochry": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-york-roc": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f2da79668004eaba",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284908": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-54": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284909": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-13": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-86": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-leeds-parkinson-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "ffd86d3b4b2a5d93",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T16:46:31.790Z",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-yorkshire-thirsk-market": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_hls",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-york-sidings": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f356b68faec06281",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-durham-58": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284917": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-126": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284918": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-56": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-horton-2": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "8668067229f99ebe",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284924": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-horton-1": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "b373a0fe90cde414",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-durham-49": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12921": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2962": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ne-northumberland-embleton": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "9d186c271fa86da0",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-ni-rniyc-belfast-lough": {
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "browser_embed",
+      "verificationLevel": "player_loaded",
+      "sourceFingerprint": "1f171dae21c1bc6b",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embedded player loaded, but active video playback progression was not confirmed",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-ne-newcastle-central": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "8b3738725d4726e9",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-12923": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284925": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-57": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ni-bangor-live": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "verificationLevel": "continuous_live_verified",
+      "sourceFingerprint": "e37856effe48da8d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T16:46:31.790Z",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nw-windermere-low-wood": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "bec20729c452729c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284928": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284929": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12917": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284931": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-3880": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nw-crewe-station": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "413823b2e4de90b4",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-108": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wm-svr-bewdley-south": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "8ea1842d63fb3a54",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284940": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-115": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284947": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-4851": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wm-svr-bridgnorth": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "e20c1cfbd0c674aa",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-wm-svr-highley": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "1bded573c295cfcd",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-durham-51": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12925": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284949": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-london-abbey-road": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "9ae3f5065c2c5fab",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284950": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-banbury": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4b50c573a79f3035",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284951": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-southampton-port": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f54fd5af36fb7b8e",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284952": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-116": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12916": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-solent-calshot": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "fd224c4b82d6568d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-se-oxford-broad-street": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "d4e3f0087d910bb7",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284953": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-32": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-4851-cam-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284954": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-iow-cowes": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "e97eae177bc2429c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-se-iow-ryde": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "35291695fab377f7",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284955": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12919": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284956": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284957": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2141": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2142": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-dover-strait": {
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "685dd085fb228e22",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-10888-cam-1": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-lyme-regis": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "09f5ac695f570658",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-trafficwales-n14156284958": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-west-bay": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "f58757b7ea6b684f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-dorset-weymouth-harbour": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "03ab054dae38ae86",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-dorset-weymouth-bay": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a8c9da3aad0e87b6",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-devon-dartmouth": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "c2021b19d50e510a",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-devon-dawlish": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "82ed86e43598fb34",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-cornwall-st-ives": {
+      "status": "external_only",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "metadata_verified",
+      "sourceFingerprint": "6a0fc291c52df3ba",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": null,
+      "verificationError": "YouTube oEmbed HTTP 401 (embedding disabled by owner)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-somerset-blue-anchor": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ba25081d56c531cc",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-cornwall-port-isaac": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "fb18335e16ad952c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-sw-cornwall-polzeath": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "67f3679f3c3693d6",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-10888-cam-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-5887": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-skomer-puffins": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4637828a0f78500a",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-wales-tenby-harbour": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a88d8c8053c431f5",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-12918": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-porthcawl-rnli": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "6fc061905c59fa95",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-nycc-12920": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-fort-william": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a1661602189ec64f",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-greenock-clyde": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "893d3a5da89e982c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-stornoway-braighe": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "148d5cc74cea6ae9",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-se-bluebell-sheffield-park": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "851c2b62fb478a03",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-linlithgow-canal": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "edb84158ca24d617",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-eyorks-bridlington-bay": {
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "unverified",
+      "sourceFingerprint": "61a74d8b1bfa537c",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "YouTube stream not live (LIVE_STREAM_OFFLINE: This live event will begin in a few moments.)",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-yorkshire-wakefield-nestbox": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "a1c133eb3c0642bc",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-loch-ness": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "b9d86fd045ee0a7b",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-scotland-rspb-loch-leven": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "ce1f7cc1bef7f0f6",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-wales-aberaeron-harbour": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "3092bd1a9fe02602",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-wales-ffestiniog-porthmadog": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "fa8f9604bce77b0d",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-em-rutland-manton-closeup": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "56493cb6d16d1b08",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-wales-aberystwyth-vor": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "7c9cbd98e6a9f646",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-ee-nene-valley-wansford": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "4671a7927e4e78a3",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-em-rutland-manton-wide": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "74bb6b65893e2386",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-syorks-peak-barnowl": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "46718fecb6286cf1",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-syorks-peak-multiview": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "7c89de315f3d6f99",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-em-peak-meadowview": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "14e0f0abccf1f5ea",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
+    },
+    "gb-syorks-sheffield-wincobank": {
+      "status": "verified",
+      "browserVerified": false,
+      "verificationMethod": "youtube_iframe_api",
+      "verificationLevel": "embed_permitted",
+      "sourceFingerprint": "72a489a0c43dde85",
+      "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
+      "lastSuccessAt": null,
+      "verificationError": "Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding",
+      "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     }
   }
 }

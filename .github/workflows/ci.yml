@@ -9,15 +9,21 @@ on:
     branches:
       - main
 
+# Least-privilege read-only token for all CI build, unit, E2E, and verification checks
+permissions:
+  contents: read
+
 jobs:
   verify-and-build:
     name: Typecheck, Lint, Clean-Clone Catalog Build, Unit Tests, Next Build & E2E
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 26
         uses: actions/setup-node@v7
@@ -53,12 +59,20 @@ jobs:
         run: npm run test:e2e
 
       - name: Stratified real-browser verification across all camera providers
-        run: node scripts/verify-live-sources.mjs --sample=3 --min-live-ratio=0.55 --json-out provider-verification.json
+        run: |
+          node scripts/verify-live-sources.mjs \
+            --sample=3 \
+            --min-live-ratio=0.55 \
+            --json-out provider-verification.json \
+            --markdown-out provider-verification.md
+          cat provider-verification.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload live provider verification artifact
         uses: actions/upload-artifact@v7
         if: always()
         with:
           name: provider-verification-report
-          path: provider-verification.json
+          path: |
+            provider-verification.json
+            provider-verification.md
           if-no-files-found: ignore

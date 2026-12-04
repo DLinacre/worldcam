@@ -5,6 +5,7 @@ import type {
   CameraRecord,
   CatalogPayload,
   PlaybackType,
+  VerificationLevel,
   VerificationMethodType,
 } from './types';
 
@@ -40,9 +41,21 @@ const VALID_VERIFICATION_METHODS = new Set<VerificationMethodType>([
   'browser_video',
   'browser_hls',
   'browser_mjpeg',
+  'browser_embed',
+  'youtube_iframe_api',
   'youtube_oembed',
   'dynamic_api',
   'not_applicable',
+]);
+
+const VALID_VERIFICATION_LEVELS = new Set<VerificationLevel>([
+  'continuous_live_verified',
+  'playback_verified',
+  'player_loaded',
+  'embed_permitted',
+  'thumbnail_verified',
+  'metadata_verified',
+  'unverified',
 ]);
 
 const FORBIDDEN_QUERY_KEY_PATTERNS = [
@@ -185,6 +198,35 @@ export function validateCameraRecord(
     );
   }
 
+  if (
+    camera.verificationLevel !== undefined &&
+    !VALID_VERIFICATION_LEVELS.has(camera.verificationLevel)
+  ) {
+    errors.push(
+      `Camera ${camera.id}: invalid verificationLevel "${camera.verificationLevel}"`
+    );
+  }
+
+  // Never allow a camera to claim continuous_live_verified solely via youtube_oembed or thumbnail
+  if (
+    camera.verificationLevel === 'continuous_live_verified' &&
+    camera.verificationMethod === 'youtube_oembed'
+  ) {
+    errors.push(
+      `Camera ${camera.id}: cannot claim continuous_live_verified using youtube_oembed alone`
+    );
+  }
+
+  // Never allow recorded/looping MP4 clips or still images to claim continuous_live_verified
+  if (
+    camera.verificationLevel === 'continuous_live_verified' &&
+    (camera.playbackType === 'mp4' || camera.playbackType === 'image' || camera.playbackType === 'external')
+  ) {
+    errors.push(
+      `Camera ${camera.id}: ${camera.playbackType} cannot claim continuous_live_verified`
+    );
+  }
+
   if (camera.status === 'external_only' && camera.browserVerified === true) {
     errors.push(`Camera ${camera.id}: external_only camera cannot claim browserVerified=true`);
   }
@@ -253,10 +295,38 @@ export function validateCatalogSummary(catalog: CatalogPayload): ValidationResul
       `periodicSnapshotCameras (${s.periodicSnapshotCameras}) !== staticSnapshotCameras + dynamicSnapshotCameras`
     );
   }
-  if (s.totalInPagePlayable !== s.liveVideoCameras + s.periodicSnapshotCameras) {
+  const refreshingClips = s.refreshingClipCameras ?? 0;
+  const embedPermitted = s.embedPermittedCameras ?? 0;
+  if (
+    s.totalInPagePlayable !==
+    s.liveVideoCameras + refreshingClips + s.periodicSnapshotCameras + embedPermitted
+  ) {
     errors.push(
-      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + periodicSnapshotCameras (${s.periodicSnapshotCameras})`
+      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + refreshingClipCameras (${refreshingClips}) + periodicSnapshotCameras (${s.periodicSnapshotCameras}) + embedPermittedCameras (${embedPermitted})`
     );
+  }
+  if (s.ukCoverage) {
+    const uk = s.ukCoverage;
+    const ukEmbedPermitted = uk.totalUkEmbedPermitted ?? 0;
+    if (
+      uk.totalUkPlayable !==
+      uk.totalUkLiveVideo +
+        uk.totalUkRefreshingClips +
+        uk.totalUkSnapshots +
+        ukEmbedPermitted
+    ) {
+      errors.push(
+        `ukCoverage.totalUkPlayable (${uk.totalUkPlayable}) !== totalUkLiveVideo + totalUkRefreshingClips + totalUkSnapshots + totalUkEmbedPermitted`
+      );
+    }
+    if (
+      uk.totalUkRegistered !==
+      uk.totalUkPlayable + uk.totalUkExternalOnly + uk.totalUkUnavailable
+    ) {
+      errors.push(
+        `ukCoverage.totalUkRegistered (${uk.totalUkRegistered}) !== totalUkPlayable + totalUkExternalOnly + totalUkUnavailable`
+      );
+    }
   }
   const sumStatuses =
     s.verifiedPlayableFeeds +

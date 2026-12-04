@@ -1,6 +1,6 @@
 {
   "name": "worldcam",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "private": true,
   "description": "Free, open-source 3D global webcam explorer powered exclusively by verified open-data & public-domain camera feeds.",
   "license": "MIT",

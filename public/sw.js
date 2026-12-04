@@ -1,5 +1,5 @@
-/* WorldCam PWA Service Worker v2 — Honest Offline App Shell & Versioned Metadata Cache */
-const SW_VERSION = '2.0.0';
+/* WorldCam PWA Service Worker v2.2 — Honest Offline App Shell & Versioned Metadata Cache */
+const SW_VERSION = '2.2.0';
 const CACHE_NAME = `worldcam-shell-v${SW_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -19,6 +19,12 @@ self.addEventListener('install', (event) => {
       .then((cache) => cache.addAll(PRECACHE_URLS))
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {

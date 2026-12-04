@@ -3,27 +3,48 @@ name: Verify Live Camera Providers
 on:
   workflow_dispatch:
     inputs:
-      commit_results:
-        description: 'Commit empirical browser verification results & rebuilt catalog back to branch'
+      mode:
+        description: 'Verification target set (stale, unverified, embeds, sample, full)'
         required: false
-        default: true
-        type: boolean
+        default: 'stale'
+        type: choice
+        options:
+          - stale
+          - unverified
+          - embeds
+          - sample
+          - full
       sample_per_provider:
-        description: 'Cameras per provider to verify (0 = full catalog)'
+        description: 'Cameras per provider when mode=sample (default 3)'
         required: false
-        default: '0'
+        default: '3'
         type: string
+      open_update_pr:
+        description: 'Open or update a reviewable data-update PR if camera statuses changed'
+        required: false
+        default: false
+        type: boolean
+      commit_to_current_branch:
+        description: 'Commit verified data directly to current non-main working branch (manual dispatch only)'
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '0 6 * * *'
 
+# Default read-only permissions; write permissions are scoped strictly to the isolated PR job
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   browser-verify-catalog:
-    name: Real-Browser Upstream Camera Verification
+    name: Read-Only Real-Browser Upstream Camera Verification
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      has_meaningful_changes: ${{ steps.detect_diff.outputs.changed }}
 
     steps:
       - name: Checkout repository
@@ -43,34 +64,144 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run headless Chromium browser verification
+      - name: Run headless Chromium playback & freshness verification
         run: |
-          SAMPLE_ARG=""
-          if [ -n "${{ inputs.sample_per_provider }}" ] && [ "${{ inputs.sample_per_provider }}" != "0" ]; then
-            SAMPLE_ARG="--sample=${{ inputs.sample_per_provider }}"
-          fi
-          node scripts/verify-live-sources.mjs --write --allow-failures --min-live-ratio=0.50 --concurrency=64 $SAMPLE_ARG --json-out provider-verification.json
+          MODE="${{ inputs.mode || 'stale' }}"
+          EXTRA_ARGS="--stale-only"
+          CONCURRENCY="32"
 
-      - name: Rebuild catalog with empirical browser verification metadata
+          if [ "$MODE" = "unverified" ]; then
+            EXTRA_ARGS="--unverified-only"
+            CONCURRENCY="16"
+          elif [ "$MODE" = "embeds" ]; then
+            EXTRA_ARGS="--playback-type=embed"
+            CONCURRENCY="8"
+          elif [ "$MODE" = "sample" ]; then
+            SAMPLE_N="${{ inputs.sample_per_provider || '3' }}"
+            EXTRA_ARGS="--sample=${SAMPLE_N}"
+            CONCURRENCY="24"
+          elif [ "$MODE" = "full" ]; then
+            EXTRA_ARGS=""
+            CONCURRENCY="48"
+          fi
+
+          node scripts/verify-live-sources.mjs \
+            --write \
+            --skip-unchanged-timestamps \
+            --allow-failures \
+            --min-live-ratio=0.50 \
+            --concurrency="$CONCURRENCY" \
+            $EXTRA_ARGS \
+            --json-out verification-report.json \
+            --markdown-out verification-report.md
+
+          if [ -f verification-report.md ]; then
+            cat verification-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Rebuild & validate catalog with updated verification evidence
         run: |
           npm run catalog:build
           node scripts/build-catalog.mjs --validate-only
 
-      - name: Commit updated verification results on manual dispatch
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_results != 'false' }}
+      - name: Detect meaningful catalog status or verification-tier changes
+        id: detect_diff
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(catalog): record empirical Chromium browser verification results [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
+          if ! git diff --quiet data/upstream/verification-results.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Meaningful verification changes detected."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No meaningful feed status changes; skipping noisy timestamp-only diff."
           fi
 
-      - name: Upload browser verification report artifact
+      - name: Upload browser verification report & updated verification store
         uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-camera-verification-report
-          path: provider-verification.json
+          path: |
+            verification-report.json
+            verification-report.md
+            data/upstream/verification-results.json
+            public/data/catalog.json
           if-no-files-found: ignore
+
+  propose-catalog-update-pr:
+    name: Open Reviewable Camera Verification Data PR
+    needs: browser-verify-catalog
+    if: >-
+      needs.browser-verify-catalog.outputs.has_meaningful_changes == 'true' &&
+      (github.event_name == 'schedule' || inputs.open_update_pr == true || (github.event_name == 'workflow_dispatch' && inputs.commit_to_current_branch == true && github.ref_name != 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout target base branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download verified camera artifacts from read-only runner
+        uses: actions/download-artifact@v7
+        with:
+          name: browser-camera-verification-report
+          path: /tmp/verify-artifacts
+
+      - name: Apply verified results & validate clean rebuild
+        run: |
+          cp /tmp/verify-artifacts/data/upstream/verification-results.json data/upstream/verification-results.json
+          npm run catalog:build
+          node scripts/build-catalog.mjs --validate-only
+
+      - name: Create or update reviewable PR without mutating production directly
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BASE_BRANCH="${{ github.ref_name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.commit_to_current_branch }}" = "true" ] && [ "$BASE_BRANCH" != "main" ]; then
+            git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(catalog): record empirical Chromium v2.2 embed verification [skip ci]"
+              git push origin "HEAD:${BASE_BRANCH}"
+            fi
+            exit 0
+          fi
+
+          PR_BRANCH="automation/camera-verification-update"
+          git checkout -B "$PR_BRANCH"
+          git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
+
+          if git diff --cached --quiet; then
+            echo "No staged changes to propose."
+            exit 0
+          fi
+
+          git commit -m "chore(catalog): automated empirical camera freshness update"
+          git push --force-with-lease origin "$PR_BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$PR_BRANCH" --base "$BASE_BRANCH" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file /tmp/verify-artifacts/verification-report.md
+          else
+            gh pr create \
+              --base "$BASE_BRANCH" \
+              --head "$PR_BRANCH" \
+              --title "chore(catalog): automated camera playback & freshness update" \
+              --body-file /tmp/verify-artifacts/verification-report.md
+          fi
