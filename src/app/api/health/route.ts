@@ -19,6 +19,7 @@ export async function GET() {
         verifiedPlayableFeeds: catalog.summary.verifiedPlayableFeeds,
         dynamicLiveFeeds: catalog.summary.dynamicLiveFeeds,
         liveVideoCameras: catalog.summary.liveVideoCameras,
+        refreshingClipCameras: catalog.summary.refreshingClipCameras ?? 0,
         periodicSnapshotCameras: catalog.summary.periodicSnapshotCameras,
         staticSnapshotCameras: catalog.summary.staticSnapshotCameras,
         dynamicSnapshotCameras: catalog.summary.dynamicSnapshotCameras,
@@ -27,6 +28,7 @@ export async function GET() {
         supportedCountriesCount: catalog.summary.supportedCountriesCount,
         supportedContinentsCount: catalog.summary.supportedContinentsCount,
         verifiedProvidersCount: providers.length,
+        ukCoverage: catalog.summary.ukCoverage ?? null,
       },
     },
     {

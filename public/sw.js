@@ -1,5 +1,5 @@
 /* WorldCam PWA Service Worker v2 — Honest Offline App Shell & Versioned Metadata Cache */
-const SW_VERSION = '2.0.0';
+const SW_VERSION = '2.1.0';
 const CACHE_NAME = `worldcam-shell-v${SW_VERSION}`;
 
 const PRECACHE_URLS = [

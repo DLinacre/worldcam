@@ -5,16 +5,99 @@ export interface GazetteerPlace {
   lat: number;
   lon: number;
   zoom: number;
-  kind: 'country' | 'city' | 'landmark';
+  kind: 'country' | 'region' | 'city' | 'landmark';
+  aliases?: string[];
 }
 
 /**
  * Built-in keyless gazetteer for instant offline & online 3D Globe Fly-To navigation.
- * Includes supported countries across all 7 continents, major global cities, and featured scientific/scenic landmarks.
+ * Includes deep UK, England, and Yorkshire coverage (Barnsley, South/West/North/East Yorkshire,
+ * National Parks, Scotland, Wales, Northern Ireland) alongside global countries, cities, and landmarks.
  */
 export const GAZETTEER_PLACES: GazetteerPlace[] = [
-  // Countries & Territories
-  { name: 'United Kingdom', country: 'United Kingdom', countryCode: 'GB', lat: 54.0, lon: -2.0, zoom: 5.2, kind: 'country' },
+  // ===========================================================================
+  // UK Nations & Yorkshire Regions
+  // ===========================================================================
+  { name: 'United Kingdom', country: 'United Kingdom', countryCode: 'GB', lat: 54.25, lon: -2.5, zoom: 5.3, kind: 'country', aliases: ['uk', 'great britain', 'britain'] },
+  { name: 'England', country: 'United Kingdom', countryCode: 'GB', lat: 52.85, lon: -1.48, zoom: 6.0, kind: 'region', aliases: ['english'] },
+  { name: 'Scotland', country: 'United Kingdom', countryCode: 'GB', lat: 56.8, lon: -4.2, zoom: 6.1, kind: 'region', aliases: ['alba', 'scottish highlands'] },
+  { name: 'Wales (Cymru)', country: 'United Kingdom', countryCode: 'GB', lat: 52.3, lon: -3.7, zoom: 7.0, kind: 'region', aliases: ['wales', 'cymru'] },
+  { name: 'Northern Ireland', country: 'United Kingdom', countryCode: 'GB', lat: 54.65, lon: -6.6, zoom: 7.5, kind: 'region', aliases: ['ni', 'ulster'] },
+  { name: 'Yorkshire & The Humber', country: 'United Kingdom', countryCode: 'GB', lat: 53.96, lon: -1.35, zoom: 7.8, kind: 'region', aliases: ['yorkshire', 'gods own county'] },
+  { name: 'South Yorkshire', country: 'United Kingdom', countryCode: 'GB', lat: 53.495, lon: -1.42, zoom: 9.5, kind: 'region', aliases: ['syorks'] },
+  { name: 'West Yorkshire', country: 'United Kingdom', countryCode: 'GB', lat: 53.76, lon: -1.72, zoom: 9.3, kind: 'region', aliases: ['wyorks'] },
+  { name: 'North Yorkshire', country: 'United Kingdom', countryCode: 'GB', lat: 54.18, lon: -1.45, zoom: 8.3, kind: 'region', aliases: ['nyorks'] },
+  { name: 'East Riding of Yorkshire', country: 'United Kingdom', countryCode: 'GB', lat: 53.88, lon: -0.45, zoom: 9.1, kind: 'region', aliases: ['east yorkshire', 'humberside'] },
+
+  // ===========================================================================
+  // Barnsley & South Yorkshire Towns
+  // ===========================================================================
+  { name: 'Barnsley', country: 'United Kingdom', countryCode: 'GB', lat: 53.5526, lon: -1.4797, zoom: 11.4, kind: 'city', aliases: ['s70', 's71', 's72', 's73', 's74', 's75', 'tarn'] },
+  { name: 'Penistone (Barnsley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.525, lon: -1.629, zoom: 12.2, kind: 'city', aliases: ['s36', 'river don'] },
+  { name: 'Dodworth (Barnsley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.5488, lon: -1.5226, zoom: 12.5, kind: 'city', aliases: ['m1 j37'] },
+  { name: 'Hoyland & Tankersley (Barnsley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.498, lon: -1.455, zoom: 12.2, kind: 'city', aliases: ['birdwell', 'm1 j36', 'elsecar'] },
+  { name: 'Wombwell (Barnsley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.519, lon: -1.401, zoom: 12.4, kind: 'city', aliases: ['darfield', 'dearness'] },
+  { name: 'Cudworth & Royston (Barnsley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.575, lon: -1.418, zoom: 12.2, kind: 'city', aliases: ['grimethorpe', 'shafton', 'brierley'] },
+  { name: 'Sheffield', country: 'United Kingdom', countryCode: 'GB', lat: 53.3811, lon: -1.4701, zoom: 11.2, kind: 'city', aliases: ['s1', 'meadowhall', 'steel city'] },
+  { name: 'Rotherham', country: 'United Kingdom', countryCode: 'GB', lat: 53.4326, lon: -1.3635, zoom: 11.5, kind: 'city', aliases: ['s60'] },
+  { name: 'Doncaster', country: 'United Kingdom', countryCode: 'GB', lat: 53.5228, lon: -1.1285, zoom: 11.3, kind: 'city', aliases: ['dn1', 'donny'] },
+  { name: 'Peak District National Park', country: 'United Kingdom', countryCode: 'GB', lat: 53.35, lon: -1.78, zoom: 9.6, kind: 'landmark', aliases: ['snake pass', 'woodhead pass', 'ladybower'] },
+
+  // ===========================================================================
+  // West Yorkshire, North Yorkshire & East Riding Cities / Landmarks
+  // ===========================================================================
+  { name: 'Wakefield', country: 'United Kingdom', countryCode: 'GB', lat: 53.683, lon: -1.497, zoom: 11.8, kind: 'city', aliases: ['wf1', 'wakefield cathedral'] },
+  { name: 'Leeds', country: 'United Kingdom', countryCode: 'GB', lat: 53.8008, lon: -1.5491, zoom: 11.3, kind: 'city', aliases: ['ls1', 'parkinson tower'] },
+  { name: 'Bradford', country: 'United Kingdom', countryCode: 'GB', lat: 53.796, lon: -1.7594, zoom: 11.5, kind: 'city', aliases: ['bd1', 'saltaire'] },
+  { name: 'Huddersfield', country: 'United Kingdom', countryCode: 'GB', lat: 53.6458, lon: -1.785, zoom: 11.6, kind: 'city', aliases: ['hd1', 'kirklees'] },
+  { name: 'Holmfirth', country: 'United Kingdom', countryCode: 'GB', lat: 53.57, lon: -1.7858, zoom: 12.2, kind: 'city', aliases: ['holme valley'] },
+  { name: 'Halifax & Calderdale', country: 'United Kingdom', countryCode: 'GB', lat: 53.727, lon: -1.8575, zoom: 11.4, kind: 'city', aliases: ['hx1', 'hebden bridge', 'todmorden', 'rishworth moor'] },
+  { name: 'Keighley & Haworth (Worth Valley)', country: 'United Kingdom', countryCode: 'GB', lat: 53.8404, lon: -1.9444, zoom: 11.8, kind: 'landmark', aliases: ['kwvr', 'oakworth', 'bronte'] },
+  { name: 'Pontefract & Castleford', country: 'United Kingdom', countryCode: 'GB', lat: 53.6915, lon: -1.3125, zoom: 11.6, kind: 'city', aliases: ['five towns', 'normanton', 'knottingley'] },
+  { name: 'Dewsbury & Batley', country: 'United Kingdom', countryCode: 'GB', lat: 53.6915, lon: -1.6305, zoom: 11.8, kind: 'city', aliases: ['wf12', 'mirfield'] },
+  { name: 'York', country: 'United Kingdom', countryCode: 'GB', lat: 53.9591, lon: -1.0815, zoom: 11.6, kind: 'city', aliases: ['yo1', 'york minster', 'york roc'] },
+  { name: 'Harrogate', country: 'United Kingdom', countryCode: 'GB', lat: 53.9921, lon: -1.5418, zoom: 11.6, kind: 'city', aliases: ['hg1', 'knaresborough'] },
+  { name: 'Selby', country: 'United Kingdom', countryCode: 'GB', lat: 53.7815, lon: -1.0703, zoom: 11.6, kind: 'city', aliases: ['riccall'] },
+  { name: 'Thirsk & Sutton Bank', country: 'United Kingdom', countryCode: 'GB', lat: 54.2329, lon: -1.3423, zoom: 11.2, kind: 'city', aliases: ['herriot', 'vale of mowbray'] },
+  { name: 'Skipton & Grassington', country: 'United Kingdom', countryCode: 'GB', lat: 53.9609, lon: -2.0174, zoom: 11.0, kind: 'city', aliases: ['wharfedale', 'craven'] },
+  { name: 'Ripon & Masham', country: 'United Kingdom', countryCode: 'GB', lat: 54.138, lon: -1.524, zoom: 11.2, kind: 'city' },
+  { name: 'Northallerton', country: 'United Kingdom', countryCode: 'GB', lat: 54.339, lon: -1.433, zoom: 11.4, kind: 'city' },
+  { name: 'Scarborough & Filey', country: 'United Kingdom', countryCode: 'GB', lat: 54.2831, lon: -0.3998, zoom: 11.0, kind: 'city', aliases: ['reighton', 'yorkshire coast'] },
+  { name: 'Whitby & Robin Hood’s Bay', country: 'United Kingdom', countryCode: 'GB', lat: 54.4858, lon: -0.6206, zoom: 11.2, kind: 'city', aliases: ['robin hoods bay', 'goathland', 'nymr', 'sleights'] },
+  { name: 'Malton & Pickering', country: 'United Kingdom', countryCode: 'GB', lat: 54.195, lon: -0.785, zoom: 10.6, kind: 'city', aliases: ['hole of horcum', 'yorkshire wolds'] },
+  { name: 'Yorkshire Dales (Ribblehead & Settle)', country: 'United Kingdom', countryCode: 'GB', lat: 54.18, lon: -2.31, zoom: 10.2, kind: 'landmark', aliases: ['horton-in-ribblesdale', 'wensleydale', 'leyburn', 'three peaks'] },
+  { name: 'North York Moors National Park', country: 'United Kingdom', countryCode: 'GB', lat: 54.37, lon: -0.92, zoom: 9.8, kind: 'landmark', aliases: ['blakey ridge', 'bilsdale', 'helmsley'] },
+  { name: 'Hull (Kingston upon Hull)', country: 'United Kingdom', countryCode: 'GB', lat: 53.7457, lon: -0.3367, zoom: 11.2, kind: 'city', aliases: ['hu1', 'humber bridge', 'beverley'] },
+  { name: 'Bridlington', country: 'United Kingdom', countryCode: 'GB', lat: 54.083, lon: -0.192, zoom: 11.5, kind: 'city', aliases: ['flamborough'] },
+  { name: 'Goole', country: 'United Kingdom', countryCode: 'GB', lat: 53.704, lon: -0.872, zoom: 11.6, kind: 'city', aliases: ['ouse bridge'] },
+
+  // ===========================================================================
+  // Wider UK Cities & Regions
+  // ===========================================================================
+  { name: 'London', country: 'United Kingdom', countryCode: 'GB', lat: 51.5074, lon: -0.1278, zoom: 10.8, kind: 'city', aliases: ['westminster', 'abbey road', 'tfl'] },
+  { name: 'Manchester', country: 'United Kingdom', countryCode: 'GB', lat: 53.4808, lon: -2.2426, zoom: 10.8, kind: 'city', aliases: ['greater manchester'] },
+  { name: 'Newcastle upon Tyne & South Shields', country: 'United Kingdom', countryCode: 'GB', lat: 54.9783, lon: -1.6178, zoom: 10.8, kind: 'city', aliases: ['tyneside', 'gateshead'] },
+  { name: 'Durham & North Pennines', country: 'United Kingdom', countryCode: 'GB', lat: 54.7753, lon: -1.5849, zoom: 9.8, kind: 'city', aliases: ['county durham', 'teesdale', 'weardale'] },
+  { name: 'Lake District (Windermere)', country: 'United Kingdom', countryCode: 'GB', lat: 54.4125, lon: -2.9522, zoom: 10.2, kind: 'landmark', aliases: ['cumbria', 'ambleside', 'keswick'] },
+  { name: 'Nottingham', country: 'United Kingdom', countryCode: 'GB', lat: 52.9548, lon: -1.1581, zoom: 11.2, kind: 'city', aliases: ['east midlands'] },
+  { name: 'Severn Valley (Bewdley & Bridgnorth)', country: 'United Kingdom', countryCode: 'GB', lat: 52.4489, lon: -2.3765, zoom: 10.6, kind: 'landmark', aliases: ['shropshire', 'worcestershire', 'west midlands'] },
+  { name: 'Oxford', country: 'United Kingdom', countryCode: 'GB', lat: 51.752, lon: -1.2577, zoom: 11.8, kind: 'city', aliases: ['broad street', 'oxfordshire'] },
+  { name: 'Cambridge', country: 'United Kingdom', countryCode: 'GB', lat: 52.2053, lon: 0.1218, zoom: 11.4, kind: 'city', aliases: ['east of england'] },
+  { name: 'Southampton & The Solent', country: 'United Kingdom', countryCode: 'GB', lat: 50.9097, lon: -1.4044, zoom: 10.8, kind: 'city', aliases: ['hampshire', 'isle of wight', 'cowes', 'ryde'] },
+  { name: 'Dover & Strait of Dover', country: 'United Kingdom', countryCode: 'GB', lat: 51.1279, lon: 1.3134, zoom: 11.2, kind: 'city', aliases: ['kent', 'english channel'] },
+  { name: 'Jurassic Coast (Lyme Regis & Weymouth)', country: 'United Kingdom', countryCode: 'GB', lat: 50.66, lon: -2.68, zoom: 9.8, kind: 'landmark', aliases: ['dorset', 'west bay', 'bridport'] },
+  { name: 'Devon & Cornwall (Dawlish & St Ives)', country: 'United Kingdom', countryCode: 'GB', lat: 50.45, lon: -4.45, zoom: 8.4, kind: 'region', aliases: ['dartmouth', 'polzeath', 'port isaac'] },
+  { name: 'Cardiff & South Wales Valleys', country: 'United Kingdom', countryCode: 'GB', lat: 51.56, lon: -3.28, zoom: 10.2, kind: 'city', aliases: ['pontypridd', 'taffs well', 'brecon beacons'] },
+  { name: 'Tenby & Skomer Island (Pembrokeshire)', country: 'United Kingdom', countryCode: 'GB', lat: 51.7, lon: -4.95, zoom: 9.8, kind: 'landmark' },
+  { name: 'Eryri / Snowdonia (Porthmadog)', country: 'United Kingdom', countryCode: 'GB', lat: 52.9242, lon: -4.1272, zoom: 10.6, kind: 'landmark', aliases: ['ffestiniog', 'north wales'] },
+  { name: 'Edinburgh & Forth Bridges', country: 'United Kingdom', countryCode: 'GB', lat: 55.98, lon: -3.38, zoom: 10.5, kind: 'city', aliases: ['linlithgow', 'queensferry'] },
+  { name: 'Scottish Highlands (Fort William & Cairngorms)', country: 'United Kingdom', countryCode: 'GB', lat: 56.82, lon: -4.7, zoom: 8.6, kind: 'landmark', aliases: ['ben nevis', 'pitlochry', 'stornoway', 'hebrides'] },
+  { name: 'Belfast', country: 'United Kingdom', countryCode: 'GB', lat: 54.5973, lon: -5.9301, zoom: 11.2, kind: 'city', aliases: ['lisburn', 'bangor'] },
+  { name: 'Derry / Londonderry & Glenshane Pass', country: 'United Kingdom', countryCode: 'GB', lat: 55.0068, lon: -7.3183, zoom: 10.0, kind: 'city', aliases: ['foyle bridge'] },
+
+  // ===========================================================================
+  // Global Countries & Territories
+  // ===========================================================================
   { name: 'United States', country: 'United States', countryCode: 'US', lat: 39.5, lon: -98.35, zoom: 3.6, kind: 'country' },
   { name: 'Canada', country: 'Canada', countryCode: 'CA', lat: 52.8, lon: -118.5, zoom: 4.5, kind: 'country' },
   { name: 'Finland', country: 'Finland', countryCode: 'FI', lat: 64.0, lon: 26.0, zoom: 4.7, kind: 'country' },
@@ -45,8 +128,9 @@ export const GAZETTEER_PLACES: GazetteerPlace[] = [
   { name: 'Puerto Rico', country: 'Puerto Rico', countryCode: 'PR', lat: 18.25, lon: -66.45, zoom: 8.5, kind: 'country' },
   { name: 'Guam', country: 'Guam', countryCode: 'GU', lat: 13.48, lon: 144.73, zoom: 9.8, kind: 'country' },
 
-  // Major Cities & Iconic Landmarks
-  { name: 'London', country: 'United Kingdom', countryCode: 'GB', lat: 51.5074, lon: -0.1278, zoom: 10.8, kind: 'city' },
+  // ===========================================================================
+  // Major Global Cities & Iconic Landmarks
+  // ===========================================================================
   { name: 'Tallinn', country: 'Estonia', countryCode: 'EE', lat: 59.437, lon: 24.7536, zoom: 11.6, kind: 'city' },
   { name: 'Helsinki', country: 'Finland', countryCode: 'FI', lat: 60.1699, lon: 24.9384, zoom: 9.8, kind: 'city' },
   { name: 'Rovaniemi (Lapland)', country: 'Finland', countryCode: 'FI', lat: 66.5039, lon: 25.7294, zoom: 9.2, kind: 'city' },
@@ -102,9 +186,13 @@ export function searchGazetteer(query: string, limit = 6): GazetteerPlace[] {
     (p) =>
       p.name.toLowerCase().includes(q) ||
       p.country.toLowerCase().includes(q) ||
-      p.countryCode.toLowerCase() === q
+      p.countryCode.toLowerCase() === q ||
+      (p.aliases && p.aliases.some((a) => a.toLowerCase().includes(q)))
   )
     .sort((a, b) => {
+      const aExact = a.name.toLowerCase() === q || a.aliases?.some((x) => x === q) ? 0 : 1;
+      const bExact = b.name.toLowerCase() === q || b.aliases?.some((x) => x === q) ? 0 : 1;
+      if (aExact !== bExact) return aExact - bExact;
       const aStarts = a.name.toLowerCase().startsWith(q) ? 0 : 1;
       const bStarts = b.name.toLowerCase().startsWith(q) ? 0 : 1;
       return aStarts - bStarts || a.name.length - b.name.length;

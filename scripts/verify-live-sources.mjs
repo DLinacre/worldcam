@@ -28,6 +28,9 @@ const HLS_BUNDLE_PATH = path.join(ROOT_DIR, 'node_modules', 'hls.js', 'dist', 'h
 const args = process.argv.slice(2);
 const WRITE_RESULTS = args.includes('--write');
 const ALLOW_FAILURES = args.includes('--allow-failures');
+const UNVERIFIED_ONLY = args.includes('--unverified-only');
+const countryArg = args.find((a) => a.startsWith('--country='));
+const FILTER_COUNTRY = countryArg ? countryArg.split('=')[1].toUpperCase() : null;
 const sampleArg = args.find((a) => a.startsWith('--sample='));
 const SAMPLE_PER_PROVIDER = sampleArg ? Number.parseInt(sampleArg.split('=')[1], 10) : 0;
 const concurrencyArg = args.find((a) => a.startsWith('--concurrency='));
@@ -209,8 +212,31 @@ window.verifyCameraInBrowser = async function(cam) {
   }
 
   if (pt === 'embed') {
-    const thumb = cam.previewUrl ? await testImg(cam.previewUrl, 9000, 320) : { ok: true, error: null };
-    return { ok: thumb.ok, method: 'youtube_oembed', error: thumb.error };
+    const isYt = String(url || '').includes('youtube');
+    if (isYt) {
+      const thumb = cam.previewUrl ? await testImg(cam.previewUrl, 9000, 320) : { ok: true, error: null };
+      return { ok: thumb.ok, method: 'youtube_oembed', error: thumb.error };
+    }
+    return new Promise((resolve) => {
+      const iframe = document.createElement('iframe');
+      iframe.style.width = '320px';
+      iframe.style.height = '180px';
+      iframe.style.position = 'fixed';
+      iframe.style.left = '-9999px';
+      let done = false;
+      const finish = (ok, err) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { iframe.remove(); } catch {}
+        resolve({ ok, method: 'browser_embed', error: err || null });
+      };
+      const timer = setTimeout(() => finish(false, 'Browser <iframe> load timeout'), 10000);
+      iframe.onload = () => finish(true, null);
+      iframe.onerror = () => finish(false, 'Browser <iframe> load error');
+      iframe.src = url;
+      document.body.appendChild(iframe);
+    });
   }
 
   return { ok: false, method: 'not_applicable', error: 'Unsupported playbackType ' + pt };
@@ -252,15 +278,46 @@ async function checkYoutubeOembed(sourceUrl) {
   }
 }
 
+async function checkEmbedHeaders(playbackUrl) {
+  try {
+    const res = await fetch(playbackUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0 WorldCamVerifier/2.1' },
+      signal: AbortSignal.timeout(9000),
+    });
+    if (!res.ok) {
+      return { ok: false, error: `Embed HTTP ${res.status}` };
+    }
+    const xfo = (res.headers.get('x-frame-options') || '').toUpperCase();
+    if (xfo.includes('DENY') || xfo.includes('SAMEORIGIN')) {
+      return { ok: false, error: `Embed blocked by X-Frame-Options: ${xfo}` };
+    }
+    const csp = res.headers.get('content-security-policy') || '';
+    if (/frame-ancestors\s+'none'/i.test(csp) || /frame-ancestors\s+'self'\s*(?:;|$)/i.test(csp)) {
+      return { ok: false, error: 'Embed blocked by CSP frame-ancestors' };
+    }
+    return { ok: true, error: null };
+  } catch (err) {
+    return { ok: false, error: `Embed fetch error: ${err?.message || err}` };
+  }
+}
+
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
   const nowIso = new Date().toISOString();
   const nextCheckIso = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
 
   let targets = catalog.cameras;
+  if (FILTER_COUNTRY) {
+    targets = targets.filter((c) => c.countryCode === FILTER_COUNTRY);
+  }
+  if (UNVERIFIED_ONLY) {
+    targets = targets.filter(
+      (c) => !c.browserVerified && c.status !== 'external_only' && c.status !== 'unavailable'
+    );
+  }
   if (SAMPLE_PER_PROVIDER > 0) {
     const byProv = new Map();
-    for (const c of catalog.cameras) {
+    for (const c of targets) {
       if (!byProv.has(c.providerId)) byProv.set(c.providerId, []);
       byProv.get(c.providerId).push(c);
     }
@@ -272,7 +329,7 @@ async function main() {
       `[verify] Stratified sample mode (--sample=${SAMPLE_PER_PROVIDER}): testing ${targets.length} cameras across ${byProv.size} providers...`
     );
   } else {
-    console.log(`[verify] Full catalog mode: testing all ${targets.length} cameras (concurrency=${CONCURRENCY})...`);
+    console.log(`[verify] Target mode: testing ${targets.length} cameras (concurrency=${CONCURRENCY})...`);
   }
 
   // Interleave cameras round-robin across hostnames so global workers never convoy behind one host's 10-slot cap
@@ -367,22 +424,31 @@ async function main() {
       } else {
         const release = await acquireHostSlot(cam.playbackUrl || cam.sourceUrl);
         try {
-          let oembedOk = true;
-          let oembedErr = null;
+          let embedPrecheckOk = true;
+          let embedPrecheckErr = null;
+          let embedMethod = 'youtube_oembed';
           if (cam.playbackType === 'embed') {
-            const oe = await checkYoutubeOembed(cam.sourceUrl);
-            oembedOk = oe.ok;
-            oembedErr = oe.error;
+            if (String(cam.playbackUrl || '').includes('youtube')) {
+              const oe = await checkYoutubeOembed(cam.sourceUrl);
+              embedPrecheckOk = oe.ok;
+              embedPrecheckErr = oe.error;
+              embedMethod = 'youtube_oembed';
+            } else {
+              const eh = await checkEmbedHeaders(cam.playbackUrl);
+              embedPrecheckOk = eh.ok;
+              embedPrecheckErr = eh.error;
+              embedMethod = 'browser_embed';
+            }
           }
 
-          if (!oembedOk) {
+          if (!embedPrecheckOk) {
             outcome = {
               status: 'unavailable',
               browserVerified: false,
-              verificationMethod: 'youtube_oembed',
+              verificationMethod: embedMethod,
               lastVerifiedAt: nowIso,
               lastSuccessAt: null,
-              verificationError: oembedErr,
+              verificationError: embedPrecheckErr,
               nextCheckAfter: nextCheckIso,
             };
           } else {

@@ -1,27 +1,40 @@
-# WorldCam Camera Sources, Licences & Attribution Audit (v2.0)
+# WorldCam Camera Sources, Licences & Attribution Audit (v2.1)
 
 WorldCam aggregates **only genuine, publicly documented open-data, scientific, municipal, and public-sector camera feeds** that require **zero API keys**, **zero user registration**, and **zero server-side media proxying**.
 
-- **Catalog Schema Version**: `2.0.0`
+- **Catalog Schema Version**: `2.1.0`
 - **Authoritative Provider Registry**: [`data/upstream/providers-registry.json`](../data/upstream/providers-registry.json) (synced to `public/data/providers.json` and `src/data/providers.ts`)
+- **UK & Regional Expansion Dataset**: [`data/upstream/uk-expansion.json`](../data/upstream/uk-expansion.json) (`155` curated UK camera feeds covering Barnsley, all 4 Yorkshire sub-regions, all 9 English regions, and all 4 UK nations)
 - **Cryptographic Archive Lockfile**: [`data/upstream/sources-lock.json`](../data/upstream/sources-lock.json)
-- **Global Footprint**: **44 audited providers** across **31 countries & territories** and all **7 continents** (`Antarctica`, `Africa`, `Asia`, `Europe`, `North America`, `Oceania`, `South America`)
+- **Global Footprint**: **55 audited providers** across **31 countries & territories** and all **7 continents** (`Antarctica`, `Africa`, `Asia`, `Europe`, `North America`, `Oceania`, `South America`)
 
 ---
 
 ## Legal, Hotlink & Non-Circumvention Policy
 
 1. **Direct Browser Connection (Zero Proxying)**: Every in-page playable stream (`hls`, `mp4`, `mjpeg`, `image`, `embed`) loads directly in the viewer's browser from the operator's `https://` origin. WorldCam never proxies, restreams, or rebroadcasts third-party media.
-2. **Strict Terms-of-Use Enforcement**:
-   - **NYC DOT (`nycdot-us`)**: Because `nyctmc.org` terms prohibit hotlinking raw camera frame endpoints on external websites, NYC DOT cameras (`Times Square`, `Brooklyn Bridge`) are strictly cataloged with `embedPermitted: false` and `playbackType: "external"`.
-   - **Western Wall (`westernwall-il`)**, **INGV (`ingv-it`)**, **SANParks (`sanparks-za`)**: Cataloged as `external` links to the official operator portals per operator copyright/embed restrictions.
-   - **Dishub Kota Cirebon (`dishub-cirebon-id`)**: Served over plain `http://` upstream, which modern HTTPS browsers block as Mixed Content; cataloged honestly as `external`.
+2. **Truthful Delivery Classification**:
+   - **`LIVE VIDEO`**: Continuous real-time video streams (`hls`, `mjpeg`, or authorised public live `embed` players).
+   - **`REFRESHING VIDEO CLIP`**: Short periodic `mp4` traffic clips updated every few minutes (such as TfL London JamCams and Hessen Mobil).
+   - **`PERIODIC SNAPSHOT`**: Still open-data camera frames (`image`) refreshed on an operator cadence.
+   - **`OFFICIAL EXTERNAL LINK`**: Real public cameras whose operators disallow third-party hotlinking or iframe embedding (`embedPermitted: false`, `playbackType: "external"`).
+3. **Strict Terms-of-Use Enforcement & Audited Exclusions**:
+   - **National Highways (`national-highways-uk`)**: HETC & Traffic England terms prohibit unauthorized rebroadcasting of raw camera stills; M1 J34–J38 (Barnsley/Meadowhall/Haigh), M18, A1(M), M62, and A63 strategic road cameras are cataloged strictly as `external` links to `https://www.trafficengland.com/`.
+   - **Traffic Scotland (`uk-restricted-portals`)**: Transport Scotland copyright prohibits direct image hotlinking; cataloged strictly as `external` links to `https://www.traffic.gov.scot/traffic-cameras`.
+   - **Farson Digital Watercams (`Penistone River Don`), University of Sheffield (`Sheffield Cathedral Peregrines`), Virtual Huddersfield, Quayside Whitby (`uk-restricted-portals`)**: Proprietary player/copyright terms prohibit direct embedding; cataloged honestly as `external` links.
+   - **Open Data Nottingham (`data.nottinghamtravelwise.org.uk`)**: Raw CCTV snapshots are served exclusively over plain `http://` (connection refused on `https://`), causing Mixed-Content blocks on HTTPS origins; linked honestly via `https://www.nottinghamtravelwise.org.uk/roadworks-and-map/` (`external`).
+   - **Explicitly Excluded Non-Compliant UK Sources**:
+     - `http://cam3.nmtf.co.uk/` (Barnsley NMTF Market camera): Offline since May 2026 and plain `http://`.
+     - North Yorkshire Moors Railway (`NYMR`) paid `Members only` YouTube streams (`9` cameras gated behind £1.99/mo membership): Excluded; only the public `Goathland Bank - FreeCam` (`ghbeH7J-Uik`) is included.
+     - `blacksabbathbench.co.uk` (Birmingham): Excluded due to mandatory email-gate registration wall.
+     - `wheeldale-hotel.co.uk` raw `http://213.123.122.163:*` MJPEG socket: Excluded from direct embedding due to plain-HTTP mixed content (`external` link only).
+   - **NYC DOT (`nycdot-us`)**, **Western Wall (`westernwall-il`)**, **INGV (`ingv-it`)**, **SANParks (`sanparks-za`)**, **Dishub Kota Cirebon (`dishub-cirebon-id`)**: Strictly `external` only.
    - **`webcamromania.ro`**: Completely excluded because its Terms & Conditions (`termeni-si-conditii`) prohibit third-party hotlinking and embedding.
-3. **Zero Credentials or Expiring Tokens**: `src/lib/validation.ts` rejects any URL containing `api_key`, `apikey`, `token`, `secret`, `password`, `auth=`, `sig=`, or basic-auth credentials.
+4. **Zero Credentials or Expiring Tokens**: `src/lib/validation.ts` rejects any URL containing `api_key`, `apikey`, `token`, `secret`, `password`, `auth=`, `sig=`, or basic-auth credentials.
 
 ---
 
-## Audited Providers (`44` Total)
+## Audited Providers (`55` Total)
 
 | Provider ID | Country | Operator | Licence / Terms | In-Page Embed | Primary Format(s) |
 | --- | --- | --- | --- | :---: | --- |
@@ -31,6 +44,17 @@ WorldCam aggregates **only genuine, publicly documented open-data, scientific, m
 | `noaa-gml` | AQ, US | NOAA Global Monitoring Laboratory | US Public Domain (17 U.S.C. § 105) | Yes | `image` |
 | `eso-cl` | CL | European Southern Observatory (ESO) | CC BY 4.0 | Yes | `image` |
 | `tfl-jamcams` | GB | Transport for London (TfL) | UK Open Government Licence v2.0 | Yes | `mp4`, `image` |
+| `northyorks-uk` | GB | North Yorkshire Council | UK Open Government Licence v3.0 | Yes | `image` |
+| `durham-uk` | GB | Durham County Council | UK Open Government Licence v3.0 | Yes | `image` |
+| `hampshire-uk` | GB | Hampshire County Council | UK Open Government Licence v3.0 | Yes | `image` |
+| `traffic-wales-uk` | GB | Welsh Government — Traffic Wales | UK Open Government Licence v3.0 | Yes | `image` |
+| `trafficwatch-ni-uk` | GB | Department for Infrastructure NI | UK Open Government Licence v3.0 | Yes | `image` |
+| `yorkshire-live-uk` | GB | Yorkshire Civic, Cathedral, University & Tourism Operators | Official Public Live Stream / Embed | Yes | `hls`, `embed` |
+| `railcam-uk` | GB | Railcam UK & Heritage Railways | Official YouTube Public Embed | Yes | `embed` |
+| `england-live-uk` | GB | English Municipal, Harbour, Wildlife & Tourism Operators | Official YouTube Public Embed | Yes | `embed` |
+| `scotland-wales-live-uk` | GB | Scottish & Welsh Civic, Harbour & Wildlife Operators | Official YouTube Public Embed | Yes | `embed` |
+| `national-highways-uk` | GB | National Highways (Traffic England) | HETC Terms (No Direct Hotlinking) | **No** | `external` |
+| `uk-restricted-portals` | GB | UK Road, Water, University & Municipal Portals | Operator Portal Terms (Official Link Only) | **No** | `external` |
 | `digitraffic-fi` | FI | Fintraffic Tie Oy | CC BY 4.0 | Yes | `image` |
 | `vegvesen-no` | NO | Statens vegvesen (Norway) | NLOD 2.0 | Yes | `image`, `hls` |
 | `vegagerdin-is` | IS | Vegagerðin (Iceland) | Vegagerðin Open Data | Yes | `image` |

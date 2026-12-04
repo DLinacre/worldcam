@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { ExternalLink, ShieldCheck, X } from 'lucide-react';
-import type { CameraProvider, CoverageSummary } from '@/lib/types';
-import { countryFlagEmoji } from '@/lib/catalog';
+import { ExternalLink, MapPin, ShieldCheck, X } from 'lucide-react';
+import type { CameraProvider, CoverageSummary, RegionPreset } from '@/lib/types';
+import { countryFlagEmoji, formatDistanceKm } from '@/lib/catalog';
 
 interface CoverageModalProps {
   summary: CoverageSummary;
@@ -11,6 +11,7 @@ interface CoverageModalProps {
   generatedAt: string;
   onClose: () => void;
   onSelectCountry: (code: string) => void;
+  onSelectPreset?: (preset: RegionPreset) => void;
 }
 
 export function CoverageModal({
@@ -19,10 +20,13 @@ export function CoverageModal({
   generatedAt,
   onClose,
   onSelectCountry,
+  onSelectPreset,
 }: CoverageModalProps) {
   const playableTotal =
     summary.totalInPagePlayable ??
     summary.verifiedPlayableFeeds + summary.dynamicLiveFeeds;
+  const refreshingClips = summary.refreshingClipCameras ?? 0;
+  const uk = summary.ukCoverage;
 
   return (
     <div
@@ -40,7 +44,7 @@ export function CoverageModal({
             <ShieldCheck className="h-5 w-5 text-emerald-400" />
             <div>
               <h2 id="coverage-modal-title" className="text-base font-bold text-white">
-                Honest Global Coverage, Licences & Source Attribution
+                Honest UK, Regional &amp; Global Coverage, Licences &amp; Source Attribution
               </h2>
               <p className="text-xs text-slate-400">
                 Catalog verified {new Date(generatedAt).toUTCString()} · Zero API keys · Zero proxy bypasses
@@ -59,59 +63,198 @@ export function CoverageModal({
         </div>
 
         <div className="overflow-y-auto p-5 space-y-6 text-xs">
-          {/* Transparent Metrics Distinguishing Live Video vs Periodic Snapshots vs External/Unavailable */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          {/* Transparent Metrics Distinguishing Live Video vs Refreshing Video Clips vs Periodic Snapshots vs External/Unavailable */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
               <div className="text-[11px] text-slate-400">Total Registered</div>
-              <div className="mt-1 text-2xl font-bold text-white">
+              <div className="mt-1 text-xl font-bold text-white">
                 {summary.totalRegisteredCameras.toLocaleString()}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-500">
+              <div className="mt-0.5 text-[10px] text-slate-500">
                 Pole-deduplicated real GPS
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3">
               <div className="text-[11px] text-emerald-300">Live Video Streams</div>
-              <div className="mt-1 text-2xl font-bold text-emerald-300">
+              <div className="mt-1 text-xl font-bold text-emerald-300">
                 {(summary.liveVideoCameras ?? 0).toLocaleString()}
               </div>
-              <div className="mt-0.5 text-[11px] text-emerald-400/80">
-                HLS · MP4 · MJPEG · Live Embed
+              <div className="mt-0.5 text-[10px] text-emerald-400/80">
+                HLS · MJPEG · Live Embed
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3.5">
+            <div className="rounded-xl border border-purple-500/30 bg-purple-950/20 p-3">
+              <div className="text-[11px] text-purple-300">Refreshing Clips</div>
+              <div className="mt-1 text-xl font-bold text-purple-300">
+                {refreshingClips.toLocaleString()}
+              </div>
+              <div className="mt-0.5 text-[10px] text-purple-400/80">
+                Periodic MP4 video clips
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3">
               <div className="text-[11px] text-sky-300">Periodic Snapshots</div>
-              <div className="mt-1 text-2xl font-bold text-sky-300">
+              <div className="mt-1 text-xl font-bold text-sky-300">
                 {(summary.periodicSnapshotCameras ?? 0).toLocaleString()}
               </div>
-              <div className="mt-0.5 text-[11px] text-sky-400/80">
+              <div className="mt-0.5 text-[10px] text-sky-400/80">
                 {(summary.staticSnapshotCameras ?? 0).toLocaleString()} static +{' '}
-                {summary.dynamicSnapshotCameras ?? summary.dynamicLiveFeeds} dynamic API
+                {summary.dynamicSnapshotCameras ?? summary.dynamicLiveFeeds} dynamic
               </div>
             </div>
 
-            <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3.5">
+            <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3">
               <div className="text-[11px] text-indigo-300">Global Footprint</div>
-              <div className="mt-1 text-2xl font-bold text-indigo-300">
+              <div className="mt-1 text-xl font-bold text-indigo-300">
                 {summary.supportedCountriesCount}
               </div>
-              <div className="mt-0.5 text-[11px] text-indigo-400/80">
+              <div className="mt-0.5 text-[10px] text-indigo-400/80">
                 Countries · {summary.supportedContinentsCount ?? 7} continents
               </div>
             </div>
 
-            <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 sm:col-span-1">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
               <div className="text-[11px] text-slate-400">Portal Link / Offline</div>
-              <div className="mt-1 text-2xl font-bold text-slate-200">
+              <div className="mt-1 text-xl font-bold text-slate-200">
                 {summary.externalLinkOnlyCameras} / {summary.knownUnavailableCameras}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-500">
+              <div className="mt-0.5 text-[10px] text-slate-500">
                 {playableTotal.toLocaleString()} playable in-page
               </div>
             </div>
           </div>
+
+          {/* UK, England, Yorkshire & Barnsley Regional Coverage Breakdown */}
+          {uk && (
+            <div className="rounded-2xl border border-emerald-500/30 bg-slate-950/70 p-4 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-white">
+                    <MapPin className="h-4 w-4 text-emerald-400" />
+                    <span>
+                      United Kingdom, England, Yorkshire &amp; Barnsley Coverage ({uk.totalUkPlayable.toLocaleString()}{' '}
+                      in-page playable / {uk.totalUkRegistered.toLocaleString()} catalogued)
+                    </span>
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {uk.totalUkLiveVideo} continuous live video · {uk.totalUkRefreshingClips} refreshing MP4 video clips ·{' '}
+                    {uk.totalUkSnapshots} periodic open-data snapshots · {uk.totalUkExternalOnly} official
+                    external links (National Highways M1/M18, Farson Digital Penistone, Traffic Scotland).
+                  </p>
+                </div>
+
+                {onSelectPreset && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {(['barnsley', 'yorkshire', 'england', 'uk'] as RegionPreset[]).map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => {
+                          onSelectPreset(p);
+                          onClose();
+                        }}
+                        className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/25"
+                      >
+                        {p === 'barnsley'
+                          ? 'Barnsley (50 km)'
+                          : p === 'yorkshire'
+                          ? 'Yorkshire'
+                          : p === 'england'
+                          ? 'England'
+                          : 'All UK'}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Proximity Rings from Barnsley */}
+              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-200">
+                    Proximity from Barnsley Town Centre (53.5526°N, 1.4797°W)
+                  </span>
+                  {uk.nearestPlayableToBarnsleyName && uk.nearestPlayableToBarnsleyKm !== null && (
+                    <span className="text-[11px] text-emerald-300">
+                      Nearest In-Page Playable:{' '}
+                      <strong>{uk.nearestPlayableToBarnsleyName}</strong> (
+                      {formatDistanceKm(uk.nearestPlayableToBarnsleyKm)})
+                    </span>
+                  )}
+                </div>
+                <div className="mt-2 grid grid-cols-5 gap-2 text-center">
+                  {uk.proximityFromBarnsley.map((ring) => (
+                    <div
+                      key={ring.radiusKm}
+                      className="rounded-lg border border-slate-800 bg-slate-950/80 p-2"
+                    >
+                      <div className="text-[10px] font-medium text-slate-400">
+                        ≤ {ring.radiusKm} km
+                      </div>
+                      <div className="mt-0.5 text-sm font-bold text-emerald-300">
+                        {ring.playable} playable
+                      </div>
+                      <div className="text-[10px] text-slate-500">{ring.total} total</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* UK Nations, Yorkshire Sub-Regions & English Regions */}
+              <div className="grid gap-3 md:grid-cols-3">
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="mb-1.5 font-semibold text-slate-200">
+                    UK Nations ({uk.nations.length})
+                  </div>
+                  <div className="space-y-1">
+                    {uk.nations.map((n) => (
+                      <div key={n.name} className="flex items-center justify-between text-[11px]">
+                        <span className="text-slate-300">{n.name}</span>
+                        <span className="font-mono text-emerald-300">
+                          {n.playable} playable / {n.total}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="mb-1.5 font-semibold text-slate-200">
+                    Yorkshire Sub-Regions ({uk.yorkshireSubRegions.length})
+                  </div>
+                  <div className="space-y-1">
+                    {uk.yorkshireSubRegions.map((s) => (
+                      <div key={s.name} className="flex items-center justify-between text-[11px]">
+                        <span className="text-slate-300">{s.name}</span>
+                        <span className="font-mono text-sky-300">
+                          {s.playable} playable / {s.total}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <div className="mb-1.5 font-semibold text-slate-200">
+                    English Regions ({uk.englishRegions.length} of 9)
+                  </div>
+                  <div className="max-h-36 space-y-1 overflow-y-auto pr-1">
+                    {uk.englishRegions.map((r) => (
+                      <div key={r.name} className="flex items-center justify-between text-[11px]">
+                        <span className="truncate text-slate-300">{r.name}</span>
+                        <span className="shrink-0 font-mono text-emerald-300">
+                          {r.playable} / {r.total}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Country Breakdown */}
           <div>
@@ -119,9 +262,10 @@ export function CoverageModal({
               Actual Coverage by Country / Territory ({summary.supportedCountriesCount})
             </h3>
             <p className="mb-3 text-slate-400">
-              WorldCam excludes paid/keyed aggregators (such as Windy Webcams API and webcamromania.ro) and
-              agreement-restricted feeds (such as NYC DOT hotlinking and foto-webcam.eu). Click any country below
-              to filter and fly the 3D globe directly there.
+              WorldCam excludes paid/keyed aggregators (such as Windy Webcams API, paid NYMR members-only streams,
+              and webcamromania.ro), email-gated feeds, plain-HTTP mixed-content sources, and agreement-restricted
+              hotlinks (such as National Highways raw stills and NYC DOT). Click any country below to filter and
+              fly the 3D globe directly there.
             </p>
             <div className="flex flex-wrap gap-2">
               {summary.countries.map((c) => (
@@ -154,7 +298,7 @@ export function CoverageModal({
                 <thead className="bg-slate-950 text-[11px] uppercase text-slate-400">
                   <tr>
                     <th className="px-3 py-2.5">Provider / Operator</th>
-                    <th className="px-3 py-2.5">Licence & Attribution</th>
+                    <th className="px-3 py-2.5">Licence &amp; Attribution</th>
                     <th className="px-3 py-2.5">Playback</th>
                     <th className="px-3 py-2.5">Embedding</th>
                     <th className="px-3 py-2.5">Links</th>

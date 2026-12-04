@@ -65,8 +65,10 @@ function LiveWallTile({
       <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
         <span
           className={`pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wider backdrop-blur-md ${
-            badge.isLiveVideo
+            badge.badgeKind === 'live_video'
               ? 'bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/40'
+              : badge.badgeKind === 'refreshing_clip'
+              ? 'bg-purple-500/25 text-purple-200 ring-1 ring-purple-400/40'
               : 'bg-sky-500/25 text-sky-200 ring-1 ring-sky-400/40'
           }`}
         >
@@ -212,7 +214,7 @@ export function LiveWallView({
             className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200"
           >
             <option value="featured">Featured World Landmarks</option>
-            <option value="live_video">Live Video Loops & MJPEG</option>
+            <option value="live_video">Refreshing Video Clips & MJPEG</option>
             <option value="filtered">Current Filtered Results</option>
             <option value="favourites">Saved Favourites ({favourites.length})</option>
           </select>

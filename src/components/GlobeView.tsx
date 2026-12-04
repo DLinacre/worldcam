@@ -3,9 +3,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { Compass, Globe2, List, Orbit, RotateCcw } from 'lucide-react';
+import { Compass, Globe2, List, MapPin, Orbit, RotateCcw } from 'lucide-react';
 import type { CameraRecord } from '@/lib/types';
-import { camerasToGeoJson, countryFlagEmoji, PLAYBACK_LABELS } from '@/lib/catalog';
+import {
+  BARNSLEY_CENTER,
+  camerasToGeoJson,
+  countryFlagEmoji,
+  PLAYBACK_LABELS,
+} from '@/lib/catalog';
 import type { ThemeMode } from '@/lib/storage';
 
 const DARK_STYLE_URL = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
@@ -191,7 +196,9 @@ export function GlobeView({
             '#94a3b8',
             ['==', ['get', 'featured'], 1],
             '#f59e0b',
-            ['in', ['get', 'playbackType'], ['literal', ['hls', 'mjpeg', 'mp4', 'embed']]],
+            ['==', ['get', 'playbackType'], 'mp4'],
+            '#a855f7',
+            ['in', ['get', 'playbackType'], ['literal', ['hls', 'mjpeg', 'embed']]],
             '#10b981',
             '#38bdf8',
           ],
@@ -222,8 +229,8 @@ export function GlobeView({
       map = new maplibregl.Map({
         container: containerRef.current,
         style: theme === 'dark' ? DARK_STYLE_URL : LIGHT_STYLE_URL,
-        center: [12, 24],
-        zoom: 1.85,
+        center: [BARNSLEY_CENTER.lon, BARNSLEY_CENTER.lat],
+        zoom: 7.5,
         minZoom: 1.1,
         maxZoom: 18,
         attributionControl: false,
@@ -382,6 +389,16 @@ export function GlobeView({
     return () => window.clearInterval(timer);
   }, [autoSpin, mapReady, selectedCameraId]);
 
+  const handleFocusBarnsley = () => {
+    mapRef.current?.flyTo({
+      center: [BARNSLEY_CENTER.lon, BARNSLEY_CENTER.lat],
+      zoom: 9.8,
+      pitch: 0,
+      bearing: 0,
+      duration: 950,
+    });
+  };
+
   const handleResetGlobe = () => {
     mapRef.current?.flyTo({
       center: [12, 24],
@@ -438,6 +455,10 @@ export function GlobeView({
             Live Video
           </span>
           <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-purple-400" />
+            Video Clip
+          </span>
+          <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
             Snapshot
           </span>
@@ -451,11 +472,20 @@ export function GlobeView({
           </span>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-1.5">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleFocusBarnsley}
+            title="Center map on Barnsley & Yorkshire"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-slate-900/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 shadow backdrop-blur-md transition hover:border-sky-500/60 hover:text-white"
+          >
+            <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+            Barnsley
+          </button>
           <button
             type="button"
             onClick={handleResetGlobe}
-            title="Reset globe to orbital view"
+            title="Reset globe to global orbital view"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-slate-900/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 shadow backdrop-blur-md transition hover:border-sky-500/60 hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5 text-sky-400" />

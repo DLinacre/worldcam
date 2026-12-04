@@ -25,9 +25,12 @@ import {
 } from 'lucide-react';
 import type { CameraProvider, CameraRecord } from '@/lib/types';
 import {
+  BARNSLEY_CENTER,
   CATEGORY_LABELS,
   countryFlagEmoji,
+  formatDistanceKm,
   getDeliveryBadge,
+  haversineKm,
   PLAYBACK_LABELS,
 } from '@/lib/catalog';
 import { appendCacheBuster, resolveSingaporeLtaCamera } from '@/lib/dynamic-resolvers';
@@ -371,6 +374,10 @@ function CameraViewerInner({
 
   const activeImageUrl = computeActiveImageUrl();
   const deliveryBadge = getDeliveryBadge(camera);
+  const barnsleyDistanceKm =
+    camera.countryCode === 'GB'
+      ? haversineKm(BARNSLEY_CENTER.lat, BARNSLEY_CENTER.lon, camera.lat, camera.lon)
+      : null;
 
   const renderPlayerStage = () => {
     // 1. Honest Offline Handling
@@ -671,20 +678,41 @@ function CameraViewerInner({
                   {camera.name}
                 </h2>
                 <span
+                  data-testid="modal-delivery-badge"
                   className={`hidden shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wider sm:inline-block ${
-                    deliveryBadge.isLiveVideo
+                    deliveryBadge.badgeKind === 'live_video'
                       ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                      : deliveryBadge.badgeKind === 'refreshing_clip'
+                      ? 'bg-purple-500/20 text-purple-300 ring-1 ring-purple-500/40'
+                      : deliveryBadge.badgeKind === 'external'
+                      ? 'bg-slate-500/20 text-slate-300 ring-1 ring-slate-500/40'
+                      : deliveryBadge.badgeKind === 'offline'
+                      ? 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40'
                       : 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40'
                   }`}
                 >
                   {deliveryBadge.shortLabel}
                 </span>
               </div>
-              <p className="flex items-center gap-1.5 truncate text-xs text-slate-400">
+              <p className="flex flex-wrap items-center gap-1.5 truncate text-xs text-slate-400">
                 <span>{countryFlagEmoji(camera.countryCode)}</span>
                 <span>
-                  {camera.city} · {camera.country}
+                  {camera.city}
+                  {camera.ukSubRegion
+                    ? ` · ${camera.ukSubRegion}`
+                    : camera.ukRegion
+                    ? ` · ${camera.ukRegion}`
+                    : ''}{' '}
+                  · {camera.country}
                 </span>
+                {barnsleyDistanceKm !== null && (
+                  <>
+                    <span className="text-slate-600">•</span>
+                    <span className="font-mono text-[11px] text-emerald-300">
+                      {formatDistanceKm(barnsleyDistanceKm)} from {BARNSLEY_CENTER.name}
+                    </span>
+                  </>
+                )}
                 <span className="text-slate-600">•</span>
                 <span className="font-mono text-[11px] text-slate-400">
                   {camera.lat.toFixed(4)}°, {camera.lon.toFixed(4)}°

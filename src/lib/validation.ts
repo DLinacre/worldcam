@@ -40,6 +40,7 @@ const VALID_VERIFICATION_METHODS = new Set<VerificationMethodType>([
   'browser_video',
   'browser_hls',
   'browser_mjpeg',
+  'browser_embed',
   'youtube_oembed',
   'dynamic_api',
   'not_applicable',
@@ -253,10 +254,33 @@ export function validateCatalogSummary(catalog: CatalogPayload): ValidationResul
       `periodicSnapshotCameras (${s.periodicSnapshotCameras}) !== staticSnapshotCameras + dynamicSnapshotCameras`
     );
   }
-  if (s.totalInPagePlayable !== s.liveVideoCameras + s.periodicSnapshotCameras) {
+  const refreshingClips = s.refreshingClipCameras ?? 0;
+  if (
+    s.totalInPagePlayable !==
+    s.liveVideoCameras + refreshingClips + s.periodicSnapshotCameras
+  ) {
     errors.push(
-      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + periodicSnapshotCameras (${s.periodicSnapshotCameras})`
+      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + refreshingClipCameras (${refreshingClips}) + periodicSnapshotCameras (${s.periodicSnapshotCameras})`
     );
+  }
+  if (s.ukCoverage) {
+    const uk = s.ukCoverage;
+    if (
+      uk.totalUkPlayable !==
+      uk.totalUkLiveVideo + uk.totalUkRefreshingClips + uk.totalUkSnapshots
+    ) {
+      errors.push(
+        `ukCoverage.totalUkPlayable (${uk.totalUkPlayable}) !== totalUkLiveVideo + totalUkRefreshingClips + totalUkSnapshots`
+      );
+    }
+    if (
+      uk.totalUkRegistered !==
+      uk.totalUkPlayable + uk.totalUkExternalOnly + uk.totalUkUnavailable
+    ) {
+      errors.push(
+        `ukCoverage.totalUkRegistered (${uk.totalUkRegistered}) !== totalUkPlayable + totalUkExternalOnly + totalUkUnavailable`
+      );
+    }
   }
   const sumStatuses =
     s.verifiedPlayableFeeds +
