@@ -39,12 +39,14 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
     await expect(page.getByTestId('preset-barnsley')).toBeVisible();
     await expect(page.getByTestId('preset-yorkshire')).toBeVisible();
 
+    const main = page.locator('main');
+
     // 4. Switch to Directory List View & test Barnsley (50 km) preset
     await page.getByRole('tab', { name: 'List' }).click();
-    await expect(page.getByRole('heading', { name: 'Global Camera Directory' })).toBeVisible();
+    await expect(main.getByRole('heading', { name: 'Global Camera Directory' })).toBeVisible();
 
     await page.getByTestId('preset-barnsley').click();
-    await expect(page.getByText(/M1 J37 Dodworth/i).first()).toBeVisible();
+    await expect(main.getByText(/M1 J37 Dodworth/i).first()).toBeVisible();
 
     // 5. Switch to Yorkshire preset and verify Wakefield Cathedral live camera
     const yorksBtn = page.getByTestId('preset-yorkshire');
@@ -53,13 +55,12 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
 
     const searchInput = page.getByLabel('Global camera and location search');
     await searchInput.fill('Wakefield Cathedral');
-    // Dismiss search dropdown focus so Directory List View cards below are unobstructed on mobile
-    await page.getByRole('heading', { name: 'Global Camera Directory' }).click();
-    await expect(page.getByText(/Wakefield Cathedral/i).first()).toBeVisible();
+    await main.getByRole('heading', { name: 'Global Camera Directory' }).click();
+    await expect(main.getByText(/Wakefield Cathedral/i).first()).toBeVisible();
 
-    await page.getByRole('button', { name: /Open Feed/i }).first().click();
+    await main.getByRole('button', { name: /Open Feed/i }).first().click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByText(/from Barnsley/i).first()).toBeVisible();
+    await expect(page.getByRole('dialog').getByText(/from Barnsley/i).first()).toBeVisible();
     await page.getByLabel('Close camera viewer').click();
 
     // 6. Reset to World preset & test global search (Yavapai Point)
@@ -68,11 +69,11 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
     await worldBtn.click();
 
     await searchInput.fill('Yavapai Point');
-    await page.getByRole('heading', { name: 'Global Camera Directory' }).click();
-    await expect(page.getByText(/Yavapai Point/i).first()).toBeVisible();
+    await main.getByRole('heading', { name: 'Global Camera Directory' }).click();
+    await expect(main.getByText(/Yavapai Point/i).first()).toBeVisible();
 
     // 7. Switch to Multi-Camera Live Wall
     await page.getByRole('tab', { name: /Live Wall/i }).click();
-    await expect(page.getByRole('heading', { name: 'Multi-Camera Live Wall' })).toBeVisible();
+    await expect(main.getByRole('heading', { name: 'Multi-Camera Live Wall' })).toBeVisible();
   });
 });
