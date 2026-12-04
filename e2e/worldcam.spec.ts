@@ -136,9 +136,13 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     await yorksBtn.click();
 
     const searchInput = page.getByLabel('Global camera and location search');
-    await searchInput.fill('Sheffield Weather Cam');
+    await searchInput.fill('Wincobank Hill');
     await searchInput.press('Enter');
-    await expect(main.getByText(/Sheffield Weather Cam/i).first()).toBeVisible();
+    await expect(main.getByText(/Wincobank Hill/i).first()).toBeVisible();
+
+    await searchInput.fill('Parkinson Tower');
+    await searchInput.press('Enter');
+    await expect(main.getByText(/Parkinson Tower/i).first()).toBeVisible();
 
     // Open playable camera and test fullscreen toggle + landscape viewport resilience
     await main.getByRole('button', { name: /Open Feed/i }).first().click();

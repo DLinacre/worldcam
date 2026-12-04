@@ -105,14 +105,14 @@
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "br-rio-copacabana-yt": {
-      "status": "external_only",
+      "status": "unavailable",
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "verificationLevel": "metadata_verified",
+      "verificationLevel": "unverified",
       "sourceFingerprint": "47947fa611aa5ea5",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "ca-calgary-cam1": {
@@ -2126,14 +2126,14 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "za-tembe-elephant-park-yt": {
-      "status": "external_only",
+      "status": "unavailable",
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "verificationLevel": "metadata_verified",
+      "verificationLevel": "unverified",
       "sourceFingerprint": "038627b60614daec",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "jp-mlit-310497018": {
@@ -4415,14 +4415,14 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "us-usgs-kilauea-live-yt": {
-      "status": "external_only",
+      "status": "unavailable",
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "verificationLevel": "metadata_verified",
+      "verificationLevel": "unverified",
       "sourceFingerprint": "b760ef4de395117c",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "osaka-river-min0111": {
@@ -5282,14 +5282,14 @@
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
     },
     "kyoto-tourism-5ica9fip_ng": {
-      "status": "external_only",
+      "status": "unavailable",
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "verificationLevel": "metadata_verified",
+      "verificationLevel": "unverified",
       "sourceFingerprint": "ca053ea642594a2f",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "hyogo-dam-21": {
@@ -66011,14 +66011,14 @@
       "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     },
     "gb-se-dover-strait": {
-      "status": "external_only",
+      "status": "unavailable",
       "browserVerified": false,
       "verificationMethod": "youtube_iframe_api",
-      "verificationLevel": "metadata_verified",
+      "verificationLevel": "unverified",
       "sourceFingerprint": "685dd085fb228e22",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
       "lastSuccessAt": "2026-12-04T14:33:45.876Z",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
       "nextCheckAfter": "2026-12-05T16:46:31.790Z"
     },
     "gb-nycc-10888-cam-1": {

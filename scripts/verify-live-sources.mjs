@@ -1256,8 +1256,24 @@ async function main() {
                   const isBotGate =
                     meta.botChallenged === true ||
                     /not a bot|sign in to confirm/i.test(ytFrameDetail);
+                  const isEndedOrDead =
+                    /recording is not available|no longer available|private video|removed by the uploader/i.test(
+                      ytFrameDetail
+                    );
                   const detailSuffix = ytFrameDetail ? `: ${ytFrameDetail}` : '';
-                  if (isBotGate) {
+                  if (isEndedOrDead) {
+                    outcome = {
+                      status: 'unavailable',
+                      browserVerified: false,
+                      verificationMethod: 'youtube_iframe_api',
+                      verificationLevel: 'unverified',
+                      sourceFingerprint: fingerprint,
+                      lastVerifiedAt: nowIso,
+                      lastSuccessAt: prevRec?.lastSuccessAt ?? null,
+                      verificationError: `YouTube live broadcast ended or unavailable (error ${ytRes.errorCode}${detailSuffix})`,
+                      nextCheckAfter: nextCheckIso,
+                    };
+                  } else if (isBotGate) {
                     // Owner permits third-party embedding (oEmbed 200 OK & playableInEmbed !== false),
                     // and stream is not LIVE_STREAM_OFFLINE, but cloud runner IP hit YouTube anti-bot challenge.
                     // Keep embed enabled for real users while NEVER claiming continuous_live_verified or browserVerified=true.

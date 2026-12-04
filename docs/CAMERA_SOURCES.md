@@ -1,37 +1,39 @@
-# WorldCam Camera Sources, Licences & Attribution Audit (v2.1)
+# WorldCam Camera Sources, Licences, Verification Tiers & Attribution Audit (`v2.2`)
 
 WorldCam aggregates **only genuine, publicly documented open-data, scientific, municipal, and public-sector camera feeds** that require **zero API keys**, **zero user registration**, and **zero server-side media proxying**.
 
-- **Catalog Schema Version**: `2.1.0`
+- **Catalog Schema Version**: `2.2.0`
 - **Authoritative Provider Registry**: [`data/upstream/providers-registry.json`](../data/upstream/providers-registry.json) (synced to `public/data/providers.json` and `src/data/providers.ts`)
-- **UK & Regional Expansion Dataset**: [`data/upstream/uk-expansion.json`](../data/upstream/uk-expansion.json) (`147` curated UK camera feeds covering Barnsley, all 4 Yorkshire sub-regions, all 9 English regions, and all 4 UK nations)
+- **UK & Regional Expansion Dataset**: [`data/upstream/uk-expansion.json`](../data/upstream/uk-expansion.json) (`148` curated UK camera entries; combined with `800` London TfL JamCams = `948` total registered UK cameras, vs the corrected `v2.0` UK baseline of `800` registered, `799` verified playable, and `1` unavailable)
+- **Empirical Verification Store**: [`data/upstream/verification-results.json`](../data/upstream/verification-results.json) (`lastVerifiedAt`, `lastSuccessAt`, `nextCheckAfter`, `sourceFingerprint`, `verificationMethod`, `verificationLevel`)
 - **Cryptographic Archive Lockfile**: [`data/upstream/sources-lock.json`](../data/upstream/sources-lock.json)
 - **Global Footprint**: **54 audited providers** across **31 countries & territories** and all **7 continents** (`Antarctica`, `Africa`, `Asia`, `Europe`, `North America`, `Oceania`, `South America`)
 
 ---
 
-## Legal, Hotlink & Non-Circumvention Policy
+## Legal, Hotlink, Verification & Non-Circumvention Policy
 
-1. **Direct Browser Connection (Zero Proxying)**: Every in-page playable stream (`hls`, `mp4`, `mjpeg`, `image`, `embed`) loads directly in the viewer's browser from the operator's `https://` origin. WorldCam never proxies, restreams, or rebroadcasts third-party media.
-2. **Truthful Delivery Classification**:
-   - **`LIVE VIDEO`**: Continuous real-time video streams (`hls`, `mjpeg`, or authorised public live `embed` players).
-   - **`REFRESHING VIDEO CLIP`**: Short periodic `mp4` traffic clips updated every few minutes (such as TfL London JamCams and Hessen Mobil).
-   - **`PERIODIC SNAPSHOT`**: Still open-data camera frames (`image`) refreshed on an operator cadence.
-   - **`OFFICIAL EXTERNAL LINK`**: Real public cameras whose operators disallow third-party hotlinking or iframe embedding (`embedPermitted: false`, `playbackType: "external"`).
-3. **Strict Terms-of-Use Enforcement & Audited Exclusions**:
-   - **National Highways (`national-highways-uk`)**: HETC & Traffic England terms prohibit unauthorized rebroadcasting of raw camera stills; M1 J34–J38 (Barnsley/Meadowhall/Haigh), M18, A1(M), M62, and A63 strategic road cameras are cataloged strictly as `external` links to `https://www.trafficengland.com/`.
-   - **Traffic Scotland (`uk-restricted-portals`)**: Transport Scotland copyright prohibits direct image hotlinking; cataloged strictly as `external` links to `https://www.traffic.gov.scot/traffic-cameras`.
-   - **Farson Digital Watercams (`Penistone River Don`), University of Sheffield (`Sheffield Cathedral Peregrines`), Virtual Huddersfield, Quayside Whitby (`uk-restricted-portals`)**: Proprietary player/copyright terms prohibit direct embedding; cataloged honestly as `external` links.
-   - **Open Data Nottingham (`data.nottinghamtravelwise.org.uk`)**: Raw CCTV snapshots are served exclusively over plain `http://` (connection refused on `https://`), causing Mixed-Content blocks on HTTPS origins; linked honestly via `https://www.nottinghamtravelwise.org.uk/roadworks-and-map/` (`external`).
+1. **Direct Browser Connection (Zero Proxying)**: Every in-page stream (`hls`, `mp4`, `mjpeg`, `image`, `embed`) loads directly in the viewer's browser from the operator's `https://` origin. WorldCam never proxies, restreams, or rebroadcasts third-party media.
+2. **Truthful Delivery Labels & 6-Level Verification Model**:
+   - **`LIVE VIDEO` (`continuous_live_verified`, `533` cameras)**: Continuous real-time video streams where headless Chromium confirmed active HLS media segments, MJPEG stream frames, or child-frame `<video>` `currentTime` progression (`503` HLS + `27` MJPEG + `3` verified live embeds: University of Leeds Parkinson Tower Cams 1 & 2 and Bangor Abbey). Never claimed from `oEmbed`, thumbnails, or `iframe.onload` alone.
+   - **`UNVERIFIED` / `Embedded Player (Unverified Live)` (`embed_permitted`, `81` cameras)**: Active YouTube live broadcasts whose channel owner permits third-party embedding (`oEmbed 200 OK`, watch-page `playableInEmbed !== false`, and not `LIVE_STREAM_OFFLINE`), rendered via the official YouTube IFrame Player API (`YT.Player`) with runtime error recovery, while honestly badged as unverified in catalog totals where cloud runner IP anti-bot challenges prevented headless stream decoding.
+   - **`REFRESHING VIDEO CLIP` (`playback_verified`, `799` cameras)**: Short periodic `mp4` traffic clips (`TfL JamCams`, `refreshSeconds: 300`) that WorldCam reloads on a timed schedule with cache-busting (`_wc_t`), exponential error backoff, manual refresh, and stale-feed indicators rather than looping a stale clip indefinitely.
+   - **`LOOPING VIDEO CLIP` (`playback_verified`, `8` cameras)**: `mp4` traffic clips (`Hessen Mobil`) without a guaranteed upstream refresh interval, separated from timed-refreshing clips.
+   - **`PERIODIC SNAPSHOT` (`playback_verified`, `5,443` cameras)**: Open-data still frames (`5,441` static HTTPS stills + `2` dynamic API stills via Singapore `data.gov.sg`) refreshed automatically with cache-busting.
+   - **`OFFICIAL EXTERNAL LINK` (`41` cameras: `40` `metadata_verified` + `1` `player_loaded`)**: Real public cameras whose operators disallow third-party hotlinking/embedding (`National Highways`, `Traffic Scotland`, `TrafficWatchNI`, `Farson Digital`, `Camsecure`, `St Ives Harbour oEmbed 401`, `NYC DOT`, `INGV`, `SANParks`, `Western Wall`, plain-HTTP `Open Data Nottingham` / `Cirebon`) or where an embed loaded only a player shell without confirmed video progression (`gb-ni-rniyc-belfast-lough` `rtsp.me`). Never counted in playable totals.
+   - **`OFFLINE` (`unverified`, `1,239` cameras)**: Cameras empirically detected offline, seasonal, or ended/unavailable on YouTube (`gb-eyorks-bridlington-bay` & `kyoto-tourism-qz2ghbe3zc0` `LIVE_STREAM_OFFLINE`; `gb-se-dover-strait`, `us-usgs-kilauea-live-yt`, `br-rio-copacabana-yt`, `za-tembe-elephant-park-yt`, and `kyoto-tourism-5ica9fip_ng` ended live stream recordings).
+3. **Strict Terms-of-Use Enforcement & Audited UK Exclusions**:
+   - **National Highways (`national-highways-uk`)**: HETC & Traffic England terms prohibit unauthorized rebroadcasting of raw camera stills; M1 J34–J38 (Barnsley/Dodworth/Tankersley/Haigh), M18, A1(M), M62, and A63 strategic road cameras are catalogued strictly as `external` links to `https://www.trafficengland.com/`.
+   - **Traffic Scotland (`uk-restricted-portals`)** & **TrafficWatch Northern Ireland (`trafficwatch-ni-uk`)**: Catalogued strictly as `external` links.
+   - **Farson Digital Watercams (`Penistone River Don`), University of Sheffield (`Sheffield Cathedral Peregrines`), Virtual Huddersfield, Quayside Whitby (`uk-restricted-portals`)**: Proprietary player/copyright terms prohibit direct embedding; catalogued strictly as `external` links.
    - **Explicitly Excluded Non-Compliant UK Sources**:
      - `http://cam3.nmtf.co.uk/` (Barnsley NMTF Market camera): Offline since May 2026 and plain `http://`.
      - `hants.gov.uk/cctv/WCAM*.jpg` (legacy Hampshire ROMANSE stills): Retired upstream (`0/12` in headless Chromium); excluded.
-     - `camsecure.co.uk` / `camsecure.uk` streams (e.g., Ballyholme Yacht Club): Clause 3 of Camsecure Terms & Conditions prohibits third-party reproduction without written consent; linked strictly as `external` (`https://ballyholme.com/`).
-     - North Yorkshire Moors Railway (`NYMR`) paid `Members only` YouTube streams (`9` cameras gated behind £1.99/mo membership): Excluded; the public `Goathland Bank - FreeCam` (`ghbeH7J-Uik`) disables third-party YouTube embedding (`oEmbed 401`) and is linked as `external`.
+     - `camsecure.co.uk` / `camsecure.uk` streams: Clause 3 of Camsecure Terms & Conditions prohibits third-party reproduction without written consent; linked strictly as `external`.
+     - North Yorkshire Moors Railway (`NYMR`) paid `Members only` YouTube streams (`9` cameras gated behind paid membership): Excluded; `Goathland Bank - FreeCam` (`ghbeH7J-Uik`, `oEmbed 401`) linked strictly as `external`.
      - `blacksabbathbench.co.uk` (Birmingham): Excluded due to mandatory email-gate registration wall.
      - `wheeldale-hotel.co.uk` raw `http://213.123.122.163:*` MJPEG socket: Excluded from direct embedding due to plain-HTTP mixed content (`external` link only).
-   - **NYC DOT (`nycdot-us`)**, **Western Wall (`westernwall-il`)**, **INGV (`ingv-it`)**, **SANParks (`sanparks-za`)**, **Dishub Kota Cirebon (`dishub-cirebon-id`)**: Strictly `external` only.
-   - **`webcamromania.ro`**: Completely excluded because its Terms & Conditions (`termeni-si-conditii`) prohibit third-party hotlinking and embedding.
+   - **`webcamromania.ro`**: Completely excluded because its Terms & Conditions prohibit third-party hotlinking and embedding.
 4. **Zero Credentials or Expiring Tokens**: `src/lib/validation.ts` rejects any URL containing `api_key`, `apikey`, `token`, `secret`, `password`, `auth=`, `sig=`, or basic-auth credentials.
 
 ---

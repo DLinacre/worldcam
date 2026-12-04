@@ -40,16 +40,16 @@
     "periodicSnapshotCameras": 5443,
     "staticSnapshotCameras": 5441,
     "dynamicSnapshotCameras": 2,
-    "externalLinkOnlyCameras": 46,
-    "knownUnavailableCameras": 1234,
+    "externalLinkOnlyCameras": 41,
+    "knownUnavailableCameras": 1239,
     "verificationBreakdown": {
       "continuousLiveVerified": 533,
       "playbackVerified": 6250,
       "playerLoadedOnly": 1,
       "embedPermittedOnly": 81,
       "thumbnailVerifiedOnly": 0,
-      "metadataVerifiedOnly": 45,
-      "unverified": 1234
+      "metadataVerifiedOnly": 40,
+      "unverified": 1239
     },
     "supportedCountriesCount": 31,
     "supportedContinentsCount": 7,
@@ -59,8 +59,8 @@
       "mjpeg": 58,
       "mp4": 808,
       "image": 6466,
-      "embed": 93,
-      "external": 41
+      "embed": 91,
+      "external": 43
     },
     "categoryCounts": {
       "traffic": 1434,
@@ -402,8 +402,8 @@
       "totalUkEmbedPermitted": 51,
       "totalUkRefreshingClips": 799,
       "totalUkSnapshots": 59,
-      "totalUkExternalOnly": 33,
-      "totalUkUnavailable": 2,
+      "totalUkExternalOnly": 32,
+      "totalUkUnavailable": 3,
       "nearestPlayableToBarnsleyKm": 14.5,
       "nearestPlayableToBarnsleyName": "Wakefield Cathedral — Spire & Cityscape Live Cam",
       "proximityFromBarnsley": [
@@ -462,8 +462,8 @@
           "embedPermitted": 39,
           "refreshingClip": 799,
           "snapshot": 35,
-          "externalOnly": 19,
-          "unavailable": 2
+          "externalOnly": 18,
+          "unavailable": 3
         },
         {
           "name": "Wales",
@@ -530,8 +530,8 @@
           "embedPermitted": 7,
           "refreshingClip": 0,
           "snapshot": 1,
-          "externalOnly": 1,
-          "unavailable": 0
+          "externalOnly": 0,
+          "unavailable": 1
         },
         {
           "name": "South West",
@@ -965,7 +965,7 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/c0AZN6rz8Jk?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/c0AZN6rz8Jk/hqdefault.jpg",
-      "status": "external_only",
+      "status": "unavailable",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
@@ -982,8 +982,9 @@
         "featured"
       ],
       "sourceFingerprint": "47947fa611aa5ea5",
-      "verificationLevel": "metadata_verified",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "note": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)"
     },
     {
       "id": "ar-bariloche-patagonia-yt",
@@ -1147,7 +1148,7 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/VUJbDTIYlM4?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/VUJbDTIYlM4/hqdefault.jpg",
-      "status": "external_only",
+      "status": "unavailable",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
@@ -1164,8 +1165,9 @@
         "featured"
       ],
       "sourceFingerprint": "038627b60614daec",
-      "verificationLevel": "metadata_verified",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "note": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)"
     },
     {
       "id": "za-olifants-river-balule-yt",
@@ -4309,7 +4311,7 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/F5Q5ViU8QR0?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/F5Q5ViU8QR0/hqdefault.jpg",
-      "status": "external_only",
+      "status": "unavailable",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
@@ -4327,8 +4329,9 @@
         "english-channel"
       ],
       "sourceFingerprint": "685dd085fb228e22",
-      "verificationLevel": "metadata_verified",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "note": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)"
     },
     {
       "id": "gb-sw-dorset-lyme-regis",
@@ -4622,8 +4625,8 @@
       "category": "water",
       "providerId": "england-live-uk",
       "sourceUrl": "https://www.youtube.com/watch?v=T83mKGf_c3k",
-      "playbackUrl": "https://www.youtube-nocookie.com/embed/T83mKGf_c3k?autoplay=1&mute=1&playsinline=1",
-      "playbackType": "embed",
+      "playbackUrl": "https://www.youtube.com/watch?v=T83mKGf_c3k",
+      "playbackType": "external",
       "previewUrl": "https://i.ytimg.com/vi/T83mKGf_c3k/hqdefault.jpg",
       "status": "external_only",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
@@ -8314,8 +8317,8 @@
       "category": "water",
       "providerId": "scotland-wales-live-uk",
       "sourceUrl": "https://rniyc.org/webcam-tides",
-      "playbackUrl": "https://rtsp.me/embed/A64yerKQ/",
-      "playbackType": "embed",
+      "playbackUrl": "https://rniyc.org/webcam-tides",
+      "playbackType": "external",
       "status": "external_only",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
@@ -8465,7 +8468,7 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/tk0tfYDxrUA?autoplay=1&mute=1&rel=0",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/tk0tfYDxrUA/hqdefault.jpg",
-      "status": "external_only",
+      "status": "unavailable",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
@@ -8483,8 +8486,9 @@
         "featured"
       ],
       "sourceFingerprint": "b760ef4de395117c",
-      "verificationLevel": "metadata_verified",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "note": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)"
     },
     {
       "id": "us-usgs-kilauea-v1cam",
@@ -216186,7 +216190,7 @@
       "playbackUrl": "https://www.youtube-nocookie.com/embed/5Ica9fIP_Ng?autoplay=1&mute=1&playsinline=1",
       "playbackType": "embed",
       "previewUrl": "https://i.ytimg.com/vi/5Ica9fIP_Ng/hqdefault.jpg",
-      "status": "external_only",
+      "status": "unavailable",
       "verifiedAt": "2026-12-04T16:46:31.790Z",
       "lastReviewedAt": "2026-12-04T12:00:00Z",
       "lastVerifiedAt": "2026-12-04T16:46:31.790Z",
@@ -216203,8 +216207,9 @@
         "live-video"
       ],
       "sourceFingerprint": "ca053ea642594a2f",
-      "verificationLevel": "metadata_verified",
-      "verificationError": "YouTube IFrame API disabled third-party embed (error 150: Video unavailable This live stream recording is not available.)"
+      "verificationLevel": "unverified",
+      "verificationError": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)",
+      "note": "YouTube live broadcast ended or unavailable (error 150: Video unavailable This live stream recording is not available.)"
     },
     {
       "id": "kyoto-tourism-5hlp34dhcfk",

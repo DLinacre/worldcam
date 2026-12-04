@@ -1580,6 +1580,10 @@ async function main() {
         cam.verificationLevel = 'unverified';
       } else if (cam.status === 'external_only') {
         cam.browserVerified = false;
+        if (cam.playbackType !== 'external') {
+          cam.playbackType = 'external';
+          cam.playbackUrl = cam.sourceUrl;
+        }
         if (
           cam.verificationLevel === 'continuous_live_verified' ||
           cam.verificationLevel === 'playback_verified' ||

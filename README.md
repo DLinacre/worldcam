@@ -1,4 +1,4 @@
-# WorldCam 🌍 (v2.1 — Barnsley, Yorkshire & UK Regional Expansion)
+# WorldCam 🌍 (v2.2 — Playback Verification, Reliability & First-Use UX)
 
 **WorldCam** is an open-source, installable 3D global & UK regional webcam explorer built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS**, **MapLibre GL JS**, and **HLS.js**.
 
@@ -6,105 +6,93 @@ WorldCam connects **directly from your browser** to audited public-domain, scien
 
 ---
 
-## Coverage & Delivery Transparency
+## Coverage, Verification Tiers & Delivery Transparency (`v2.2.0`)
 
-WorldCam separates continuous live video streams from refreshing short MP4 video clips (such as Transport for London JamCams), periodic camera snapshots, dynamic open-API feeds, official external-portal links, and known upstream operator outages. Exact real-time counts are computed deterministically in `public/data/catalog.json` and exposed via `GET /api/health`:
+WorldCam `v2.2` strictly separates **proven continuous live video streams** from **embed-permitted third-party players**, **timed-refreshing MP4 video clips**, **non-refreshing looping MP4 clips**, **periodic camera snapshots**, **official external-portal links**, and **known upstream outages**. WorldCam never claims continuous live status based solely on a thumbnail, an `oEmbed` response, `iframe.onload`, or a recorded/looping video clip, and never counts `external_only` links as playable. Exact metrics are computed deterministically in `public/data/catalog.json` and exposed via `GET /api/health`:
 
 | Metric | Empirical Count | Description |
 | --- | ---: | --- |
-| **Registered Public Cameras** | **8,143** | Pole-deduplicated geographic camera records (`providerId + rounded coordinates`) |
-| **Browser-Verified In-Page Playable Feeds** | **6,871** | Empirically verified in headless Chromium (`verifiedPlayableFeeds: 6,869` + `dynamicLiveFeeds: 2`) |
-| **Continuous Live Video Streams** | **621** | Continuous browser-playable video (`HLS .m3u8`, `MJPEG`, and verified `youtube-nocookie.com` / browser `iframe` embeds) |
-| **Refreshing Video Clips** | **807** | Short looping `MP4` video clips refreshed every few minutes (e.g., TfL JamCams & Hessen Mobil) |
-| **Periodic Snapshots** | **5,443** | Updating high-resolution still cameras (`staticSnapshotCameras: 5,441` + `dynamicSnapshotCameras: 2` via Singapore `data.gov.sg`) |
-| **Official External-Link Only** | **39** | Cameras whose operator terms prohibit third-party hotlinking/embedding (`National Highways`, `TrafficWatchNI`, `Traffic Scotland`, `Farson Digital`, `Camsecure`, `NYC DOT`, `INGV`, `SANParks`, `Western Wall`) or serve plain `http://` (`Cirebon`) |
-| **Known Upstream Outages** | **1,233** | Cameras detected offline, seasonal/winter-closed, or cross-origin restricted by real Chromium verification (`status: "unavailable"`) |
+| **Registered Public Cameras** | **8,144** | Pole-deduplicated geographic camera records (`providerId + rounded coordinates`) |
+| **In-Page Playable / Embeddable Feeds** | **6,864** | `533` continuous live video + `81` embed-permitted players + `807` MP4 clips + `5,443` snapshots |
+| ↳ **Continuous Live Video (`continuous_live_verified`)** | **533** | Empirically verified frame/time progression in headless Chromium (`503` `HLS .m3u8` + `27` `MJPEG` + `3` child-frame `<video>` live embeds) |
+| ↳ **Embed-Permitted Players (`embed_permitted`)** | **81** | Active YouTube live streams whose channel owner permits embedding (`oEmbed 200`, live status checked, mounted via YouTube IFrame Player API; badged `UNVERIFIED` rather than `LIVE VIDEO` where cloud runner IP anti-bot gating prevented headless stream decoding) |
+| ↳ **Timed Refreshing MP4 Video Clips** | **799** | Short periodic `MP4` traffic clips (`TfL JamCams`, `refreshSeconds: 300`) reloaded automatically with cache-busting, backoff, and stale-feed indicators (`REFRESHING VIDEO CLIP`) |
+| ↳ **Looping MP4 Video Clips** | **8** | `MP4` traffic clips without a guaranteed provider refresh cadence (`Hessen Mobil`), honestly labelled `LOOPING VIDEO CLIP` |
+| ↳ **Periodic Snapshots (`playback_verified`)** | **5,443** | Updating still cameras (`5,441` static HTTPS stills + `2` dynamic API stills via Singapore `data.gov.sg`) |
+| **Official External-Link Only** | **41** | Operator-restricted portals (`40` `metadata_verified`, including `gb-sw-cornwall-st-ives` `oEmbed 401`, plus `1` `player_loaded` `rtsp.me` embed without confirmed frame progression) — **never counted as playable** |
+| **Known Upstream Outages (`unavailable`)** | **1,239** | Cameras detected offline, ended/removed on YouTube (`LIVE_STREAM_OFFLINE` / unavailable recording), seasonal, or cross-origin blocked (`unverified`) |
 | **Global Footprint** | **31** | **31 countries & territories** across all **7 continents** (`AQ`, `AF`, `AS`, `EU`, `NA`, `OC`, `SA`) and **54 audited providers** |
+
+### 6-Level Playback Verification Breakdown (`8,144` Total)
+
+| Verification Level | Count | Evidence Required |
+| --- | ---: | --- |
+| `continuous_live_verified` | **533** | Real browser HLS segment / MJPEG stream / child-frame `<video>` `currentTime` progression confirmed |
+| `playback_verified` | **6,250** | Real browser `<img naturalWidth > 0>`, dynamic open-API resolution, or `<video>` MP4 clip decode confirmed (`807` MP4 + `5,443` snapshots) |
+| `player_loaded` | **1** | Third-party embed player DOM loaded cleanly without XFO/CSP block, but video progression was not confirmed (`gb-ni-rniyc-belfast-lough` -> `external_only`) |
+| `embed_permitted` | **81** | Channel owner explicitly permits embedding (`oEmbed 200 OK`, not `LIVE_STREAM_OFFLINE`), mounted via YouTube IFrame Player API (`browserVerified: false`) |
+| `thumbnail_verified` | **0** | Legacy thumbnail-only tier superseded by YouTube IFrame Player API + watch-page inspection |
+| `metadata_verified` | **40** | Verified official operator external portal URL (`status: "external_only"`) |
+| `unverified` (`unavailable`) | **1,239** | Upstream offline, ended live broadcast, or failed browser playback check |
 
 ---
 
-## United Kingdom, England, Yorkshire & Barnsley Coverage (`v2.1`)
+## United Kingdom, England, Yorkshire & Barnsley Coverage (`v2.2`)
 
-WorldCam `v2.1` expands UK coverage from `800` London-only cameras in `v2.0` to **`947` registered UK cameras (`915` verified playable in-page + `30` honest official external portals + `2` offline)** across **all 4 UK nations**, **all 9 English regions**, and **all 4 Yorkshire sub-regions**:
+Compared against the corrected **`v2.0` UK baseline of `800` registered UK cameras (`London` TfL JamCams: `799` verified playable and `1` unavailable)**, WorldCam `v2.2` provides **`948` registered UK cameras (`913` in-page playable + `32` official external links + `3` unavailable)** across **all 4 UK nations**, **all 9 English regions**, and **all 4 Yorkshire sub-regions**:
 
-| UK Scope | Registered | Playable In-Page | Live Video | Refreshing Clips | Snapshots | Official External Links |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **United Kingdom (All 4 Nations)** | **947** | **915** | **57** | **799** | **59** | **30** |
-| **England (All 9 Regions)** | **896** | **877** | **43** | **799** | **35** | **17** |
-| **Wales** (`Traffic Wales OGL` + live streams) | **29** | **29** | **6** | **0** | **23** | **0** |
-| **Scotland** (Live streams + `Traffic Scotland` links) | **9** | **7** | **6** | **0** | **1** | **2** |
-| **Northern Ireland** (Belfast Lough, Bangor + `TrafficWatchNI` portals) | **13** | **2** | **2** | **0** | **0** | **11** |
-| **Yorkshire & the Humber (All 4 Sub-Regions)** | **53** | **39** | **14** | **0** | **25** | **14** |
-| ↳ *South Yorkshire* (Barnsley M1/Penistone portals + Sheffield/Peak District 24/7 live) | *9* | *2* | *2* | *0* | *0* | *7* |
-| ↳ *West Yorkshire* (Wakefield Cathedral, Leeds Parkinson Tower, Bradford, Railcam) | *9* | *6* | *6* | *0* | *0* | *3* |
-| ↳ *North Yorkshire* (24 North Yorkshire Council OGL road cams + Visit Thirsk HLS + York/NYMR) | *32* | *30* | *5* | *0* | *25* | *2* |
-| ↳ *East Riding of Yorkshire* (Bridlington Bay live + M62/Humber portals) | *3* | *1* | *1* | *0* | *0* | *2* |
+| UK Scope | Registered | Playable In-Page | Continuous Live | Embed Permitted | Refreshing Clips | Snapshots | External Links | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **United Kingdom (All 4 Nations)** | **948** | **913** | **4** | **51** | **799** | **59** | **32** | **3** |
+| **England (All 9 Regions)** | **897** | **876** | **3** | **39** | **799** | **35** | **18** | **3** |
+| **Wales** (`Traffic Wales OGL` + embeds) | **29** | **29** | **0** | **6** | **0** | **23** | **0** | **0** |
+| **Scotland** (Embeds + snapshot + `Traffic Scotland`) | **9** | **7** | **0** | **6** | **0** | **1** | **2** | **0** |
+| **Northern Ireland** (Bangor Abbey live + `TrafficWatchNI`) | **13** | **1** | **1** | **0** | **0** | **0** | **12** | **0** |
+| **Yorkshire & the Humber (All 4 Sub-Regions)** | **54** | **39** | **3** | **11** | **0** | **25** | **14** | **1** |
+| ↳ *South Yorkshire* (Barnsley M1/Penistone links + Sheffield Wincobank 4K & Peak District) | *10* | *3* | *0* | *3* | *0* | *0* | *7* | *0* |
+| ↳ *West Yorkshire* (Leeds Parkinson Tower Cams 1 & 2, Wakefield Cathedral, Bradford) | *9* | *6* | *2* | *4* | *0* | *0* | *3* | *0* |
+| ↳ *North Yorkshire* (24 North Yorkshire Council OGL stills + Visit Thirsk HLS + York/NYMR) | *32* | *30* | *1* | *4* | *0* | *25* | *2* | *0* |
+| ↳ *East Riding of Yorkshire* (M62/Humber portals + Bridlington Bay offline) | *3* | *0* | *0* | *0* | *0* | *0* | *2* | *1* |
 
-### Barnsley (`53.5526, -1.4797`) Proximity & Honest Availability
-- **Within 10 km of Barnsley**: `3` official National Highways M1 motorway cameras (`J36 Tankersley`, `J37 Dodworth`, `J38 Haigh`). Because National Highways Crown Copyright terms prohibit unauthorized third-party image hotlinking/rebroadcasting and Barnsley Metropolitan Borough Council operates no public open-data traffic CCTV API, WorldCam surfaces these `3` official viewer links transparently as **`OFFICIAL EXTERNAL LINK`** and automatically suggests the nearest verified playable streams (**Wakefield Cathedral Live Cam** at `14.5 km`, **Sheffield / Peak District Barn Owl & Multiview Live** at `24.5–24.8 km`, and **University of Leeds Parkinson Tower Live** at `28.5 km`).
-- **Within 25 km of Barnsley**: **`13` registered cameras (`4` verified live video streams + `9` official external links)**.
-- **Within 50 km of Barnsley**: **`23` registered cameras (`12` verified playable: `9` live video + `3` open-data snapshots)**.
-- **Within 100 km of Barnsley**: **`49` registered cameras (`35` verified playable: `15` live video + `20` open-data snapshots)**.
-- **Within 200 km of Barnsley**: **`77` registered cameras (`60` verified playable: `26` live video + `34` open-data snapshots)**.
+### Barnsley (`53.5526, -1.4797`) First-Use Experience & Proximity Rings
+- **First-Use Default**: Brand-new visitors land on the **Barnsley (`50 km` radius, nearest-first sorting)** preset with zero automatic browser geolocation prompts (`Near Me` remains strictly opt-in). Any user-selected preset (`World`, `UK`, `England`, `Yorkshire`, `South Yorkshire`, `Barnsley`) is persisted in `localStorage` (`worldcam:region-pref:v1`) and is never overwritten on reload; shareable deep links (`?cam=...`, `?preset=...`) always take precedence.
+- **Within 10 km of Barnsley**: `3` official National Highways M1 motorway cameras (`J36 Tankersley`, `J37 Dodworth`, `J38 Haigh`) surfaced honestly as **`OFFICIAL EXTERNAL LINK`** (`0` counted as playable).
+- **Within 25 km of Barnsley**: **`14` registered (`5` in-page playable [`5` embed-permitted, nearest at `14.5 km` Wakefield Cathedral & `15.6 km` Sheffield Wincobank Hill 4K] + `9` official external links)**.
+- **Within 50 km of Barnsley**: **`24` registered (`13` in-page playable: `2` continuous live video [Leeds Parkinson Tower Cams 1 & 2 at `28.8 km`] + `8` embed-permitted + `3` open-data snapshots, plus `11` official external links)**.
+- **Within 100 km of Barnsley**: **`50` registered (`36` in-page playable: `3` continuous live video + `13` embed-permitted + `20` snapshots, plus `14` official external links)**.
+- **Within 200 km of Barnsley**: **`78` registered (`60` in-page playable: `3` continuous live video + `23` embed-permitted + `34` snapshots, plus `17` official external links and `1` unavailable)**.
 
 See [`docs/CAMERA_SOURCES.md`](docs/CAMERA_SOURCES.md) for the complete source-by-source UK & global licensing audit and documented exclusions.
 
 ---
 
-## Reproducible Data Pipeline & Browser Verification
+## Reproducible Data Pipeline, Freshness & Least-Privilege CI
 
 1. **Cryptographically Locked Upstream Sources (`data/upstream/sources-lock.json`)**
    - Upstream open-source catalogs are pinned by immutable 40-character Git commit SHA and verified against SHA-256 tarball digests (`npm run catalog:build`).
-   - Committed open-data snapshots (`data/upstream/*.json`), the UK regional dataset (`data/upstream/uk-expansion.json`), and the authoritative 54-provider registry (`data/upstream/providers-registry.json`) allow clean-clone deterministic builds without API keys.
-2. **Real-Browser Chromium Verification (`scripts/verify-live-sources.mjs`)**
-   - Unlike naive HTTP `HEAD` checks that miss `Cross-Origin-Resource-Policy`, CORS blocks, `X-Frame-Options` / CSP `frame-ancestors` restrictions, or broken `.m3u8` media playlists, `npm run catalog:verify` launches headless **Playwright Chromium** with a local `hls.js` harness.
-   - Verifies `<img naturalWidth>`, `<video loadeddata>`, `Hls.Events.LEVEL_LOADED / FRAG_LOADED`, YouTube `oEmbed` status, `X-Frame-Options` / `Content-Security-Policy` headers on generic browser embeds, and live `api.data.gov.sg` dynamic resolution.
+2. **Headless Chromium + YouTube IFrame Player API Verification (`scripts/verify-live-sources.mjs`)**
+   - Verifies `<img naturalWidth>`, `<video>` decode & playback progression, `Hls.Events.LEVEL_LOADED / FRAG_LOADED`, YouTube IFrame Player API (`YT.Player` `onReady`, `onStateChange`, `onError`, video ID match, watch-page `LIVE_STREAM_OFFLINE` & `playableInEmbed` checks, and child-frame DOM error inspection), non-YouTube embed `X-Frame-Options` / CSP `frame-ancestors` + child-frame `<video>` `currentTime` progression, and live `api.data.gov.sg` resolution.
+   - Tracks `lastVerifiedAt`, `lastSuccessAt`, `nextCheckAfter`, and `sourceFingerprint`; supports `--stale-only`, `--unverified-only` (including newly added, modified, or expired records), `--playback-type`, and `--skip-unchanged-timestamps` to avoid noisy no-op diffs.
+3. **Least-Privilege Workflows (`.github/workflows/ci.yml`, `.github/workflows/verify-cameras.yml`)**
+   - `ci.yml` runs strictly with `permissions: contents: read`.
+   - `verify-cameras.yml` runs browser verification in an isolated read-only job and, on scheduled runs with meaningful status/tier changes, opens a reviewable data-update Pull Request rather than silently mutating `main`.
 
 ---
 
-## Key Features
-
-- **Barnsley / UK Quick-Preset Bar & Radius Explorer**:
-  - Instant one-tap regional presets (**Barnsley**, **South Yorkshire**, **Yorkshire**, **England**, **United Kingdom**, **World**).
-  - Geospatial radius filtering (**10 km**, **25 km**, **50 km**, **100 km**, **200 km**) with Haversine distance badges (`km` from active reference point), nearest-first sorting, UK gazetteer town/postcode-area search, and opt-in browser geolocation (`Near Me`—never auto-prompted on page load).
-- **Truthful 5-State Delivery Badges Everywhere**:
-  - Distinct visual badges across the 3D Map legend, Camera Cards, Viewer Modal, Multi-Camera Live Wall, and Coverage Audit Modal: **`LIVE VIDEO`**, **`REFRESHING VIDEO CLIP`**, **`PERIODIC SNAPSHOT`**, **`OFFICIAL EXTERNAL LINK`**, and **`OFFLINE`**.
-- **Interactive 3D Globe, Directory & Multi-Camera Live Wall**:
-  - MapLibre GL JS v5 3D globe projection with atmospheric glow, GPU clustering, status-coded pins, hover previews, paginated Directory, and 4-tile lazy-mounted (`IntersectionObserver`) Live Wall.
-- **Installable PWA**:
-  - Versioned Service Worker (`worldcam-shell-v2.1.0`) caches static shell assets and triggers an non-intrusive update banner when a newer deployment activates—never caching or spoofing live camera media offline.
-- **Keyless Public REST API**:
-  - `GET /api/health` — Live catalog summary + UK nation, English region, Yorkshire sub-region, and Barnsley proximity breakdown
-  - `GET /api/providers` — Audited 54-provider registry with `registeredCameraCount`, `playableCameraCount`, and weak `ETag` (`304`) support
-  - `GET /api/cameras?ukRegion=Yorkshire%20and%20the%20Humber&delivery=live_video&lat=53.5526&lon=-1.4797&radiusKm=50&sort=nearest` — Strict HTTP `400` parameter validation, UK nation/region/sub-region filters, `refreshing_clip` delivery filter, nearest-first geospatial sorting, pagination, and `ETag` / `304` support
-
----
-
-## Local Development
+## Local Development & Verification Commands
 
 WorldCam requires **Node.js 22+** (`26.x` recommended in CI & Vercel) and **zero environment variables**.
 
 ```bash
-# 1. Install dependencies
-npm ci
-
-# 2. Rebuild & validate the camera catalog from locked upstream archives + open-data snapshots
-npm run catalog:build
-node scripts/build-catalog.mjs --validate-only
-
-# 3. Start local development server (http://localhost:3000)
-npm run dev
-```
-
-### Quality, Verification & Build Scripts
-
-```bash
-npm run typecheck       # TypeScript strict check
-npm run lint            # ESLint flat-config check (src, tests, scripts)
-npm test                # Vitest unit, API route, component & catalog integrity suite
-npm run build           # Production Next.js Turbopack build
-npm run catalog:verify  # Headless Playwright Chromium + hls.js live source verifier
-npm run test:e2e        # Playwright Desktop Chromium & Mobile Android E2E suite
+npm ci                                        # Install clean dependencies
+npm run catalog:build                         # Deterministically build public/data/catalog.json
+node scripts/build-catalog.mjs --validate-only # Validate schema, URLs, licences & summary invariants
+npm run typecheck                             # TypeScript strict check
+npm run lint                                  # ESLint flat-config check (src, tests, scripts)
+npm test                                      # Vitest unit, API route, component & catalog integrity suite
+npm run build                                 # Production Next.js build
+npm run test:e2e                              # Playwright Desktop Chromium & Mobile Android E2E suite
+npm run catalog:verify                        # Headless Playwright Chromium + YT IFrame API + hls.js verifier
 ```
 
 ---
@@ -116,9 +104,3 @@ WorldCam runs out-of-the-box on **Vercel Hobby**:
 - **Node.js Version**: `26.x`
 - **Production Branch**: `main`
 - **Environment Variables Required**: None
-
----
-
-## Licence
-
-Application source code is released under the [MIT License](LICENSE). Camera streams, snapshots, and geolocation datasets remain subject to the licences and terms of their respective operators—see [`docs/CAMERA_SOURCES.md`](docs/CAMERA_SOURCES.md).
