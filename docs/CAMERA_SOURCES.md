@@ -4,9 +4,9 @@ WorldCam aggregates **only genuine, publicly documented open-data, scientific, m
 
 - **Catalog Schema Version**: `2.1.0`
 - **Authoritative Provider Registry**: [`data/upstream/providers-registry.json`](../data/upstream/providers-registry.json) (synced to `public/data/providers.json` and `src/data/providers.ts`)
-- **UK & Regional Expansion Dataset**: [`data/upstream/uk-expansion.json`](../data/upstream/uk-expansion.json) (`155` curated UK camera feeds covering Barnsley, all 4 Yorkshire sub-regions, all 9 English regions, and all 4 UK nations)
+- **UK & Regional Expansion Dataset**: [`data/upstream/uk-expansion.json`](../data/upstream/uk-expansion.json) (`147` curated UK camera feeds covering Barnsley, all 4 Yorkshire sub-regions, all 9 English regions, and all 4 UK nations)
 - **Cryptographic Archive Lockfile**: [`data/upstream/sources-lock.json`](../data/upstream/sources-lock.json)
-- **Global Footprint**: **55 audited providers** across **31 countries & territories** and all **7 continents** (`Antarctica`, `Africa`, `Asia`, `Europe`, `North America`, `Oceania`, `South America`)
+- **Global Footprint**: **54 audited providers** across **31 countries & territories** and all **7 continents** (`Antarctica`, `Africa`, `Asia`, `Europe`, `North America`, `Oceania`, `South America`)
 
 ---
 
@@ -34,7 +34,7 @@ WorldCam aggregates **only genuine, publicly documented open-data, scientific, m
 
 ---
 
-## Audited Providers (`55` Total)
+## Audited Providers (`54` Total)
 
 | Provider ID | Country | Operator | Licence / Terms | In-Page Embed | Primary Format(s) |
 | --- | --- | --- | --- | :---: | --- |
@@ -46,13 +46,12 @@ WorldCam aggregates **only genuine, publicly documented open-data, scientific, m
 | `tfl-jamcams` | GB | Transport for London (TfL) | UK Open Government Licence v2.0 | Yes | `mp4`, `image` |
 | `northyorks-uk` | GB | North Yorkshire Council | UK Open Government Licence v3.0 | Yes | `image` |
 | `durham-uk` | GB | Durham County Council | UK Open Government Licence v3.0 | Yes | `image` |
-| `hampshire-uk` | GB | Hampshire County Council | UK Open Government Licence v3.0 | Yes | `image` |
 | `traffic-wales-uk` | GB | Welsh Government — Traffic Wales | UK Open Government Licence v3.0 | Yes | `image` |
-| `trafficwatch-ni-uk` | GB | Department for Infrastructure NI | UK Open Government Licence v3.0 | Yes | `image` |
+| `trafficwatch-ni-uk` | GB | Department for Infrastructure NI | OGL v3.0 (Cross-Origin Hotlink Restricted) | **No** | `external` |
 | `yorkshire-live-uk` | GB | Yorkshire Civic, Cathedral, University & Tourism Operators | Official Public Live Stream / Embed | Yes | `hls`, `embed` |
 | `railcam-uk` | GB | Railcam UK & Heritage Railways | Official YouTube Public Embed | Yes | `embed` |
 | `england-live-uk` | GB | English Municipal, Harbour, Wildlife & Tourism Operators | Official YouTube Public Embed | Yes | `embed` |
-| `scotland-wales-live-uk` | GB | Scottish & Welsh Civic, Harbour & Wildlife Operators | Official YouTube Public Embed | Yes | `embed` |
+| `scotland-wales-live-uk` | GB | Scottish, Welsh & Northern Irish Civic, Yacht Club, Harbour & Wildlife Operators | Official Public Live Embed | Yes | `embed` |
 | `national-highways-uk` | GB | National Highways (Traffic England) | HETC Terms (No Direct Hotlinking) | **No** | `external` |
 | `uk-restricted-portals` | GB | UK Road, Water, University & Municipal Portals | Operator Portal Terms (Official Link Only) | **No** | `external` |
 | `digitraffic-fi` | FI | Fintraffic Tie Oy | CC BY 4.0 | Yes | `image` |

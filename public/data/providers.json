@@ -924,26 +924,6 @@
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
-    "id": "hampshire-uk",
-    "name": "Hampshire County Council / ROMANSE Traffic Cameras",
-    "operator": "Hampshire County Council",
-    "country": "United Kingdom",
-    "countryCode": "GB",
-    "website": "https://www.hants.gov.uk/aboutthecouncil/informationandstats/opendata",
-    "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-    "license": "UK Open Government Licence v3.0 (OGL v3.0)",
-    "attribution": "© Hampshire County Council Open Data (OGL v3.0)",
-    "embedPermitted": true,
-    "playbackTypes": [
-      "image"
-    ],
-    "requiresApiKey": false,
-    "requiresRegistration": false,
-    "corsNote": "Direct HTTPS snapshots from www.hants.gov.uk/cctv/WCAM*.jpg across Southampton & Hampshire corridors.",
-    "verificationMethod": "Open data portal & headless Chromium <img> verification on www.hants.gov.uk (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T12:00:00Z"
-  },
-  {
     "id": "traffic-wales-uk",
     "name": "Traffic Wales / Trafnidiaeth Cymru Trunk Road Cameras",
     "operator": "Welsh Government — Traffic Wales",
@@ -973,14 +953,14 @@
     "termsUrl": "https://www.trafficwatchni.com/twni/crown-copyright",
     "license": "UK Open Government Licence v3.0 (Crown Copyright — DfI NI)",
     "attribution": "© Crown copyright · Department for Infrastructure Northern Ireland (TrafficWatchNI)",
-    "embedPermitted": true,
+    "embedPermitted": false,
     "playbackTypes": [
-      "image"
+      "external"
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS snapshots from cctv.trafficwatchni.com/*.jpg across Belfast, Derry/Londonderry, Glenshane Pass, Bangor, Lisburn, Newry, and Enniskillen.",
-    "verificationMethod": "TrafficWatchNI Crown Copyright audit & headless Chromium <img> verification (2026-12-04)",
+    "corsNote": "Department for Infrastructure NI cctv.trafficwatchni.com enforces Referer/hotlink restrictions on cross-origin <img> requests; catalogued as official external portal links.",
+    "verificationMethod": "Chromium cross-origin <img> check + official portal link HTTP 200 check",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
@@ -1048,14 +1028,14 @@
   },
   {
     "id": "scotland-wales-live-uk",
-    "name": "Scottish & Welsh Council, Wildlife Trust & RNLI Public Live Streams",
-    "operator": "Comhairle nan Eilean Siar, Wildlife Trust of South & West Wales, RNLI Stations & Community Harbours",
+    "name": "Scottish, Welsh & Northern Irish Public Live Streams",
+    "operator": "Scottish, Welsh & Northern Irish Civic, Yacht Club, Harbour & Wildlife Operators",
     "country": "United Kingdom",
     "countryCode": "GB",
     "website": "https://www.cne-siar.gov.uk/",
     "termsUrl": "https://www.youtube.com/t/terms",
     "license": "Official Council / Charity YouTube Public Embed & HTTPS Snapshots",
-    "attribution": "Courtesy of Comhairle nan Eilean Siar, Wildlife Trust of South & West Wales, RNLI & local operators",
+    "attribution": "Stream courtesy of respective Scottish, Welsh & Northern Irish public camera operators",
     "embedPermitted": true,
     "playbackTypes": [
       "embed",
@@ -1063,7 +1043,7 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Public YouTube live streams and HTTPS snapshots across Stornoway (Outer Hebrides), Fort William, Linlithgow, Pitlochry, Skomer Island, Tenby, Saundersfoot, Porthcawl & Burry Port.",
+    "corsNote": "Public HTTPS YouTube and browser iframe embeds explicitly published for third-party web viewing (verified for X-Frame-Options / frame-ancestors).",
     "verificationMethod": "YouTube oEmbed 200 OK & headless Chromium verification (2026-12-04)",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },

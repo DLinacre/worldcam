@@ -97,11 +97,11 @@ describe('Keyless Public REST API Routes (/api/health, /api/cameras, /api/provid
     expect(res304.status).toBe(304);
   });
 
-  it('/api/providers returns all 55 audited providers with camera counts', async () => {
+  it('/api/providers returns all 54 audited providers with camera counts', async () => {
     const res = await getProviders(new NextRequest('http://localhost/api/providers'));
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.totalProviders).toBeGreaterThanOrEqual(55);
+    expect(body.totalProviders).toBeGreaterThanOrEqual(54);
     expect(body.providers[0]).toHaveProperty('registeredCameraCount');
     expect(body.providers[0]).toHaveProperty('playableCameraCount');
   });

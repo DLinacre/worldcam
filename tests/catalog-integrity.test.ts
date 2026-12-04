@@ -24,7 +24,7 @@ describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.1)',
 
   it('maintains single-source-of-truth parity between src/data/providers.ts and public/data/providers.json', () => {
     expect(CAMERA_PROVIDERS).toEqual(providers);
-    expect(providers.length).toBeGreaterThanOrEqual(55);
+    expect(providers.length).toBeGreaterThanOrEqual(54);
 
     const seenIds = new Set<string>();
     for (const provider of providers) {
@@ -87,12 +87,12 @@ describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.1)',
   it('provides verified in-page playable coverage across all 4 UK nations, all 9 English regions, Yorkshire, and Barnsley proximity rings', () => {
     const uk = catalog.summary.ukCoverage;
     expect(uk).toBeDefined();
-    expect(uk!.totalUkRegistered).toBeGreaterThanOrEqual(950);
-    expect(uk!.totalUkPlayable).toBeGreaterThanOrEqual(930);
+    expect(uk!.totalUkRegistered).toBeGreaterThanOrEqual(940);
+    expect(uk!.totalUkPlayable).toBeGreaterThanOrEqual(910);
     expect(uk!.totalUkLiveVideo).toBeGreaterThanOrEqual(50);
     expect(uk!.totalUkRefreshingClips).toBeGreaterThanOrEqual(790);
-    expect(uk!.totalUkSnapshots).toBeGreaterThanOrEqual(80);
-    expect(uk!.totalUkExternalOnly).toBeGreaterThanOrEqual(15);
+    expect(uk!.totalUkSnapshots).toBeGreaterThanOrEqual(55);
+    expect(uk!.totalUkExternalOnly).toBeGreaterThanOrEqual(25);
 
     // All 4 UK nations have verified in-page playable cameras
     expect(uk!.nations).toHaveLength(4);

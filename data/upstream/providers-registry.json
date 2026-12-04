@@ -10,7 +10,9 @@
     "license": "US Federal Public Domain (17 U.S.C. § 105)",
     "attribution": "Courtesy of U.S. National Park Service",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS image rendering via <img> from www.nps.gov (Yellowstone static .jpg cams + NPS Air Quality cams; seasonal outages marked honestly).",
@@ -28,7 +30,10 @@
     "license": "US Federal Public Domain (17 U.S.C. § 105)",
     "attribution": "U.S. Geological Survey (USGS) Volcano Hazards Program",
     "embedPermitted": true,
-    "playbackTypes": ["image", "embed"],
+    "playbackTypes": [
+      "image",
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS observatory snapshots from volcanoes.usgs.gov/observatories/hvo/cams/ and volcview.wr.usgs.gov/ashcam-api/, plus official USGS YouTube live stream.",
@@ -46,7 +51,9 @@
     "license": "US Federal Public Domain (17 U.S.C. § 105)",
     "attribution": "U.S. Geological Survey (USGS) HIVIS",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Served over HTTPS from public AWS S3 bucket usgs-nims-images.s3.amazonaws.com.",
@@ -64,7 +71,9 @@
     "license": "US Federal Public Domain (17 U.S.C. § 105)",
     "attribution": "NOAA Global Monitoring Laboratory (GML)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS observatory images from gml.noaa.gov/webdata/{spo,brw}/webcam/ (South Pole 90°S & Utqiaġvik 71.3°N).",
@@ -82,7 +91,9 @@
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "attribution": "Credit: ESO (European Southern Observatory) / ALMA (ESO/NAOJ/NRAO)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "ESO explicitly grants public embedding under CC BY 4.0 (/public/archives/static/pano/latest/); ELT West cam marked unavailable per ESO notice.",
@@ -100,7 +111,10 @@
     "license": "UK Open Government Licence (OGL v2.0) — TfL Open Data",
     "attribution": "Powered by TfL Open Data · Contains OS data © Crown copyright and database rights",
     "embedPermitted": true,
-    "playbackTypes": ["mp4", "image"],
+    "playbackTypes": [
+      "mp4",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Served over HTTPS from s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk as short refreshing MP4 video clips (~5–10s updated every 5 minutes) + JPG stills.",
@@ -118,7 +132,9 @@
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "attribution": "Traffic Management Finland / Fintraffic Digitraffic (CC BY 4.0)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS JPEG snapshots from weathercam.digitraffic.fi with permissive CORS (*).",
@@ -136,7 +152,10 @@
     "license": "Norwegian Licence for Open Government Data (NLOD 2.0)",
     "attribution": "© Statens vegvesen (NLOD 2.0)",
     "embedPermitted": true,
-    "playbackTypes": ["hls", "image"],
+    "playbackTypes": [
+      "hls",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public HLS (.m3u8) streams on kamera.vegvesen.no + OGC nationwide JPEG snapshots on kamera.atlas.vegvesen.no up to Nordkapp (71.16°N).",
@@ -154,7 +173,9 @@
     "license": "Vegagerðin Open Government Data",
     "attribution": "Source: Vegagerðin — Icelandic Road and Coastal Administration",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS updating images on www.vegagerdin.is/vgdata/vefmyndavelar/.",
@@ -172,7 +193,9 @@
     "license": "City of Tallinn Public Open Data (ristmikud.tallinn.ee)",
     "attribution": "City of Tallinn — Tallinna Transpordiamet (ristmikud.tallinn.ee)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS JPEG snapshots on ristmikud.tallinn.ee/last/cam*.jpg.",
@@ -190,7 +213,9 @@
     "license": "Creative Commons CC0 1.0 Public Domain Dedication",
     "attribution": "Open Data Hub Südtirol / Alto Adige & Autostrada del Brennero (CC0 1.0)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Filtered strictly to ClosedData=false CC0 HTTPS JPEG endpoints (www.autobrennero.it/WebCamImg/).",
@@ -208,7 +233,9 @@
     "license": "Official Public YouTube Live Embed (oEmbed Verified)",
     "attribution": "See Transylvania — Brașov Official YouTube Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -226,7 +253,9 @@
     "license": "GeoNutzV / Creative Commons Attribution 4.0 (DWD OpenData)",
     "attribution": "Source: Deutscher Wetterdienst (DWD)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public _latest_1200.jpg symlinks on opendata.dwd.de/weather/webcam/ across all 9 active DWD stations.",
@@ -244,7 +273,9 @@
     "license": "Public Traffic Information Service (Hessen Mobil)",
     "attribution": "© Hessen Mobil — Straßen- und Verkehrsmanagement",
     "embedPermitted": true,
-    "playbackTypes": ["mp4"],
+    "playbackTypes": [
+      "mp4"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS MP4 clips hosted on verkehrsservice.hessen.de.",
@@ -262,7 +293,9 @@
     "license": "Open Government Licence – British Columbia (OGL-BC)",
     "attribution": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS images on www.drivebc.ca/images/{id}.jpg with official fallback.",
@@ -280,7 +313,9 @@
     "license": "Open Government Licence – City of Calgary",
     "attribution": "Contains information licensed under the Open Government Licence – City of Calgary",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on trafficcam.calgary.ca/loc*.jpg published via Socrata Open Data k7p9-kppz.",
@@ -298,7 +333,9 @@
     "license": "Colombian Public Open Data (Ley 1712 de 2014 — SIATA Valle de Aburrá)",
     "attribution": "SIATA — Sistema de Alerta Temprana de Medellín y el Valle de Aburrá",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS meteorological, river-level, and wildfire monitoring snapshots on siata.gov.co/ultimasFotosCamaras/.",
@@ -316,7 +353,9 @@
     "license": "Official Public YouTube Live Embed (oEmbed Verified)",
     "attribution": "Clima ao Vivo — Copacabana Beach Official YouTube Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -334,7 +373,9 @@
     "license": "Official Public YouTube Live Embed (oEmbed Verified)",
     "attribution": "AVC Bariloche — San Carlos de Bariloche Official YouTube Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -352,7 +393,9 @@
     "license": "Official Gondwana Collection Public YouTube Live Embeds (oEmbed Verified)",
     "attribution": "Gondwana Collection Namibia — Namib Desert & Etosha Live Streams",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -370,7 +413,9 @@
     "license": "Official Explore.org Public YouTube Live Embed (oEmbed Verified)",
     "attribution": "Explore.org & ol Donyo Lodge — Chyulu Hills Kenya Live Cam",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -388,7 +433,9 @@
     "license": "Official Africam & Explore.org Public YouTube Live Embeds (oEmbed Verified)",
     "attribution": "Africam & Explore.org — Tembe Elephant Park & Balule Nature Reserve Live Cams",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -406,7 +453,9 @@
     "license": "Western Wall Heritage Foundation Portal Viewing Only",
     "attribution": "The Western Wall Heritage Foundation (thekotel.org)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Official live streams use tokenized portal sessions; WorldCam links respectfully to the official Western Wall live page.",
@@ -424,7 +473,9 @@
     "license": "Official Public YouTube Live Embed (oEmbed Verified)",
     "attribution": "Baku Azneft Square Official YouTube Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -442,7 +493,9 @@
     "license": "Singapore Open Data Licence v1.0",
     "attribution": "Contains information from Traffic Images accessed from data.gov.sg / LTA Singapore",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Client resolves fresh timestamped images directly from api.data.gov.sg/v1/transport/traffic-images (CORS *).",
@@ -460,7 +513,9 @@
     "license": "DATA.GOV.HK Terms and Conditions (Open Data)",
     "attribution": "Data provided by Transport Department, HKSAR Government via DATA.GOV.HK",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS JPEG snapshots on tdcctv.data.one.gov.hk.",
@@ -478,7 +533,9 @@
     "license": "Taiwan Open Government Data License v1.0",
     "attribution": "Keelung City Government Open Traffic Data",
     "embedPermitted": true,
-    "playbackTypes": ["mjpeg"],
+    "playbackTypes": [
+      "mjpeg"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS multipart/x-mixed-replace MJPEG streams on cctv.klcg.gov.tw.",
@@ -496,7 +553,9 @@
     "license": "Official Taichung City Tourism Public YouTube 4K Live Embeds",
     "attribution": "大玩台中 Taichung Tourism Bureau Official 4K Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -514,7 +573,9 @@
     "license": "Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 Compatible)",
     "attribution": "国土交通省 川の防災情報 (MLIT River Disaster Prevention Information, Japan)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS river monitoring snapshots on cam.river.go.jp/cam/now/*.jpg.",
@@ -532,7 +593,9 @@
     "license": "Official Kyoto City Tourism Public YouTube Embeds",
     "attribution": "Kyoto City Tourism Association (DMO KYOTO) Official Live Stream",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
@@ -550,7 +613,9 @@
     "license": "Osaka Prefecture Public Disaster Prevention Open Information",
     "attribution": "大阪府河川防災情報 (Osaka Prefecture River Disaster Prevention Portal)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS river monitoring snapshots on www-cont1.goku.ne.jp.",
@@ -568,7 +633,9 @@
     "license": "Hyogo Prefecture Public Disaster Prevention Information",
     "attribution": "兵庫県河川監視システム (Hyogo Prefecture River Monitoring System)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS dam & river snapshots on camera.hyogo.kasenkanshi.info.",
@@ -586,7 +653,9 @@
     "license": "Thailand Public Sector Highway Traffic Information",
     "attribution": "Department of Highways (DOH) Thailand — highwaytraffic.go.th",
     "embedPermitted": true,
-    "playbackTypes": ["hls"],
+    "playbackTypes": [
+      "hls"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public HTTPS HLS (.m3u8) streams on streaming1/2.highwaytraffic.go.th (subject to regional upstream reachability).",
@@ -604,7 +673,9 @@
     "license": "Indonesian Municipal Public Traffic Information",
     "attribution": "Dinas Perhubungan (Dishub) Municipal Traffic CCTV, Indonesia",
     "embedPermitted": true,
-    "playbackTypes": ["hls"],
+    "playbackTypes": [
+      "hls"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "HTTPS HLS municipal streams across Yogyakarta, Denpasar, Bandung, Magelang, Kebumen, and partner cities.",
@@ -622,7 +693,9 @@
     "license": "Cirebon Municipal Public Information (Plain HTTP Upstream)",
     "attribution": "Dinas Perhubungan Kota Cirebon",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Upstream stream uses plain http://cctv.cirebonkota.go.id; linked externally instead of proxying over HTTPS.",
@@ -640,7 +713,9 @@
     "license": "Creative Commons Attribution 4.0 Australia (CC BY 4.0 AU)",
     "attribution": "© State of New South Wales (Transport for NSW) — CC BY 4.0",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS images on webcams.transport.nsw.gov.au (verified via real browser <img> decode).",
@@ -658,7 +733,9 @@
     "license": "Creative Commons Attribution 4.0 Australia (CC BY 4.0 AU)",
     "attribution": "© State of Queensland (Department of Transport and Main Roads) — CC BY 4.0",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on cameras.qldtraffic.qld.gov.au.",
@@ -676,7 +753,9 @@
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "attribution": "Source: NZ Transport Agency Waka Kotahi (CC BY 4.0)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on www.trafficnz.info/camera/{id}.jpg.",
@@ -694,7 +773,9 @@
     "license": "INGV Institutional Terms (Auto-refresh & third-party redistribution restricted)",
     "attribution": "Istituto Nazionale di Geofisica e Vulcanologia — Osservatorio Etneo (INGV-OE)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "INGV explicitly disables external auto-refresh and restricts redistribution; linked directly to official INGV pages.",
@@ -712,7 +793,9 @@
     "license": "SANParks Copyright (Official portal viewing only; no hotlink licence published)",
     "attribution": "South African National Parks (SANParks)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "No explicit open hotlinking licence published; WorldCam links respectfully to official SANParks camera pages.",
@@ -730,7 +813,10 @@
     "license": "California Public Records / Public Traffic Service",
     "attribution": "California Department of Transportation (Caltrans)",
     "embedPermitted": true,
-    "playbackTypes": ["hls", "image"],
+    "playbackTypes": [
+      "hls",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public HTTPS HLS (.m3u8) streams on wzmedia.dot.ca.gov + snapshots on cwwp2.dot.ca.gov.",
@@ -748,7 +834,9 @@
     "license": "US State Public Traffic Data · Catalog curated under CC BY 4.0 (Live Environment Streams)",
     "attribution": "Respective US State DOTs; stream catalog curated by Live Environment Streams (CC BY 4.0)",
     "embedPermitted": true,
-    "playbackTypes": ["hls"],
+    "playbackTypes": [
+      "hls"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS HLS (.m3u8) streams from official state DOT media servers.",
@@ -766,7 +854,9 @@
     "license": "NYC DOT TMC Terms (API data-sharing agreement required; official portal link only)",
     "attribution": "New York City Department of Transportation (NYC DOT)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "NYC DOT datafeeds.shtml specifies developers must sign a data-sharing agreement for camera feeds; WorldCam links respectfully to webcams.nyctmc.org without hotlinking.",
@@ -784,7 +874,9 @@
     "license": "Public Traffic Information (WSDOT & ODOT TripCheck)",
     "attribution": "Washington State DOT (WSDOT) / Oregon DOT (TripCheck)",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on images.wsdot.wa.gov and tripcheck.com.",
@@ -802,7 +894,9 @@
     "license": "UK Open Government Licence v3.0 (OGL v3.0)",
     "attribution": "© North Yorkshire Council · Contains public sector information licensed under OGL v3.0",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS periodic snapshots from www.northyorks.gov.uk/nycc_weather_cameras/cameras/ updated every 10 minutes 24/7 across Selby, Harrogate, Yorkshire Dales, North York Moors, and Yorkshire Coast.",
@@ -820,29 +914,13 @@
     "license": "UK Open Government Licence v3.0 (OGL v3.0)",
     "attribution": "© Durham County Council · Licensed under OGL v3.0",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots from www.durham.gov.uk/weathercameras?action=Camera&camId=* updated every 10 minutes across County Durham & North Pennines.",
     "verificationMethod": "Council portal & headless Chromium <img> verification on www.durham.gov.uk (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T12:00:00Z"
-  },
-  {
-    "id": "hampshire-uk",
-    "name": "Hampshire County Council / ROMANSE Traffic Cameras",
-    "operator": "Hampshire County Council",
-    "country": "United Kingdom",
-    "countryCode": "GB",
-    "website": "https://www.hants.gov.uk/aboutthecouncil/informationandstats/opendata",
-    "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-    "license": "UK Open Government Licence v3.0 (OGL v3.0)",
-    "attribution": "© Hampshire County Council Open Data (OGL v3.0)",
-    "embedPermitted": true,
-    "playbackTypes": ["image"],
-    "requiresApiKey": false,
-    "requiresRegistration": false,
-    "corsNote": "Direct HTTPS snapshots from www.hants.gov.uk/cctv/WCAM*.jpg across Southampton & Hampshire corridors.",
-    "verificationMethod": "Open data portal & headless Chromium <img> verification on www.hants.gov.uk (2026-12-04)",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
@@ -856,7 +934,9 @@
     "license": "UK Open Government Licence v3.0 (Crown Copyright — Welsh Government)",
     "attribution": "© Crown copyright (Welsh Government · Traffic Wales) · OGL v3.0",
     "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "playbackTypes": [
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots from members.traffic.wales/cctvimages/*.jpg licensed explicitly under OGL v3.0.",
@@ -873,12 +953,14 @@
     "termsUrl": "https://www.trafficwatchni.com/twni/crown-copyright",
     "license": "UK Open Government Licence v3.0 (Crown Copyright — DfI NI)",
     "attribution": "© Crown copyright · Department for Infrastructure Northern Ireland (TrafficWatchNI)",
-    "embedPermitted": true,
-    "playbackTypes": ["image"],
+    "embedPermitted": false,
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS snapshots from cctv.trafficwatchni.com/*.jpg across Belfast, Derry/Londonderry, Glenshane Pass, Bangor, Lisburn, Newry, and Enniskillen.",
-    "verificationMethod": "TrafficWatchNI Crown Copyright audit & headless Chromium <img> verification (2026-12-04)",
+    "corsNote": "Department for Infrastructure NI cctv.trafficwatchni.com enforces Referer/hotlink restrictions on cross-origin <img> requests; catalogued as official external portal links.",
+    "verificationMethod": "Chromium cross-origin <img> check + official portal link HTTP 200 check",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
@@ -892,7 +974,11 @@
     "license": "Official Public Live Embeds & Municipal Tourism Streams",
     "attribution": "Courtesy of Wakefield Peregrine Project, University of Leeds, Bradford Broadband Systems, Visit Thirsk & NYMR",
     "embedPermitted": true,
-    "playbackTypes": ["hls", "embed", "image"],
+    "playbackTypes": [
+      "hls",
+      "embed",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Includes Wakefield Cathedral Spire Cam (14.5 km N of Barnsley), Leeds Parkinson Tower ipcamlive embeds, Bradford City Centre YouTube Live, Thirsk Market Place HLS (.m3u8), NYMR Goathland FreeCam (paid NYMR member streams excluded), and Robin Hood's Bay coastal snapshot.",
@@ -910,7 +996,9 @@
     "license": "Official YouTube Public Live Embed",
     "attribution": "Courtesy of Railcam UK and partner heritage/national railways",
     "embedPermitted": true,
-    "playbackTypes": ["embed"],
+    "playbackTypes": [
+      "embed"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public free-to-view YouTube live embeds including York ROC (Network Rail partnership), York Sidings, KWVR Oakworth, Horton-in-Ribblesdale, Newcastle, Crewe, Dawlish, Severn Valley, Bluebell, West Somerset & Ffestiniog.",
@@ -928,7 +1016,10 @@
     "license": "Official Council / Institutional YouTube Public Embed & HTTPS Snapshots",
     "attribution": "Courtesy of Dorset Council, Oxford Martin School, Solent Ships & respective local operators",
     "embedPermitted": true,
-    "playbackTypes": ["embed", "image"],
+    "playbackTypes": [
+      "embed",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public YouTube live embeds and HTTPS coastal snapshots across North East, Cumbria, Oxford, London, Southampton/Solent, Isle of Wight, Sussex, Kent, Dorset, Devon & Cornwall.",
@@ -937,19 +1028,22 @@
   },
   {
     "id": "scotland-wales-live-uk",
-    "name": "Scottish & Welsh Council, Wildlife Trust & RNLI Public Live Streams",
-    "operator": "Comhairle nan Eilean Siar, Wildlife Trust of South & West Wales, RNLI Stations & Community Harbours",
+    "name": "Scottish, Welsh & Northern Irish Public Live Streams",
+    "operator": "Scottish, Welsh & Northern Irish Civic, Yacht Club, Harbour & Wildlife Operators",
     "country": "United Kingdom",
     "countryCode": "GB",
     "website": "https://www.cne-siar.gov.uk/",
     "termsUrl": "https://www.youtube.com/t/terms",
     "license": "Official Council / Charity YouTube Public Embed & HTTPS Snapshots",
-    "attribution": "Courtesy of Comhairle nan Eilean Siar, Wildlife Trust of South & West Wales, RNLI & local operators",
+    "attribution": "Stream courtesy of respective Scottish, Welsh & Northern Irish public camera operators",
     "embedPermitted": true,
-    "playbackTypes": ["embed", "image"],
+    "playbackTypes": [
+      "embed",
+      "image"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Public YouTube live streams and HTTPS snapshots across Stornoway (Outer Hebrides), Fort William, Linlithgow, Pitlochry, Skomer Island, Tenby, Saundersfoot, Porthcawl & Burry Port.",
+    "corsNote": "Public HTTPS YouTube and browser iframe embeds explicitly published for third-party web viewing (verified for X-Frame-Options / frame-ancestors).",
     "verificationMethod": "YouTube oEmbed 200 OK & headless Chromium verification (2026-12-04)",
     "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
@@ -964,7 +1058,9 @@
     "license": "Crown Copyright · National Highways HETC Terms (No Unauthorized Image Rebroadcasting)",
     "attribution": "National Highways — Traffic England (Official External Portal Link)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "National Highways VIH / HETC Clause 2.7 & 2.11 prohibits unauthorized image rebroadcasting without media-partner approval; WorldCam links transparently to official Traffic England motorway pages (including M1 J34–J38 around Barnsley, Sheffield, Rotherham, Doncaster, M62 & A63) and never counts them as in-app playable.",
@@ -982,7 +1078,9 @@
     "license": "Operator Copyright / Anti-Hotlinking Terms — Official Source Link Only",
     "attribution": "Respective Official UK Camera Operators (Linked Externally)",
     "embedPermitted": false,
-    "playbackTypes": ["external"],
+    "playbackTypes": [
+      "external"
+    ],
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Respects Farson Digital Watercams copyright (Penistone River Don in Barnsley Borough), Traffic Scotland no-image-hyperlinking rules, Virtual Huddersfield copyright, HTTP-only endpoints (Nottingham Travelwise, Hull EWWA), and institutional portals without proxying or hotlinking.",
