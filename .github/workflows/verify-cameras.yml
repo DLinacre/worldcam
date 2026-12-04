@@ -24,6 +24,11 @@ on:
         required: false
         default: false
         type: boolean
+      commit_to_current_branch:
+        description: 'Commit verified data directly to current non-main working branch (manual dispatch only)'
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '0 6 * * *'
 
@@ -127,7 +132,7 @@ jobs:
     needs: browser-verify-catalog
     if: >-
       needs.browser-verify-catalog.outputs.has_meaningful_changes == 'true' &&
-      (github.event_name == 'schedule' || inputs.open_update_pr == true)
+      (github.event_name == 'schedule' || inputs.open_update_pr == true || (github.event_name == 'workflow_dispatch' && inputs.commit_to_current_branch == true && github.ref_name != 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -165,11 +170,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          PR_BRANCH="automation/camera-verification-update"
           BASE_BRANCH="${{ github.ref_name }}"
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.commit_to_current_branch }}" = "true" ] && [ "$BASE_BRANCH" != "main" ]; then
+            git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(catalog): record empirical Chromium v2.2 embed verification [skip ci]"
+              git push origin "HEAD:${BASE_BRANCH}"
+            fi
+            exit 0
+          fi
+
+          PR_BRANCH="automation/camera-verification-update"
           git checkout -B "$PR_BRANCH"
           git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
 
