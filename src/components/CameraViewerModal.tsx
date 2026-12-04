@@ -654,30 +654,36 @@ function CameraViewerInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [baseRefreshSec, camera.id, camera.status, candidateImageUrl, isOnline, isSnapshotMode]);
 
-  // Unified timed auto-refresh countdown for BOTH refreshing MP4 clips and still snapshots
-  // Pauses cleanly when document is hidden and refreshes immediately on return if overdue
+  // Unified wall-clock auto-refresh timer for BOTH refreshing MP4 clips and still snapshots
+  // Resilient to mobile browser timer throttling and pauses cleanly when document is hidden
   useEffect(() => {
     if (!isOnline || !supportsTimedAutoRefresh) {
       return;
     }
     if (mediaState === 'loading' && lastFrameLoadedAt === null) return;
 
+    let nextDeadlineMs = Date.now() + effectiveBackoffSec * 1000;
+
+    const triggerRefresh = (now: number) => {
+      nextDeadlineMs = now + effectiveBackoffSec * 1000;
+      setSecondsUntilRefresh(effectiveBackoffSec);
+      setIsRefreshingBackground(true);
+      setRefreshNonce(now);
+    };
+
     const tick = () => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
         return;
       }
-      setSecondsUntilRefresh((prev) => {
-        const target = effectiveBackoffSec;
-        if (prev === null) return target;
-        if (prev <= 1) {
-          setIsRefreshingBackground(true);
-          setRefreshNonce(Date.now());
-          return target;
-        }
-        return prev - 1;
-      });
+      const now = Date.now();
+      const remainingSec = Math.max(0, Math.ceil((nextDeadlineMs - now) / 1000));
+      if (remainingSec <= 0) {
+        triggerRefresh(now);
+      } else {
+        setSecondsUntilRefresh(remainingSec);
+      }
 
-      if (lastFrameLoadedAt && Date.now() - lastFrameLoadedAt > baseRefreshSec * 2500) {
+      if (lastFrameLoadedAt && now - lastFrameLoadedAt > baseRefreshSec * 2500) {
         setIsStaleWarning(true);
       }
     };
@@ -685,13 +691,14 @@ function CameraViewerInner({
     const interval = window.setInterval(tick, 1000);
 
     const onVisibilityChange = () => {
-      if (
-        document.visibilityState !== 'hidden' &&
-        lastFrameLoadedAt &&
-        Date.now() - lastFrameLoadedAt >= effectiveBackoffSec * 1000
-      ) {
-        setSecondsUntilRefresh(effectiveBackoffSec);
-        setRefreshNonce(Date.now());
+      if (document.visibilityState !== 'hidden') {
+        const now = Date.now();
+        if (
+          now >= nextDeadlineMs ||
+          (lastFrameLoadedAt && now - lastFrameLoadedAt >= effectiveBackoffSec * 1000)
+        ) {
+          triggerRefresh(now);
+        }
       }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -707,6 +714,7 @@ function CameraViewerInner({
     isOnline,
     lastFrameLoadedAt,
     mediaState,
+    refreshNonce,
     supportsTimedAutoRefresh,
   ]);
 
