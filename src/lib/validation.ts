@@ -296,22 +296,27 @@ export function validateCatalogSummary(catalog: CatalogPayload): ValidationResul
     );
   }
   const refreshingClips = s.refreshingClipCameras ?? 0;
+  const embedPermitted = s.embedPermittedCameras ?? 0;
   if (
     s.totalInPagePlayable !==
-    s.liveVideoCameras + refreshingClips + s.periodicSnapshotCameras
+    s.liveVideoCameras + refreshingClips + s.periodicSnapshotCameras + embedPermitted
   ) {
     errors.push(
-      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + refreshingClipCameras (${refreshingClips}) + periodicSnapshotCameras (${s.periodicSnapshotCameras})`
+      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + refreshingClipCameras (${refreshingClips}) + periodicSnapshotCameras (${s.periodicSnapshotCameras}) + embedPermittedCameras (${embedPermitted})`
     );
   }
   if (s.ukCoverage) {
     const uk = s.ukCoverage;
+    const ukEmbedPermitted = uk.totalUkEmbedPermitted ?? 0;
     if (
       uk.totalUkPlayable !==
-      uk.totalUkLiveVideo + uk.totalUkRefreshingClips + uk.totalUkSnapshots
+      uk.totalUkLiveVideo +
+        uk.totalUkRefreshingClips +
+        uk.totalUkSnapshots +
+        ukEmbedPermitted
     ) {
       errors.push(
-        `ukCoverage.totalUkPlayable (${uk.totalUkPlayable}) !== totalUkLiveVideo + totalUkRefreshingClips + totalUkSnapshots`
+        `ukCoverage.totalUkPlayable (${uk.totalUkPlayable}) !== totalUkLiveVideo + totalUkRefreshingClips + totalUkSnapshots + totalUkEmbedPermitted`
       );
     }
     if (

@@ -201,6 +201,14 @@ export function getDeliveryBadge(
           isLiveVideo: false,
         };
       }
+      if (effLevel === 'embed_permitted' || effLevel === 'player_loaded') {
+        return {
+          label: 'Embedded Player (Unverified Live)',
+          shortLabel: 'UNVERIFIED',
+          badgeKind: 'external',
+          isLiveVideo: false,
+        };
+      }
       return {
         label: 'Unverified Stream',
         shortLabel: 'UNVERIFIED',

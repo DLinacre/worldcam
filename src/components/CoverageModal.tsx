@@ -198,7 +198,10 @@ export function CoverageModal({
                     </span>
                   </h3>
                   <p className="mt-0.5 text-[11px] text-slate-400">
-                    {uk.totalUkLiveVideo} continuous live video · {uk.totalUkRefreshingClips} refreshing MP4 video clips ·{' '}
+                    {uk.totalUkLiveVideo} continuous live video
+                    {(uk.totalUkEmbedPermitted ?? 0) > 0
+                      ? ` · ${uk.totalUkEmbedPermitted} embed-permitted players`
+                      : ''} · {uk.totalUkRefreshingClips} refreshing MP4 video clips ·{' '}
                     {uk.totalUkSnapshots} periodic open-data snapshots · {uk.totalUkExternalOnly} official
                     external links (National Highways M1/M18, Farson Digital Penistone, Traffic Scotland).
                   </p>

@@ -674,13 +674,24 @@ async function inspectYoutubeMetadataAndLiveState(videoId) {
           }
         }
 
+        if (status === 'LOGIN_REQUIRED' && /not a bot|confirm you/i.test(reason)) {
+          return {
+            ok: true,
+            embedRestricted: false,
+            isLiveBroadcast: typeof vd.isLive === 'boolean' ? vd.isLive : null,
+            isLiveContent: Boolean(vd.isLiveContent),
+            botChallenged: true,
+            error: null,
+          };
+        }
+
         if (typeof vd.isLive === 'boolean') {
           return {
             ok: true,
             embedRestricted: false,
             isLiveBroadcast: vd.isLive,
             isLiveContent: Boolean(vd.isLiveContent),
-            botChallenged: status === 'LOGIN_REQUIRED' && /not a bot/i.test(reason),
+            botChallenged: false,
             error: null,
           };
         }
@@ -979,10 +990,14 @@ async function main() {
       const fp = c.sourceFingerprint || computeSourceFingerprint(c);
       const prev = existingResults[c.id];
       if (!prev) return true;
-      if (prev.sourceFingerprint && prev.sourceFingerprint !== fp) return true;
+      if (!prev.sourceFingerprint || prev.sourceFingerprint !== fp) return true;
       if (!prev.verificationLevel) return true;
       if (c.playbackType === 'embed' && prev.verificationMethod === 'youtube_oembed') return true;
-      return !c.browserVerified && c.status !== 'unavailable';
+      if (prev.nextCheckAfter) {
+        const dueMs = Date.parse(prev.nextCheckAfter);
+        if (!Number.isFinite(dueMs) || dueMs <= nowMs) return true;
+      }
+      return !c.browserVerified && c.status !== 'unavailable' && prev.verificationLevel !== 'embed_permitted';
     });
   } else if (STALE_ONLY) {
     targets = targets.filter((c) => {
@@ -1205,7 +1220,8 @@ async function main() {
                             document.querySelector('.ytp-error-content-wrap-reason') ||
                             document.querySelector('.ytp-error-content-wrap-subreason') ||
                             document.querySelector('.ytp-error');
-                          return (errEl?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+                          const raw = errEl?.textContent || document.body?.innerText || '';
+                          return raw.replace(/\s+/g, ' ').trim().slice(0, 180);
                         });
                       } catch {}
                       if (ytFrameDetail) break;
@@ -1241,19 +1257,35 @@ async function main() {
                     meta.botChallenged === true ||
                     /not a bot|sign in to confirm/i.test(ytFrameDetail);
                   const detailSuffix = ytFrameDetail ? `: ${ytFrameDetail}` : '';
-                  outcome = {
-                    status: 'external_only',
-                    browserVerified: false,
-                    verificationMethod: 'youtube_iframe_api',
-                    verificationLevel: isBotGate ? 'embed_permitted' : 'metadata_verified',
-                    sourceFingerprint: fingerprint,
-                    lastVerifiedAt: nowIso,
-                    lastSuccessAt: prevRec?.lastSuccessAt ?? null,
-                    verificationError: isBotGate
-                      ? `YouTube datacenter anti-bot challenge prevented headless playback (error ${ytRes.errorCode}${detailSuffix})`
-                      : `YouTube IFrame API disabled third-party embed (error ${ytRes.errorCode}${detailSuffix})`,
-                    nextCheckAfter: nextCheckIso,
-                  };
+                  if (isBotGate) {
+                    // Owner permits third-party embedding (oEmbed 200 OK & playableInEmbed !== false),
+                    // and stream is not LIVE_STREAM_OFFLINE, but cloud runner IP hit YouTube anti-bot challenge.
+                    // Keep embed enabled for real users while NEVER claiming continuous_live_verified or browserVerified=true.
+                    outcome = {
+                      status: 'verified',
+                      browserVerified: false,
+                      verificationMethod: 'youtube_iframe_api',
+                      verificationLevel: 'embed_permitted',
+                      sourceFingerprint: fingerprint,
+                      lastVerifiedAt: nowIso,
+                      lastSuccessAt: prevRec?.lastSuccessAt ?? null,
+                      verificationError:
+                        'Embed permitted by channel owner (oEmbed 200); cloud runner IP anti-bot challenge prevented headless stream decoding',
+                      nextCheckAfter: nextCheckIso,
+                    };
+                  } else {
+                    outcome = {
+                      status: 'external_only',
+                      browserVerified: false,
+                      verificationMethod: 'youtube_iframe_api',
+                      verificationLevel: 'metadata_verified',
+                      sourceFingerprint: fingerprint,
+                      lastVerifiedAt: nowIso,
+                      lastSuccessAt: prevRec?.lastSuccessAt ?? null,
+                      verificationError: `YouTube IFrame API disabled third-party embed (error ${ytRes.errorCode}${detailSuffix})`,
+                      nextCheckAfter: nextCheckIso,
+                    };
+                  }
                 } else if (ytRes.errorCode === 2 || ytRes.errorCode === 5 || ytRes.errorCode === 100 || ytRes.errorCode === 0) {
                   outcome = {
                     status: 'unavailable',

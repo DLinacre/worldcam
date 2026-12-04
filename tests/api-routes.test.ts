@@ -17,6 +17,7 @@ describe('Keyless Public REST API Routes (/api/health, /api/cameras, /api/provid
     expect(body.freeForever).toBeUndefined();
     expect(body.summary.totalInPagePlayable).toBe(
       body.summary.liveVideoCameras +
+        (body.summary.embedPermittedCameras ?? 0) +
         body.summary.refreshingClipCameras +
         body.summary.periodicSnapshotCameras
     );

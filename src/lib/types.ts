@@ -134,6 +134,7 @@ export interface UkRegionBreakdown {
   total: number;
   playable: number;
   liveVideo: number;
+  embedPermitted?: number;
   refreshingClip: number;
   snapshot: number;
   externalOnly: number;
@@ -145,6 +146,7 @@ export interface UkProximityBucket {
   total: number;
   playable: number;
   liveVideo: number;
+  embedPermitted?: number;
   snapshot: number;
   externalOnly: number;
 }
@@ -154,6 +156,7 @@ export interface UkCoverageSummary {
   totalUkRegistered: number;
   totalUkPlayable: number;
   totalUkLiveVideo: number;
+  totalUkEmbedPermitted?: number;
   totalUkRefreshingClips: number;
   totalUkSnapshots: number;
   totalUkExternalOnly: number;
@@ -183,6 +186,7 @@ export interface CoverageSummary {
   verifiedPlayableFeeds: number;
   dynamicLiveFeeds: number;
   liveVideoCameras: number;
+  embedPermittedCameras?: number;
   refreshingClipCameras: number;
   autoRefreshingClipCameras?: number;
   loopingClipCameras?: number;

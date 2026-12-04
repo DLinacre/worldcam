@@ -19,6 +19,7 @@ export async function GET() {
         verifiedPlayableFeeds: catalog.summary.verifiedPlayableFeeds,
         dynamicLiveFeeds: catalog.summary.dynamicLiveFeeds,
         liveVideoCameras: catalog.summary.liveVideoCameras,
+        embedPermittedCameras: catalog.summary.embedPermittedCameras ?? 0,
         refreshingClipCameras: catalog.summary.refreshingClipCameras ?? 0,
         autoRefreshingClipCameras: catalog.summary.autoRefreshingClipCameras ?? 0,
         loopingClipCameras: catalog.summary.loopingClipCameras ?? 0,

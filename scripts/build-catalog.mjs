@@ -272,6 +272,7 @@ function makeUkRegionBucket(name) {
     total: 0,
     playable: 0,
     liveVideo: 0,
+    embedPermitted: 0,
     refreshingClip: 0,
     snapshot: 0,
     externalOnly: 0,
@@ -279,10 +280,14 @@ function makeUkRegionBucket(name) {
   };
 }
 
-function accumulateUkBucket(bucket, { playable, liveVideo, refreshingClip, snapshot, status }) {
+function accumulateUkBucket(
+  bucket,
+  { playable, liveVideo, embedPermitted, refreshingClip, snapshot, status }
+) {
   bucket.total++;
   if (playable) bucket.playable++;
   if (liveVideo) bucket.liveVideo++;
+  if (embedPermitted) bucket.embedPermitted++;
   if (refreshingClip) bucket.refreshingClip++;
   if (snapshot) bucket.snapshot++;
   if (status === 'external_only') bucket.externalOnly++;
@@ -293,6 +298,7 @@ function computeSummary(cameras, providers) {
   let verifiedPlayableFeeds = 0;
   let dynamicLiveFeeds = 0;
   let liveVideoCameras = 0;
+  let embedPermittedCameras = 0;
   let refreshingClipCameras = 0;
   let autoRefreshingClipCameras = 0;
   let loopingClipCameras = 0;
@@ -329,6 +335,7 @@ function computeSummary(cameras, providers) {
   let totalUkRegistered = 0;
   let totalUkPlayable = 0;
   let totalUkLiveVideo = 0;
+  let totalUkEmbedPermitted = 0;
   let totalUkRefreshingClips = 0;
   let totalUkSnapshots = 0;
   let totalUkExternalOnly = 0;
@@ -342,6 +349,7 @@ function computeSummary(cameras, providers) {
     total: 0,
     playable: 0,
     liveVideo: 0,
+    embedPermitted: 0,
     snapshot: 0,
     externalOnly: 0,
   }));
@@ -375,7 +383,9 @@ function computeSummary(cameras, providers) {
       (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
     const liveVideo = isContinuousLiveCamera(cam);
     const snapshot = playable && cam.playbackType === 'image';
-    const refreshingClip = playable && !liveVideo && !snapshot;
+    const embedPermitted =
+      playable && isLiveVideoPlayback(cam.playbackType) && !liveVideo;
+    const refreshingClip = playable && !liveVideo && !embedPermitted && !snapshot;
 
     const vLevel = cam.verificationLevel || inferVerificationLevel(cam);
     if (vLevel === 'continuous_live_verified') verificationBreakdown.continuousLiveVerified++;
@@ -392,6 +402,7 @@ function computeSummary(cameras, providers) {
     else knownUnavailableCameras++;
 
     if (liveVideo) liveVideoCameras++;
+    else if (embedPermitted) embedPermittedCameras++;
     else if (refreshingClip) {
       refreshingClipCameras++;
       if (cam.playbackType === 'mp4' && typeof cam.refreshSeconds === 'number' && cam.refreshSeconds > 0) {
@@ -434,6 +445,7 @@ function computeSummary(cameras, providers) {
       totalUkRegistered++;
       if (playable) totalUkPlayable++;
       if (liveVideo) totalUkLiveVideo++;
+      if (embedPermitted) totalUkEmbedPermitted++;
       if (refreshingClip) totalUkRefreshingClips++;
       if (snapshot) totalUkSnapshots++;
       if (cam.status === 'external_only') totalUkExternalOnly++;
@@ -450,12 +462,13 @@ function computeSummary(cameras, providers) {
           pb.total++;
           if (playable) pb.playable++;
           if (liveVideo) pb.liveVideo++;
+          if (embedPermitted) pb.embedPermitted++;
           if (snapshot) pb.snapshot++;
           if (cam.status === 'external_only') pb.externalOnly++;
         }
       }
 
-      const flags = { playable, liveVideo, refreshingClip, snapshot, status: cam.status };
+      const flags = { playable, liveVideo, embedPermitted, refreshingClip, snapshot, status: cam.status };
       if (cam.ukNation) {
         if (!ukNationBuckets.has(cam.ukNation)) {
           ukNationBuckets.set(cam.ukNation, makeUkRegionBucket(cam.ukNation));
@@ -483,6 +496,7 @@ function computeSummary(cameras, providers) {
     verifiedPlayableFeeds,
     dynamicLiveFeeds,
     liveVideoCameras,
+    embedPermittedCameras,
     refreshingClipCameras,
     autoRefreshingClipCameras,
     loopingClipCameras,
@@ -506,6 +520,7 @@ function computeSummary(cameras, providers) {
       totalUkRegistered,
       totalUkPlayable,
       totalUkLiveVideo,
+      totalUkEmbedPermitted,
       totalUkRefreshingClips,
       totalUkSnapshots,
       totalUkExternalOnly,
@@ -538,7 +553,10 @@ function validateCommittedCatalog() {
   }
   if (
     s.totalInPagePlayable !==
-    s.liveVideoCameras + (s.refreshingClipCameras ?? 0) + s.periodicSnapshotCameras
+    s.liveVideoCameras +
+      (s.embedPermittedCameras ?? 0) +
+      (s.refreshingClipCameras ?? 0) +
+      s.periodicSnapshotCameras
   ) {
     throw new Error('Summary delivery breakdown mismatch');
   }
@@ -1531,14 +1549,15 @@ async function main() {
           cam.verificationMethod === 'youtube_oembed' ? 'thumbnail_verified' : 'player_loaded';
       } else if (rec.verificationLevel) {
         cam.verificationLevel = rec.verificationLevel;
-        // If 2.2 verifier established that an embed cannot be conclusively played in-page
-        // (e.g. player_loaded / embed_permitted / thumbnail_verified) while source page is live,
-        // convert honestly to external_only rather than claiming verified in-page playback
+        // Convert non-confirmed generic embeds (e.g. player_loaded / thumbnail_verified) to external_only,
+        // while keeping embed_permitted YouTube embeds playable in-page for real users with browserVerified=false
+        // (so they are NEVER claimed as continuous_live_verified or LIVE VIDEO).
         if (
           cam.playbackType === 'embed' &&
           cam.status === 'verified' &&
           rec.verificationLevel !== 'continuous_live_verified' &&
-          rec.verificationLevel !== 'playback_verified'
+          rec.verificationLevel !== 'playback_verified' &&
+          rec.verificationLevel !== 'embed_permitted'
         ) {
           cam.status = 'external_only';
           cam.playbackType = 'external';

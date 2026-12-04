@@ -124,6 +124,7 @@ export function HeaderBar({
 
   const totalPlayable = summary.verifiedPlayableFeeds + summary.dynamicLiveFeeds;
   const refreshingClips = summary.refreshingClipCameras ?? 0;
+  const embedPermitted = summary.embedPermittedCameras ?? 0;
 
   return (
     <header className="relative z-30 border-b border-slate-200 bg-white/95 text-slate-900 backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-950/95 dark:text-slate-100">
@@ -143,6 +144,7 @@ export function HeaderBar({
             <p className="hidden text-[11px] text-slate-500 dark:text-slate-400 lg:block">
               {totalPlayable.toLocaleString()} playable ({(summary.liveVideoCameras ?? 0).toLocaleString()}{' '}
               live video
+              {embedPermitted > 0 ? ` · ${embedPermitted.toLocaleString()} embeds` : ''}
               {refreshingClips > 0 ? ` · ${refreshingClips.toLocaleString()} video clips` : ''} ·{' '}
               {(summary.periodicSnapshotCameras ?? 0).toLocaleString()} snapshots) ·{' '}
               {summary.supportedCountriesCount} countries

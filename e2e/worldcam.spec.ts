@@ -99,6 +99,7 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     // External-only cameras are never counted in playable totals
     expect(health.summary.totalInPagePlayable).toBe(
       health.summary.liveVideoCameras +
+        (health.summary.embedPermittedCameras ?? 0) +
         health.summary.refreshingClipCameras +
         health.summary.periodicSnapshotCameras
     );

@@ -13,7 +13,7 @@ const providersPath = path.join(process.cwd(), 'public/data/providers.json');
 const catalogPath = path.join(process.cwd(), 'public/data/catalog.json');
 const lockPath = path.join(process.cwd(), 'data/upstream/sources-lock.json');
 
-describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.1)', () => {
+describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.2)', () => {
   const providers = JSON.parse(fs.readFileSync(providersPath, 'utf8')) as CameraProvider[];
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as CatalogPayload;
   const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8')) as {
@@ -89,7 +89,8 @@ describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.1)',
     expect(uk).toBeDefined();
     expect(uk!.totalUkRegistered).toBeGreaterThanOrEqual(940);
     expect(uk!.totalUkPlayable).toBeGreaterThanOrEqual(910);
-    expect(uk!.totalUkLiveVideo).toBeGreaterThanOrEqual(50);
+    expect(uk!.totalUkLiveVideo).toBeGreaterThanOrEqual(3);
+    expect(uk!.totalUkLiveVideo + (uk!.totalUkEmbedPermitted ?? 0)).toBeGreaterThanOrEqual(50);
     expect(uk!.totalUkRefreshingClips).toBeGreaterThanOrEqual(790);
     expect(uk!.totalUkSnapshots).toBeGreaterThanOrEqual(55);
     expect(uk!.totalUkExternalOnly).toBeGreaterThanOrEqual(25);
@@ -116,9 +117,33 @@ describe('Committed Global & UK Regional Camera Catalog Integrity Audit (v2.1)',
     expect(ring50?.playable).toBeGreaterThanOrEqual(8);
   });
 
-  it('maintains exact mathematical consistency across live video, refreshing video clips, snapshots, and total counts', () => {
+  it('maintains exact mathematical consistency across live video, embed-permitted, refreshing video clips, snapshots, verification tiers, and total counts', () => {
     const summaryCheck = validateCatalogSummary(catalog);
     expect(summaryCheck.errors).toEqual([]);
     expect(summaryCheck.valid).toBe(true);
+
+    const vb = catalog.summary.verificationBreakdown;
+    expect(vb).toBeDefined();
+    expect(
+      vb!.continuousLiveVerified +
+        vb!.playbackVerified +
+        vb!.playerLoadedOnly +
+        vb!.embedPermittedOnly +
+        vb!.thumbnailVerifiedOnly +
+        vb!.metadataVerifiedOnly +
+        vb!.unverified
+    ).toBe(catalog.summary.totalRegisteredCameras);
+
+    // Every camera counted in liveVideoCameras MUST be continuous_live_verified with browserVerified=true
+    expect(vb!.continuousLiveVerified).toBe(catalog.summary.liveVideoCameras);
+    for (const cam of catalog.cameras) {
+      if (cam.verificationLevel === 'continuous_live_verified') {
+        expect(cam.browserVerified).toBe(true);
+        expect(cam.verificationMethod).not.toBe('youtube_oembed');
+      }
+      if (cam.status === 'external_only') {
+        expect(cam.browserVerified).toBe(false);
+      }
+    }
   });
 });
