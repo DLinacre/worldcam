@@ -43,15 +43,15 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
 
     const distanceTexts = await main
       .locator('span')
-      .filter({ hasText: /^\d+(\.\d+)?\s*km$|^\d+\s*m$/ })
+      .filter({ hasText: /^\d+(\.\d+)?\s*(km|m)\s+from\s+/i })
       .allTextContents();
     expect(distanceTexts.length).toBeGreaterThanOrEqual(4);
 
     const parseKm = (raw: string): number => {
-      const trimmed = raw.trim();
-      if (trimmed.endsWith('km')) return parseFloat(trimmed.replace(/,/g, ''));
-      if (trimmed.endsWith('m')) return parseFloat(trimmed) / 1000;
-      return 0;
+      const m = raw.trim().match(/^([\d,.]+)\s*(km|m)\b/i);
+      if (!m) return 0;
+      const val = parseFloat(m[1].replace(/,/g, ''));
+      return m[2].toLowerCase() === 'm' ? val / 1000 : val;
     };
     const firstFiveKm = distanceTexts.slice(0, 5).map(parseKm);
     for (let i = 0; i < firstFiveKm.length - 1; i++) {
@@ -69,10 +69,11 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     }
     const afterRadiusTexts = await main
       .locator('span')
-      .filter({ hasText: /^\d+(\.\d+)?\s*km$/ })
+      .filter({ hasText: /^\d+(\.\d+)?\s*(km|m)\s+from\s+/i })
       .allTextContents();
+    expect(afterRadiusTexts.length).toBeGreaterThanOrEqual(4);
     for (const txt of afterRadiusTexts.slice(0, 6)) {
-      expect(parseFloat(txt)).toBeLessThanOrEqual(25.1);
+      expect(parseKm(txt)).toBeLessThanOrEqual(25.1);
     }
 
     // Switch to World preset and verify choice persists across full reload (never overwritten)
@@ -110,10 +111,10 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     await expect(main.getByText(/M1 J37/i).first()).toBeVisible();
 
     // External-only camera opens honest disclosure modal with valid HTTPS official link
-    await main.getByRole('button', { name: /Official Link|Open Feed/i }).first().click();
+    await main.getByRole('button', { name: /Inspect Source/i }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByTestId('modal-delivery-badge')).toHaveTextContent(
+    await expect(dialog.getByTestId('modal-delivery-badge')).toContainText(
       'OFFICIAL EXTERNAL LINK'
     );
     await expect(dialog.getByTestId('viewer-external-state')).toBeVisible();
@@ -184,7 +185,7 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     await page.goto(`/?cam=${encodeURIComponent(snapCam.id)}`);
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByTestId('modal-delivery-badge')).toHaveTextContent(
+    await expect(dialog.getByTestId('modal-delivery-badge')).toContainText(
       'PERIODIC SNAPSHOT'
     );
 
@@ -218,7 +219,7 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     const mp4Cam = mp4Json.cameras[0];
 
     await page.goto(`/?cam=${encodeURIComponent(mp4Cam.id)}`);
-    await expect(dialog.getByTestId('modal-delivery-badge')).toHaveTextContent(
+    await expect(dialog.getByTestId('modal-delivery-badge')).toContainText(
       'REFRESHING VIDEO CLIP'
     );
 
@@ -268,7 +269,7 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     const loopJson = (await loopRes.json()) as { cameras: ApiCameraItem[] };
     if (loopJson.cameras.length > 0) {
       await page.goto(`/?cam=${encodeURIComponent(loopJson.cameras[0].id)}`);
-      await expect(dialog.getByTestId('modal-delivery-badge')).toHaveTextContent(
+      await expect(dialog.getByTestId('modal-delivery-badge')).toContainText(
         'LOOPING VIDEO CLIP'
       );
       await expect(dialog.getByTestId('manual-refresh-btn')).toContainText('Reload Clip');
@@ -401,7 +402,7 @@ test.describe('WorldCam 2.2 Production E2E Suite — Desktop & Mobile Android (R
     await page.evaluate(() => window.dispatchEvent(new Event('offline')));
     await expect(page.getByTestId('header-offline-pill')).toBeVisible();
 
-    await main.getByRole('button', { name: /Open Feed|Official Link/i }).first().click();
+    await main.getByRole('button', { name: /Open Feed|Inspect Source/i }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByTestId('viewer-offline-state')).toBeVisible();
     await expect(dialog).toContainText(/You Are Currently Offline/i);
