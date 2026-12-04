@@ -156,7 +156,10 @@ export function HeaderBar({
               value={query}
               onFocus={() => setFocused(true)}
               onKeyDown={(e) => {
-                if (e.key === 'Escape' || e.key === 'Enter') {
+                if (e.key === 'Escape' && focused) {
+                  e.preventDefault();
+                  setFocused(false);
+                } else if (e.key === 'Enter') {
                   setFocused(false);
                 }
               }}
