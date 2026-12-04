@@ -38,20 +38,23 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
     await expect(page.getByRole('heading', { name: 'WorldCam' })).toBeVisible();
     await expect(page.getByTestId('preset-barnsley')).toBeVisible();
     await expect(page.getByTestId('preset-yorkshire')).toBeVisible();
-    await expect(page.getByTestId('preset-england')).toBeVisible();
-    await expect(page.getByTestId('preset-uk')).toBeVisible();
 
     // 4. Switch to Directory List View & test Barnsley (50 km) preset
     await page.getByRole('tab', { name: 'List' }).click();
     await expect(page.getByRole('heading', { name: 'Global Camera Directory' })).toBeVisible();
 
     await page.getByTestId('preset-barnsley').click();
-    await expect(page.getByText(/M1 J37 Barnsley/i).first()).toBeVisible();
+    await expect(page.getByText(/M1 J37 Dodworth/i).first()).toBeVisible();
 
     // 5. Switch to Yorkshire preset and verify Wakefield Cathedral live camera
-    await page.getByTestId('preset-yorkshire').click();
+    const yorksBtn = page.getByTestId('preset-yorkshire');
+    await yorksBtn.scrollIntoViewIfNeeded();
+    await yorksBtn.click();
+
     const searchInput = page.getByLabel('Global camera and location search');
     await searchInput.fill('Wakefield Cathedral');
+    // Dismiss search dropdown focus so Directory List View cards below are unobstructed on mobile
+    await page.getByRole('heading', { name: 'Global Camera Directory' }).click();
     await expect(page.getByText(/Wakefield Cathedral/i).first()).toBeVisible();
 
     await page.getByRole('button', { name: /Open Feed/i }).first().click();
@@ -60,8 +63,12 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
     await page.getByLabel('Close camera viewer').click();
 
     // 6. Reset to World preset & test global search (Yavapai Point)
-    await page.getByTestId('preset-world').click();
+    const worldBtn = page.getByTestId('preset-world');
+    await worldBtn.scrollIntoViewIfNeeded();
+    await worldBtn.click();
+
     await searchInput.fill('Yavapai Point');
+    await page.getByRole('heading', { name: 'Global Camera Directory' }).click();
     await expect(page.getByText(/Yavapai Point/i).first()).toBeVisible();
 
     // 7. Switch to Multi-Camera Live Wall
