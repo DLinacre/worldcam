@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify-and-build:
+    name: Typecheck, Lint, Unit Tests, Build & E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Validate camera catalog schema & legal metadata
+        run: node scripts/build-catalog.mjs --validate-only
+
+      - name: Run unit, component & catalog integrity tests
+        run: npm test
+
+      - name: Build production Next.js bundle
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright Desktop & Android E2E smoke tests
+        run: npm run test:e2e
+
+      - name: Probe live upstream camera providers (HTTP + CORS report)
+        run: node scripts/verify-live-sources.mjs --json-out provider-verification.json
+
+      - name: Upload live provider verification artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: provider-verification-report
+          path: provider-verification.json

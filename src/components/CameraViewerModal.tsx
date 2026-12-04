@@ -1,0 +1,869 @@
+'use client';
+
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Hls from 'hls.js';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  Heart,
+  Image as ImageIcon,
+  Maximize2,
+  Minimize2,
+  Navigation,
+  RefreshCw,
+  Share2,
+  ShieldCheck,
+  Video,
+  WifiOff,
+  X,
+} from 'lucide-react';
+import type { CameraProvider, CameraRecord } from '@/lib/types';
+import { CATEGORY_LABELS, countryFlagEmoji, PLAYBACK_LABELS } from '@/lib/catalog';
+import { appendCacheBuster, resolveSingaporeLtaCamera } from '@/lib/dynamic-resolvers';
+
+interface CameraViewerModalProps {
+  camera: CameraRecord;
+  provider: CameraProvider | undefined;
+  isOnline: boolean;
+  isFavourite: boolean;
+  hasPrev: boolean;
+  hasNext: boolean;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onToggleFavourite: (cameraId: string) => void;
+  onFlyToCamera: (camera: CameraRecord) => void;
+}
+
+export function CameraViewerModal(props: CameraViewerModalProps) {
+  return <CameraViewerInner key={props.camera.id} {...props} />;
+}
+
+function CameraViewerInner({
+  camera,
+  provider,
+  isOnline,
+  isFavourite,
+  hasPrev,
+  hasNext,
+  onClose,
+  onPrev,
+  onNext,
+  onToggleFavourite,
+  onFlyToCamera,
+}: CameraViewerModalProps) {
+  const playerShellRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hlsRef = useRef<Hls | null>(null);
+
+  const [mediaState, setMediaState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [refreshNonce, setRefreshNonce] = useState<number>(0);
+  const [useFallbackImage, setUseFallbackImage] = useState(false);
+  const [usingSecondaryUrl, setUsingSecondaryUrl] = useState(false);
+  const [resolvedDynamicUrl, setResolvedDynamicUrl] = useState<string | null>(null);
+  const [resolvedTimestamp, setResolvedTimestamp] = useState<string | null>(null);
+  const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [secondsUntilRefresh, setSecondsUntilRefresh] = useState<number | null>(
+    camera.refreshSeconds ?? null
+  );
+
+  // Keyboard navigation: Esc, Left, Right, F
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowLeft' && hasPrev) {
+        onPrev();
+      } else if (e.key === 'ArrowRight' && hasNext) {
+        onNext();
+      } else if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey) {
+        onToggleFavourite(camera.id);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [camera.id, hasNext, hasPrev, onClose, onNext, onPrev, onToggleFavourite]);
+
+  // Track native fullscreen changes
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  // Resolve Singapore LTA real-time timestamped image URLs directly in browser
+  useEffect(() => {
+    if (!isOnline || camera.dynamicResolver !== 'singapore-lta' || !camera.dynamicKey) {
+      return;
+    }
+    const controller = new AbortController();
+
+    resolveSingaporeLtaCamera(camera.dynamicKey, refreshNonce > 0, controller.signal)
+      .then((resolved) => {
+        if (!resolved) {
+          setMediaState('error');
+          setErrorMessage(
+            `Camera #${camera.dynamicKey} is not in the latest LTA Singapore snapshot batch. Try opening the official LTA portal.`
+          );
+          return;
+        }
+        setErrorMessage(null);
+        setResolvedDynamicUrl(resolved.imageUrl);
+        setResolvedTimestamp(resolved.timestamp);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        setMediaState('error');
+        setErrorMessage(
+          `Could not reach api.data.gov.sg (${err instanceof Error ? err.message : 'network error'}).`
+        );
+      });
+
+    return () => controller.abort();
+  }, [camera.dynamicKey, camera.dynamicResolver, isOnline, refreshNonce]);
+
+  // HLS playback lifecycle (HLS.js + native Safari fallback)
+  useEffect(() => {
+    if (
+      !isOnline ||
+      camera.playbackType !== 'hls' ||
+      useFallbackImage ||
+      camera.status === 'unavailable' ||
+      !camera.playbackUrl
+    ) {
+      return;
+    }
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    const streamUrl = camera.playbackUrl;
+
+    if (Hls.isSupported()) {
+      const hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true,
+        manifestLoadingTimeOut: 12000,
+        levelLoadingTimeOut: 12000,
+      });
+      hlsRef.current = hls;
+
+      hls.loadSource(streamUrl);
+      hls.attachMedia(video);
+
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        setErrorMessage(null);
+        setMediaState('ready');
+        video.play().catch(() => {
+          // Autoplay blocked until user click; controls remain active
+        });
+      });
+
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) {
+          setMediaState('error');
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            setErrorMessage(
+              'The camera operator stream could not be loaded directly in-browser (upstream camera offline, regional block, or missing CORS header). WorldCam never proxies streams without permission — you can open the official source page directly.'
+            );
+          } else {
+            setErrorMessage(`HLS decoder error (${data.details}).`);
+          }
+          hls.destroy();
+          hlsRef.current = null;
+        }
+      });
+
+      return () => {
+        hls.destroy();
+        hlsRef.current = null;
+      };
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = streamUrl;
+      const onLoaded = () => {
+        setErrorMessage(null);
+        setMediaState('ready');
+        video.play().catch(() => {});
+      };
+      const onErr = () => {
+        setMediaState('error');
+        setErrorMessage(
+          'Native HLS playback failed (stream may be temporarily offline or cross-origin restricted).'
+        );
+      };
+      video.addEventListener('loadedmetadata', onLoaded);
+      video.addEventListener('error', onErr);
+      return () => {
+        video.removeEventListener('loadedmetadata', onLoaded);
+        video.removeEventListener('error', onErr);
+        video.removeAttribute('src');
+        video.load();
+      };
+    } else {
+      queueMicrotask(() => {
+        setMediaState('error');
+        setErrorMessage('HLS video streaming is not supported in this browser.');
+      });
+    }
+  }, [camera.id, camera.playbackType, camera.playbackUrl, camera.status, isOnline, refreshNonce, useFallbackImage]);
+
+  // Auto-refresh timer for still snapshot cameras
+  useEffect(() => {
+    const isSnapshotMode =
+      camera.playbackType === 'image' || (useFallbackImage && Boolean(camera.fallbackUrl));
+    if (!isOnline || !isSnapshotMode || !camera.refreshSeconds || mediaState !== 'ready') {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setSecondsUntilRefresh((prev) => {
+        if (prev === null) return camera.refreshSeconds ?? null;
+        if (prev <= 1) {
+          setRefreshNonce(Date.now());
+          return camera.refreshSeconds ?? null;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, [camera.id, camera.playbackType, camera.refreshSeconds, camera.fallbackUrl, isOnline, mediaState, useFallbackImage]);
+
+  const handleManualRefresh = useCallback(() => {
+    setMediaState('loading');
+    setErrorMessage(null);
+    setRefreshNonce(Date.now());
+  }, []);
+
+  const handleShare = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('cam', camera.id);
+    const urlText = shareUrl.toString();
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(urlText);
+      }
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 2200);
+    } catch {
+      // Ignore clipboard permission denial
+    }
+  };
+
+  const handleToggleFullscreen = async () => {
+    const el = playerShellRef.current;
+    if (!el) return;
+    try {
+      if (!document.fullscreenElement) {
+        await el.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore if fullscreen disallowed
+    }
+  };
+
+  // Compute active image URL for 'image' or fallback mode
+  const computeActiveImageUrl = (): string | null => {
+    if (camera.dynamicResolver === 'singapore-lta') {
+      return resolvedDynamicUrl;
+    }
+    if (useFallbackImage && camera.fallbackUrl) {
+      return appendCacheBuster(camera.fallbackUrl, refreshNonce);
+    }
+    const base = usingSecondaryUrl && camera.fallbackUrl ? camera.fallbackUrl : camera.playbackUrl;
+    if (!base) return null;
+    return camera.playbackType === 'mjpeg' ? base : appendCacheBuster(base, refreshNonce);
+  };
+
+  const activeImageUrl = computeActiveImageUrl();
+
+  const renderPlayerStage = () => {
+    // 1. Honest Offline Handling — never pretend live feeds work offline
+    if (!isOnline) {
+      return (
+        <div
+          data-testid="viewer-offline-state"
+          className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center"
+        >
+          <div className="rounded-full bg-amber-500/15 p-3.5 text-amber-400">
+            <WifiOff className="h-8 w-8" />
+          </div>
+          <h3 className="text-base font-semibold text-white">You Are Currently Offline</h3>
+          <p className="max-w-md text-sm text-slate-300">
+            WorldCam caches camera locations, licences, and directory metadata for offline browsing,
+            but never simulates or spoofs live camera feeds when offline. Reconnect to load the live
+            stream from <span className="font-medium text-white">{provider?.operator ?? camera.country}</span>.
+          </p>
+        </div>
+      );
+    }
+
+    // 2. Known Operator Outage / Unavailable
+    if (camera.status === 'unavailable') {
+      return (
+        <div
+          data-testid="viewer-unavailable-state"
+          className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center"
+        >
+          <div className="rounded-full bg-rose-500/15 p-3.5 text-rose-400">
+            <AlertTriangle className="h-8 w-8" />
+          </div>
+          <h3 className="text-base font-semibold text-white">
+            Reported Non-Operational by Camera Operator
+          </h3>
+          <p className="max-w-lg text-sm text-slate-300">
+            {camera.note ||
+              'This public camera is currently reported out of service by its operator. WorldCam displays actual operational status rather than stale or simulated footage.'}
+          </p>
+          <a
+            href={camera.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+          >
+            Check Official Operator Status
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+      );
+    }
+
+    // 3. Operator-Restricted / External-Only Portal Mode
+    if (camera.playbackType === 'external' || camera.status === 'external_only') {
+      return (
+        <div
+          data-testid="viewer-external-state"
+          className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center"
+        >
+          <div className="rounded-full bg-sky-500/15 p-3.5 text-sky-400">
+            <ShieldCheck className="h-8 w-8" />
+          </div>
+          <h3 className="text-base font-semibold text-white">
+            Direct Embedding Restricted — Official Public Link Available
+          </h3>
+          <p className="max-w-lg text-sm text-slate-300">
+            {camera.note ||
+              provider?.corsNote ||
+              'To respect the operator’s terms of use and security headers without proxying footage, WorldCam links directly to the official public webcam page.'}
+          </p>
+          <a
+            href={camera.playbackUrl || camera.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+          >
+            Open Official Live Camera Page
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+      );
+    }
+
+    // 4. Error state with graceful fallback option & direct source link
+    if (mediaState === 'error') {
+      return (
+        <div
+          data-testid="viewer-error-state"
+          className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 p-6 text-center"
+        >
+          <div className="rounded-full bg-amber-500/15 p-3.5 text-amber-400">
+            <AlertTriangle className="h-8 w-8" />
+          </div>
+          <h3 className="text-base font-semibold text-white">Live Feed Temporarily Unreachable</h3>
+          <p className="max-w-lg text-xs leading-relaxed text-slate-300">
+            {errorMessage ||
+              'The upstream camera server did not respond or rejected cross-origin browser playback.'}
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleManualRefresh}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-700"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Retry Stream
+            </button>
+            {camera.fallbackUrl && !useFallbackImage && (
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorMessage(null);
+                  setMediaState('loading');
+                  setUseFallbackImage(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400"
+              >
+                <ImageIcon className="h-3.5 w-3.5" />
+                Switch to Snapshot Feed
+              </button>
+            )}
+            <a
+              href={camera.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+            >
+              View on Official Site
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    // 5. Official Third-Party Embed (e.g. Kyoto City Tourism YouTube No-Cookie)
+    if (camera.playbackType === 'embed' && !useFallbackImage && camera.playbackUrl) {
+      return (
+        <iframe
+          key={`${camera.id}-${refreshNonce}`}
+          src={camera.playbackUrl}
+          title={camera.name}
+          className="h-full min-h-[300px] w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          onLoad={() => setMediaState('ready')}
+        />
+      );
+    }
+
+    // 6. HLS Live Stream
+    if (camera.playbackType === 'hls' && !useFallbackImage) {
+      return (
+        <video
+          ref={videoRef}
+          key={`${camera.id}-${refreshNonce}`}
+          controls
+          muted
+          playsInline
+          autoPlay
+          poster={camera.fallbackUrl || undefined}
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            if (v.videoWidth && v.videoHeight) {
+              setDimensions({ w: v.videoWidth, h: v.videoHeight });
+            }
+            setMediaState('ready');
+          }}
+          className="max-h-[68vh] w-full bg-black object-contain"
+        />
+      );
+    }
+
+    // 7. Authorised MP4 Live Loop (e.g. TfL JamCams, Hessen Mobil)
+    if (camera.playbackType === 'mp4' && !useFallbackImage && camera.playbackUrl) {
+      return (
+        <video
+          key={`${camera.id}-${refreshNonce}`}
+          src={appendCacheBuster(camera.playbackUrl, refreshNonce)}
+          poster={camera.fallbackUrl || undefined}
+          controls
+          loop
+          muted
+          playsInline
+          autoPlay
+          onLoadedData={(e) => {
+            const v = e.currentTarget;
+            if (v.videoWidth && v.videoHeight) {
+              setDimensions({ w: v.videoWidth, h: v.videoHeight });
+            }
+            setMediaState('ready');
+          }}
+          onError={() => {
+            if (camera.fallbackUrl) {
+              setUseFallbackImage(true);
+              setMediaState('loading');
+            } else {
+              setMediaState('error');
+              setErrorMessage('Authorised MP4 clip is temporarily unavailable from upstream server.');
+            }
+          }}
+          className="max-h-[68vh] w-full bg-black object-contain"
+        />
+      );
+    }
+
+    // 8. MJPEG Live Stream or Updating Still Snapshot
+    if (!activeImageUrl) {
+      return (
+        <div className="flex h-full min-h-[280px] items-center justify-center text-sm text-slate-400">
+          Resolving live open-data camera feed…
+        </div>
+      );
+    }
+
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        key={`${camera.id}-${activeImageUrl}`}
+        src={activeImageUrl}
+        alt={`${camera.name} — ${camera.city}, ${camera.country}`}
+        onLoad={(e) => {
+          const img = e.currentTarget;
+          if (img.naturalWidth && img.naturalHeight) {
+            setDimensions({ w: img.naturalWidth, h: img.naturalHeight });
+          }
+          setMediaState('ready');
+        }}
+        onError={() => {
+          if (!usingSecondaryUrl && camera.fallbackUrl && camera.fallbackUrl !== camera.playbackUrl) {
+            setUsingSecondaryUrl(true);
+            setMediaState('loading');
+            return;
+          }
+          setMediaState('error');
+          setErrorMessage(
+            camera.playbackType === 'mjpeg'
+              ? 'Upstream MJPEG stream disconnected or is temporarily offline.'
+              : 'Camera image could not be loaded from the operator server (camera may be undergoing maintenance).'
+          );
+        }}
+        className="max-h-[68vh] w-full bg-black object-contain"
+      />
+    );
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="camera-viewer-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-2 backdrop-blur-md sm:p-5"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 text-slate-100 shadow-2xl">
+        {/* Top Navigation Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/80 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Return to Globe</span>
+            </button>
+
+            <div className="min-w-0">
+              <h2
+                id="camera-viewer-title"
+                className="truncate text-sm font-semibold text-white sm:text-base"
+              >
+                {camera.name}
+              </h2>
+              <p className="flex items-center gap-1.5 truncate text-xs text-slate-400">
+                <span>{countryFlagEmoji(camera.countryCode)}</span>
+                <span>
+                  {camera.city} · {camera.country}
+                </span>
+                <span className="text-slate-600">•</span>
+                <span className="font-mono text-[11px] text-slate-400">
+                  {camera.lat.toFixed(4)}°, {camera.lon.toFixed(4)}°
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {/* Action Toolbar */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onPrev}
+              disabled={!hasPrev}
+              title="Previous camera (←)"
+              aria-label="Previous camera"
+              className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-200 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={!hasNext}
+              title="Next camera (→)"
+              aria-label="Next camera"
+              className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-200 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onToggleFavourite(camera.id)}
+              aria-pressed={isFavourite}
+              title="Toggle favourite (F)"
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
+                isFavourite
+                  ? 'border-rose-500/70 bg-rose-500/20 text-rose-200'
+                  : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700'
+              }`}
+            >
+              <Heart className={`h-4 w-4 ${isFavourite ? 'fill-rose-400 text-rose-400' : ''}`} />
+              <span className="hidden md:inline">{isFavourite ? 'Saved' : 'Save'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleShare}
+              title="Copy shareable link to this camera"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+            >
+              {copiedShare ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-400" />
+                  <span className="text-emerald-300">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-4 w-4" />
+                  <span className="hidden md:inline">Share</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close camera viewer"
+              className="rounded-lg border border-slate-700 bg-slate-800/80 p-2 text-slate-300 transition hover:bg-rose-500/20 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable Content Body */}
+        <div className="overflow-y-auto">
+          {/* Video / Image Stage */}
+          <div
+            ref={playerShellRef}
+            className="relative flex min-h-[280px] w-full items-center justify-center bg-black sm:min-h-[400px]"
+          >
+            {mediaState === 'loading' &&
+              isOnline &&
+              camera.status !== 'unavailable' &&
+              camera.playbackType !== 'external' && (
+                <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-slate-950/60 text-xs text-slate-300">
+                  <RefreshCw className="h-6 w-6 animate-spin text-sky-400" />
+                  <span>Connecting directly to official camera feed…</span>
+                </div>
+              )}
+
+            {renderPlayerStage()}
+
+            {/* Floating Stage Controls (Refresh / Video-Still Switch / Fullscreen) */}
+            {isOnline && camera.playbackType !== 'external' && camera.status !== 'unavailable' && (
+              <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
+                {(camera.playbackType === 'image' || useFallbackImage) && (
+                  <button
+                    type="button"
+                    onClick={handleManualRefresh}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:text-white"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5 text-sky-400" />
+                    <span>
+                      Refresh
+                      {secondsUntilRefresh !== null ? ` (${secondsUntilRefresh}s)` : ''}
+                    </span>
+                  </button>
+                )}
+
+                {camera.fallbackUrl &&
+                  (camera.playbackType === 'mp4' || camera.playbackType === 'hls') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUseFallbackImage((v) => !v);
+                        setMediaState('loading');
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/85 px-2.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:text-white"
+                    >
+                      {useFallbackImage ? (
+                        <>
+                          <Video className="h-3.5 w-3.5 text-emerald-400" />
+                          Live Video
+                        </>
+                      ) : (
+                        <>
+                          <ImageIcon className="h-3.5 w-3.5 text-sky-400" />
+                          Still Snapshot
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                <button
+                  type="button"
+                  onClick={handleToggleFullscreen}
+                  title="Toggle Fullscreen"
+                  aria-label="Toggle Fullscreen"
+                  className="rounded-lg border border-slate-700/80 bg-slate-950/85 p-1.5 text-slate-200 backdrop-blur-md hover:text-white"
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="h-4 w-4" />
+                  ) : (
+                    <Maximize2 className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Rich Metadata, Provenance, Attribution & Legal Compliance Panel */}
+          <div className="grid gap-4 border-t border-slate-800 bg-slate-900 p-4 sm:grid-cols-2 sm:p-5">
+            {/* Left Column: Operational & Technical Details */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    camera.status === 'verified' || camera.status === 'dynamic'
+                      ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30'
+                      : camera.status === 'external_only'
+                      ? 'bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30'
+                      : 'bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      camera.status === 'verified' || camera.status === 'dynamic'
+                        ? 'bg-emerald-400'
+                        : camera.status === 'external_only'
+                        ? 'bg-sky-400'
+                        : 'bg-rose-400'
+                    }`}
+                  />
+                  {camera.status === 'verified'
+                    ? 'Verified Playable'
+                    : camera.status === 'dynamic'
+                    ? 'Live Open-API Resolved'
+                    : camera.status === 'external_only'
+                    ? 'Official External Link'
+                    : 'Operator Outage'}
+                </span>
+
+                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">
+                  {PLAYBACK_LABELS[camera.playbackType]}
+                </span>
+
+                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">
+                  {CATEGORY_LABELS[camera.category]}
+                </span>
+
+                {dimensions && (
+                  <span className="rounded-full bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+                    {dimensions.w}×{dimensions.h}
+                  </span>
+                )}
+              </div>
+
+              {camera.note && (
+                <p className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs text-slate-300">
+                  {camera.note}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5 text-slate-500" />
+                  Last verified:{' '}
+                  <span className="text-slate-200">
+                    {new Date(resolvedTimestamp || camera.verifiedAt).toUTCString()}
+                  </span>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onFlyToCamera(camera);
+                    onClose();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-white"
+                >
+                  <Navigation className="h-3.5 w-3.5 text-sky-400" />
+                  Center on 3D Globe
+                </button>
+
+                <a
+                  href={camera.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/30 transition hover:bg-sky-500/25"
+                >
+                  Open Original Source Website
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Source Attribution & Licence */}
+            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold uppercase tracking-wider text-slate-400">
+                  Source & Attribution
+                </span>
+                <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                  Zero Proxy · Keyless
+                </span>
+              </div>
+
+              <dl className="mt-2 space-y-1.5 text-slate-300">
+                <div>
+                  <dt className="inline text-slate-500">Operator: </dt>
+                  <dd className="inline font-medium text-slate-100">
+                    {provider?.operator ?? camera.providerId}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="inline text-slate-500">Attribution: </dt>
+                  <dd className="inline">{provider?.attribution ?? 'Official Public Operator'}</dd>
+                </div>
+                <div>
+                  <dt className="inline text-slate-500">Licence: </dt>
+                  <dd className="inline">{provider?.license ?? 'Public Information'}</dd>
+                </div>
+                {provider && (
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <a
+                      href={provider.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sky-400 hover:underline"
+                    >
+                      Provider Portal <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={provider.termsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sky-400 hover:underline"
+                    >
+                      Licence & Terms <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                )}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
