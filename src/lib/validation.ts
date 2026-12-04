@@ -3,7 +3,9 @@ import type {
   CameraCategory,
   CameraProvider,
   CameraRecord,
+  CatalogPayload,
   PlaybackType,
+  VerificationMethodType,
 } from './types';
 
 const VALID_PLAYBACK_TYPES = new Set<PlaybackType>([
@@ -31,6 +33,16 @@ const VALID_STATUSES = new Set<AvailabilityStatus>([
   'dynamic',
   'external_only',
   'unavailable',
+]);
+
+const VALID_VERIFICATION_METHODS = new Set<VerificationMethodType>([
+  'browser_img',
+  'browser_video',
+  'browser_hls',
+  'browser_mjpeg',
+  'youtube_oembed',
+  'dynamic_api',
+  'not_applicable',
 ]);
 
 const FORBIDDEN_QUERY_KEY_PATTERNS = [
@@ -164,6 +176,23 @@ export function validateCameraRecord(
     errors.push(`Camera ${camera.id}: invalid status "${camera.status}"`);
   }
 
+  if (
+    camera.verificationMethod !== undefined &&
+    !VALID_VERIFICATION_METHODS.has(camera.verificationMethod)
+  ) {
+    errors.push(
+      `Camera ${camera.id}: invalid verificationMethod "${camera.verificationMethod}"`
+    );
+  }
+
+  if (camera.status === 'external_only' && camera.browserVerified === true) {
+    errors.push(`Camera ${camera.id}: external_only camera cannot claim browserVerified=true`);
+  }
+
+  if (camera.status === 'unavailable' && camera.browserVerified === true) {
+    errors.push(`Camera ${camera.id}: unavailable camera cannot claim browserVerified=true`);
+  }
+
   const sourceCheck = isSafePublicUrl(camera.sourceUrl, {
     requireHttps: camera.playbackType !== 'external',
   });
@@ -200,6 +229,44 @@ export function validateCameraRecord(
         `Camera ${camera.id}: provider "${provider.id}" prohibits direct embedding; playbackType must be "external"`
       );
     }
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+export function validateCatalogSummary(catalog: CatalogPayload): ValidationResult {
+  const errors: string[] = [];
+  const s = catalog.summary;
+
+  if (s.totalRegisteredCameras !== catalog.cameras.length) {
+    errors.push(
+      `totalRegisteredCameras (${s.totalRegisteredCameras}) !== cameras.length (${catalog.cameras.length})`
+    );
+  }
+  if (s.totalInPagePlayable !== s.verifiedPlayableFeeds + s.dynamicLiveFeeds) {
+    errors.push(
+      `totalInPagePlayable (${s.totalInPagePlayable}) !== verifiedPlayableFeeds + dynamicLiveFeeds`
+    );
+  }
+  if (s.periodicSnapshotCameras !== s.staticSnapshotCameras + s.dynamicSnapshotCameras) {
+    errors.push(
+      `periodicSnapshotCameras (${s.periodicSnapshotCameras}) !== staticSnapshotCameras + dynamicSnapshotCameras`
+    );
+  }
+  if (s.totalInPagePlayable !== s.liveVideoCameras + s.periodicSnapshotCameras) {
+    errors.push(
+      `totalInPagePlayable (${s.totalInPagePlayable}) !== liveVideoCameras (${s.liveVideoCameras}) + periodicSnapshotCameras (${s.periodicSnapshotCameras})`
+    );
+  }
+  const sumStatuses =
+    s.verifiedPlayableFeeds +
+    s.dynamicLiveFeeds +
+    s.externalLinkOnlyCameras +
+    s.knownUnavailableCameras;
+  if (sumStatuses !== s.totalRegisteredCameras) {
+    errors.push(
+      `Status breakdown sum (${sumStatuses}) !== totalRegisteredCameras (${s.totalRegisteredCameras})`
+    );
   }
 
   return { valid: errors.length === 0, errors };

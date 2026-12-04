@@ -2,19 +2,32 @@ import type {
   CameraCategory,
   CameraProvider,
   CameraRecord,
+  Continent,
   FilterState,
   PlaybackType,
 } from './types';
 
 export const DEFAULT_FILTERS: FilterState = {
   query: '',
+  continent: 'all',
   countryCode: 'all',
   city: 'all',
   category: 'all',
   playbackType: 'all',
+  deliveryMode: 'all',
   providerId: 'all',
   onlyPlayable: false,
 };
+
+export const CONTINENTS_ORDER: Continent[] = [
+  'Europe',
+  'North America',
+  'Asia',
+  'Oceania',
+  'South America',
+  'Africa',
+  'Antarctica',
+];
 
 export const CATEGORY_LABELS: Record<CameraCategory, string> = {
   traffic: 'Traffic & Roads',
@@ -31,8 +44,8 @@ export const PLAYBACK_LABELS: Record<PlaybackType, string> = {
   hls: 'Live HLS Video',
   mp4: 'Live MP4 Loop',
   mjpeg: 'Live MJPEG Stream',
-  image: 'Updating Snapshot',
-  embed: 'Official Live Embed',
+  image: 'Periodic Snapshot',
+  embed: 'Official Live Stream',
   external: 'Official Source Link',
 };
 
@@ -41,6 +54,44 @@ export function isDirectlyPlayable(camera: CameraRecord): boolean {
     (camera.status === 'verified' || camera.status === 'dynamic') &&
     camera.playbackType !== 'external'
   );
+}
+
+export function isLiveVideoPlayback(playbackType: PlaybackType): boolean {
+  return (
+    playbackType === 'hls' ||
+    playbackType === 'mp4' ||
+    playbackType === 'mjpeg' ||
+    playbackType === 'embed'
+  );
+}
+
+export function getDeliveryBadge(camera: CameraRecord): {
+  label: string;
+  shortLabel: string;
+  isLiveVideo: boolean;
+} {
+  if (!isDirectlyPlayable(camera)) {
+    return camera.status === 'external_only'
+      ? { label: 'Official Portal Link', shortLabel: 'Portal Link', isLiveVideo: false }
+      : { label: 'Temporarily Offline', shortLabel: 'Offline', isLiveVideo: false };
+  }
+  if (isLiveVideoPlayback(camera.playbackType)) {
+    const fmt =
+      camera.playbackType === 'embed'
+        ? 'LIVE STREAM'
+        : `LIVE ${camera.playbackType.toUpperCase()}`;
+    return {
+      label: `${PLAYBACK_LABELS[camera.playbackType]}`,
+      shortLabel: fmt,
+      isLiveVideo: true,
+    };
+  }
+  const cadence = camera.refreshSeconds ? `${camera.refreshSeconds}s` : 'Auto';
+  return {
+    label: `Periodic Snapshot (${cadence})`,
+    shortLabel: `PHOTO · ${cadence}`,
+    isLiveVideo: false,
+  };
 }
 
 export function filterCameras(
@@ -52,6 +103,14 @@ export function filterCameras(
 
   return cameras.filter((cam) => {
     if (filters.onlyPlayable && !isDirectlyPlayable(cam)) {
+      return false;
+    }
+    if (
+      filters.continent &&
+      filters.continent !== 'all' &&
+      cam.continent &&
+      cam.continent !== filters.continent
+    ) {
       return false;
     }
     if (filters.countryCode !== 'all' && cam.countryCode !== filters.countryCode) {
@@ -66,13 +125,18 @@ export function filterCameras(
     if (filters.playbackType !== 'all' && cam.playbackType !== filters.playbackType) {
       return false;
     }
+    if (filters.deliveryMode === 'live_video') {
+      if (!isDirectlyPlayable(cam) || !isLiveVideoPlayback(cam.playbackType)) return false;
+    } else if (filters.deliveryMode === 'snapshot') {
+      if (!isDirectlyPlayable(cam) || cam.playbackType !== 'image') return false;
+    }
     if (filters.providerId !== 'all' && cam.providerId !== filters.providerId) {
       return false;
     }
     if (q.length > 0) {
       const providerName = providersById?.get(cam.providerId)?.name ?? '';
-      const haystack = `${cam.name} ${cam.city} ${cam.country} ${cam.countryCode} ${cam.category} ${providerName}`.toLowerCase();
-      // Support multi-word queries where every token must match
+      const tags = cam.tags?.join(' ') ?? '';
+      const haystack = `${cam.name} ${cam.city} ${cam.region ?? ''} ${cam.country} ${cam.countryCode} ${cam.continent ?? ''} ${cam.category} ${providerName} ${tags}`.toLowerCase();
       const tokens = q.split(/\s+/).filter(Boolean);
       for (const token of tokens) {
         if (!haystack.includes(token)) return false;
@@ -120,7 +184,7 @@ export function getCitiesForCountry(cameras: CameraRecord[], countryCode: string
   }
   return Array.from(counts.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 120)
+    .slice(0, 150)
     .map(([city]) => city);
 }
 

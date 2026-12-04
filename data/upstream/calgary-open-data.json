@@ -1,0 +1,19 @@
+{
+  "source": "City of Calgary Open Data Socrata API (https://data.calgary.ca/resource/k7p9-kppz.json)",
+  "retrievedAt": "2026-12-04T12:00:00Z",
+  "license": "Open Government Licence – City of Calgary",
+  "cameras": [
+    { "id": "ca-calgary-cam1", "name": "Calgary Camera 1 — Glenmore Trail & Elbow Drive SW", "quadrant": "SW", "latitude": 50.993927, "longitude": -114.083746, "streamUrl": "https://trafficcam.calgary.ca/loc19.jpg" },
+    { "id": "ca-calgary-cam2", "name": "Calgary Camera 2 — 16 Avenue & Banff Trail NW", "quadrant": "NW", "latitude": 51.06722, "longitude": -114.11284, "streamUrl": "https://trafficcam.calgary.ca/loc25.jpg" },
+    { "id": "ca-calgary-cam4", "name": "Calgary Camera 4 — 4 Street & 6 Avenue SW (Downtown Core)", "quadrant": "SW", "latitude": 51.047719, "longitude": -114.071449, "streamUrl": "https://trafficcam.calgary.ca/loc68.jpg" },
+    { "id": "ca-calgary-cam6", "name": "Calgary Camera 6 — Macleod Trail & 12 Avenue SE", "quadrant": "SE", "latitude": 51.041455, "longitude": -114.057986, "streamUrl": "https://trafficcam.calgary.ca/loc10.jpg" },
+    { "id": "ca-calgary-cam9", "name": "Calgary Camera 9 — Crowchild Trail & Bow River Bridge", "quadrant": "SW", "latitude": 51.044985, "longitude": -114.117031, "streamUrl": "https://trafficcam.calgary.ca/loc13.jpg" },
+    { "id": "ca-calgary-cam11", "name": "Calgary Camera 11 — Memorial Drive & 10 Street NW (Kensington)", "quadrant": "NW", "latitude": 51.05375, "longitude": -114.08586, "streamUrl": "https://trafficcam.calgary.ca/loc15.jpg" },
+    { "id": "ca-calgary-cam14", "name": "Calgary Camera 14 — Deerfoot Trail & Memorial Drive SE", "quadrant": "SE", "latitude": 51.04687, "longitude": -114.01779, "streamUrl": "https://trafficcam.calgary.ca/loc18.jpg" },
+    { "id": "ca-calgary-cam18", "name": "Calgary Camera 18 — 9 Avenue & Centre Street S (Calgary Tower)", "quadrant": "SE", "latitude": 51.04463, "longitude": -114.06262, "streamUrl": "https://trafficcam.calgary.ca/loc22.jpg" },
+    { "id": "ca-calgary-cam22", "name": "Calgary Camera 22 — Sarcee Trail & 16 Avenue NW (Trans-Canada)", "quadrant": "NW", "latitude": 51.07645, "longitude": -114.16521, "streamUrl": "https://trafficcam.calgary.ca/loc28.jpg" },
+    { "id": "ca-calgary-cam27", "name": "Calgary Camera 27 — Airport Trail & Barlow Trail NE", "quadrant": "NE", "latitude": 51.13941, "longitude": -114.00051, "streamUrl": "https://trafficcam.calgary.ca/loc33.jpg" },
+    { "id": "ca-calgary-cam35", "name": "Calgary Camera 35 — Crowchild Trail & 32 Avenue NW", "quadrant": "NW", "latitude": 51.08378, "longitude": -114.12922, "streamUrl": "https://trafficcam.calgary.ca/loc43.jpg" },
+    { "id": "ca-calgary-cam44", "name": "Calgary Camera 44 — Macleod Trail & Anderson Road SW", "quadrant": "SW", "latitude": 50.95122, "longitude": -114.07131, "streamUrl": "https://trafficcam.calgary.ca/loc53.jpg" }
+  ]
+}

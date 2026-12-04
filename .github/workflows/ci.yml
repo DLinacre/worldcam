@@ -11,22 +11,28 @@ on:
 
 jobs:
   verify-and-build:
-    name: Typecheck, Lint, Unit Tests, Build & E2E
+    name: Typecheck, Lint, Clean-Clone Catalog Build, Unit Tests, Next Build & E2E
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js 26
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26.x'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Verify clean-clone reproducible catalog build & SHA-256 lockfile
+        run: |
+          npm run catalog:build
+          node scripts/build-catalog.mjs --validate-only
+          git diff --exit-code public/data/providers.json
 
       - name: TypeScript check
         run: npm run typecheck
@@ -34,10 +40,7 @@ jobs:
       - name: ESLint check
         run: npm run lint
 
-      - name: Validate camera catalog schema & legal metadata
-        run: node scripts/build-catalog.mjs --validate-only
-
-      - name: Run unit, component & catalog integrity tests
+      - name: Run unit, API, component & catalog integrity tests
         run: npm test
 
       - name: Build production Next.js bundle
@@ -46,11 +49,11 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright Desktop & Android E2E smoke tests
+      - name: Run Playwright Desktop & Android E2E suite
         run: npm run test:e2e
 
-      - name: Probe live upstream camera providers (HTTP + CORS report)
-        run: node scripts/verify-live-sources.mjs --json-out provider-verification.json
+      - name: Stratified real-browser verification across all camera providers
+        run: node scripts/verify-live-sources.mjs --sample=3 --min-live-ratio=0.60 --json-out provider-verification.json
 
       - name: Upload live provider verification artifact
         uses: actions/upload-artifact@v4

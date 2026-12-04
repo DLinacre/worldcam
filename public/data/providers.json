@@ -15,13 +15,13 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS image rendering via <img> from www.nps.gov.",
-    "verificationMethod": "Live JSON feed & image probe on www.nps.gov (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Direct HTTPS image rendering via <img> from www.nps.gov (Yellowstone static .jpg cams + NPS Air Quality cams; seasonal outages marked honestly).",
+    "verificationMethod": "Live NPS portal & browser <img> verification on www.nps.gov (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "usgs-volcanoes",
-    "name": "USGS Volcano Hazards Program (AshCam)",
+    "name": "USGS Volcano Hazards Program (HVO, CVO & AVO AshCam)",
     "operator": "U.S. Geological Survey (USGS) Volcano Science Center",
     "country": "United States",
     "countryCode": "US",
@@ -31,13 +31,14 @@
     "attribution": "U.S. Geological Survey (USGS) Volcano Hazards Program",
     "embedPermitted": true,
     "playbackTypes": [
-      "image"
+      "image",
+      "embed"
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS observatory snapshots from volcanoes.usgs.gov.",
-    "verificationMethod": "Live API check against volcview.wr.usgs.gov/ashcam-api/webcamApi/webcams (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Direct HTTPS observatory snapshots from volcanoes.usgs.gov/observatories/hvo/cams/ and volcview.wr.usgs.gov/ashcam-api/, plus official USGS YouTube live stream.",
+    "verificationMethod": "Live API verification against volcview.wr.usgs.gov/ashcam-api/webcamApi/webcams & HVO portal (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "usgs-hivis",
@@ -56,8 +57,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Served over HTTPS from public AWS S3 bucket usgs-nims-images.s3.amazonaws.com.",
-    "verificationMethod": "Live API check against api.waterdata.usgs.gov/nims/v0/cameras?enabled=true (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live API & browser <img> verification against usgs-nims-images.s3.amazonaws.com (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "noaa-gml",
@@ -75,29 +76,29 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS observatory images from gml.noaa.gov (South Pole & Utqiaġvik/Barrow).",
-    "verificationMethod": "Live observatory webcam HTML & image URL verification on gml.noaa.gov (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Direct HTTPS observatory images from gml.noaa.gov/webdata/{spo,brw}/webcam/ (South Pole 90°S & Utqiaġvik 71.3°N).",
+    "verificationMethod": "Live observatory HTML & browser <img> verification on gml.noaa.gov (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "eso-cl",
-    "name": "European Southern Observatory (ESO) Chile Webcams",
+    "name": "European Southern Observatory (ESO) & ALMA Chile Webcams",
     "operator": "European Southern Observatory (ESO)",
     "country": "Chile",
     "countryCode": "CL",
     "website": "https://www.eso.org/public/outreach/webcams/",
     "termsUrl": "https://www.eso.org/public/outreach/copyright/",
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-    "attribution": "Credit: ESO (European Southern Observatory)",
+    "attribution": "Credit: ESO (European Southern Observatory) / ALMA (ESO/NAOJ/NRAO)",
     "embedPermitted": true,
     "playbackTypes": [
       "image"
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "ESO explicitly documents public reuse under CC BY 4.0; ELT webcam marked unavailable per ESO notice.",
-    "verificationMethod": "Live ESO webcam portal check confirming Paranal VLT live & ELT West non-operational (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "ESO explicitly grants public embedding under CC BY 4.0 (/public/archives/static/pano/latest/); ELT West cam marked unavailable per ESO notice.",
+    "verificationMethod": "Live ESO webcam portal & browser <img> verification confirming Paranal, ALMA, ELT South/Dome & La Silla live (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "tfl-jamcams",
@@ -117,8 +118,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Served over HTTPS from s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk with MP4 clips + JPG stills.",
-    "verificationMethod": "Live JSON check against api.tfl.gov.uk/Place/Type/JamCam (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live HTTP 206 Range & browser <video> verification on jamcams.tfl.gov.uk (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "digitraffic-fi",
@@ -136,13 +137,13 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS JPEG snapshots from weathercam.digitraffic.fi with permissive CORS.",
-    "verificationMethod": "Live GeoJSON check against tie.digitraffic.fi/api/weathercam/v1/stations (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Direct HTTPS JPEG snapshots from weathercam.digitraffic.fi with permissive CORS (*).",
+    "verificationMethod": "Live GeoJSON & browser <img> verification against weathercam.digitraffic.fi (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "vegvesen-no",
-    "name": "Statens vegvesen Live Road Video",
+    "name": "Statens vegvesen Live Road Video & Arctic/Fjord Cameras",
     "operator": "Statens vegvesen (Norwegian Public Roads Administration)",
     "country": "Norway",
     "countryCode": "NO",
@@ -152,13 +153,14 @@
     "attribution": "© Statens vegvesen (NLOD 2.0)",
     "embedPermitted": true,
     "playbackTypes": [
-      "hls"
+      "hls",
+      "image"
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Public HLS (.m3u8) streams on kamera.vegvesen.no with Access-Control-Allow-Origin.",
-    "verificationMethod": "Live HLS manifest check against kamera.vegvesen.no (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Public HLS (.m3u8) streams on kamera.vegvesen.no + OGC nationwide JPEG snapshots on kamera.atlas.vegvesen.no up to Nordkapp (71.16°N).",
+    "verificationMethod": "Live OGC API, HLS manifest/segment & browser verification on vegvesen.no (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "vegagerdin-is",
@@ -177,8 +179,68 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS updating images on www.vegagerdin.is/vgdata/vefmyndavelar/.",
-    "verificationMethod": "Live API verification against gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1 (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live API & browser <img> verification against www.vegagerdin.is (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "tallinn-ee",
+    "name": "City of Tallinn Municipal Intersection Cameras (Liikluskaamerad)",
+    "operator": "Tallinn Transport Department (Tallinna Transpordiamet)",
+    "country": "Estonia",
+    "countryCode": "EE",
+    "website": "https://ristmikud.tallinn.ee/",
+    "termsUrl": "https://www.tallinn.ee/en/avaandmed",
+    "license": "City of Tallinn Public Open Data (ristmikud.tallinn.ee)",
+    "attribution": "City of Tallinn — Tallinna Transpordiamet (ristmikud.tallinn.ee)",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS JPEG snapshots on ristmikud.tallinn.ee/last/cam*.jpg.",
+    "verificationMethod": "Live portal & browser <img> verification on ristmikud.tallinn.ee (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "opendatahub-it",
+    "name": "Open Data Hub South Tyrol & Autobrennero CC0 Webcams",
+    "operator": "NOI Techpark Südtirol / Alto Adige & Autostrada del Brennero S.p.A.",
+    "country": "Italy",
+    "countryCode": "IT",
+    "website": "https://opendatahub.com/",
+    "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "Creative Commons CC0 1.0 Public Domain Dedication",
+    "attribution": "Open Data Hub Südtirol / Alto Adige & Autostrada del Brennero (CC0 1.0)",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Filtered strictly to ClosedData=false CC0 HTTPS JPEG endpoints (www.autobrennero.it/WebCamImg/).",
+    "verificationMethod": "Live API license audit on tourism.api.opendatahub.com/v1/WebcamInfo & browser <img> check (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "seetransylvania-ro",
+    "name": "See Transylvania — Brașov Live City Camera",
+    "operator": "See Transylvania",
+    "country": "Romania",
+    "countryCode": "RO",
+    "website": "https://www.youtube.com/@SeeTransylvania",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Public YouTube Live Embed (oEmbed Verified)",
+    "attribution": "See Transylvania — Brașov Official YouTube Live Stream",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "dwd-de",
@@ -196,9 +258,9 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Public _latest_1200.jpg symlinks on opendata.dwd.de/weather/webcam/.",
-    "verificationMethod": "Live directory & symlink verification on opendata.dwd.de/weather/webcam/ (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Public _latest_1200.jpg symlinks on opendata.dwd.de/weather/webcam/ across all 9 active DWD stations.",
+    "verificationMethod": "Live directory index & browser <img> verification on opendata.dwd.de/weather/webcam/ (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "hessen-mobil-de",
@@ -217,8 +279,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS MP4 clips hosted on verkehrsservice.hessen.de.",
-    "verificationMethod": "Audited via Live Environment Streams & verkehrsservice.hessen.de (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live HTTP Range & browser <video> verification on verkehrsservice.hessen.de (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "drivebc-ca",
@@ -237,8 +299,188 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS images on www.drivebc.ca/images/{id}.jpg with official fallback.",
-    "verificationMethod": "Live API verification against www.drivebc.ca/api/webcams/ (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live API & browser <img> verification against www.drivebc.ca (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "calgary-ca",
+    "name": "City of Calgary Open Data Traffic Cameras",
+    "operator": "The City of Calgary Mobility / Roads",
+    "country": "Canada",
+    "countryCode": "CA",
+    "website": "https://data.calgary.ca/Transportation-Transit/Traffic-Cameras/k7p9-kppz",
+    "termsUrl": "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa",
+    "license": "Open Government Licence – City of Calgary",
+    "attribution": "Contains information licensed under the Open Government Licence – City of Calgary",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS snapshots on trafficcam.calgary.ca/loc*.jpg published via Socrata Open Data k7p9-kppz.",
+    "verificationMethod": "Live Socrata API k7p9-kppz & browser <img> verification on trafficcam.calgary.ca (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "siata-co",
+    "name": "SIATA Medellín & Valle de Aburrá Environmental Cameras",
+    "operator": "Sistema de Alerta Temprana de Medellín y el Valle de Aburrá (SIATA / Área Metropolitana)",
+    "country": "Colombia",
+    "countryCode": "CO",
+    "website": "https://siata.gov.co/",
+    "termsUrl": "https://www.metropol.gov.co/transparencia",
+    "license": "Colombian Public Open Data (Ley 1712 de 2014 — SIATA Valle de Aburrá)",
+    "attribution": "SIATA — Sistema de Alerta Temprana de Medellín y el Valle de Aburrá",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS meteorological, river-level, and wildfire monitoring snapshots on siata.gov.co/ultimasFotosCamaras/.",
+    "verificationMethod": "Live KML & directory verification on siata.gov.co/ultimasFotosCamaras/ (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "rio-cor-clima-br",
+    "name": "Rio de Janeiro — Copacabana Beach 24/7 Live Camera",
+    "operator": "Clima ao Vivo / Hilton Copacabana Rio de Janeiro",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "website": "https://www.youtube.com/watch?v=c0AZN6rz8Jk",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Public YouTube Live Embed (oEmbed Verified)",
+    "attribution": "Clima ao Vivo — Copacabana Beach Official YouTube Live Stream",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "bariloche-ar",
+    "name": "San Carlos de Bariloche — Patagonia & Nahuel Huapi Live Camera",
+    "operator": "Angostura Video Cable (AVC) Bariloche",
+    "country": "Argentina",
+    "countryCode": "AR",
+    "website": "https://www.youtube.com/watch?v=ZXioePuiFIw",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Public YouTube Live Embed (oEmbed Verified)",
+    "attribution": "AVC Bariloche — San Carlos de Bariloche Official YouTube Live Stream",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "gondwana-na",
+    "name": "Gondwana Collection Namibia Wildlife Waterhole Live Streams",
+    "operator": "Gondwana Collection Namibia",
+    "country": "Namibia",
+    "countryCode": "NA",
+    "website": "https://gondwana-collection.com/namibiacam",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Gondwana Collection Public YouTube Live Embeds (oEmbed Verified)",
+    "attribution": "Gondwana Collection Namibia — Namib Desert & Etosha Live Streams",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live portal & YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "explore-kenya-ke",
+    "name": "Explore.org — Chyulu Hills Kenya Wildlife Waterhole",
+    "operator": "Explore.org Annenberg Foundation & ol Donyo Lodge",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "website": "https://explore.org/livecams",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Explore.org Public YouTube Live Embed (oEmbed Verified)",
+    "attribution": "Explore.org & ol Donyo Lodge — Chyulu Hills Kenya Live Cam",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "africam-za",
+    "name": "Africam & Explore.org South Africa Wildlife Reserves",
+    "operator": "Africam / Explore.org / Tembe Elephant Park",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "website": "https://africam.com/",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Africam & Explore.org Public YouTube Live Embeds (oEmbed Verified)",
+    "attribution": "Africam & Explore.org — Tembe Elephant Park & Balule Nature Reserve Live Cams",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "thekotel-il",
+    "name": "Western Wall Heritage Foundation Live Cameras (Jerusalem)",
+    "operator": "The Western Wall Heritage Foundation",
+    "country": "Israel",
+    "countryCode": "IL",
+    "website": "https://thekotel.org/en/connect-remotely-to-the-western-wall/#live",
+    "termsUrl": "https://thekotel.org/en/terms-of-use/",
+    "license": "Western Wall Heritage Foundation Portal Viewing Only",
+    "attribution": "The Western Wall Heritage Foundation (thekotel.org)",
+    "embedPermitted": false,
+    "playbackTypes": [
+      "external"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Official live streams use tokenized portal sessions; WorldCam links respectfully to the official Western Wall live page.",
+    "verificationMethod": "Live portal audit on thekotel.org (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "baku-live-az",
+    "name": "Baku Azneft Square & Caspian Boulevard Live Camera",
+    "operator": "Baku Live Cam",
+    "country": "Azerbaijan",
+    "countryCode": "AZ",
+    "website": "https://www.youtube.com/watch?v=Bb-vF0Gq7RY",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Public YouTube Live Embed (oEmbed Verified)",
+    "attribution": "Baku Azneft Square Official YouTube Live Stream",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "lta-sg",
@@ -257,8 +499,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Client resolves fresh timestamped images directly from api.data.gov.sg/v1/transport/traffic-images (CORS *).",
-    "verificationMethod": "Live API check against api.data.gov.sg/v1/transport/traffic-images (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live API & browser <img> check against api.data.gov.sg/v1/transport/traffic-images (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "hktd-hk",
@@ -277,8 +519,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS JPEG snapshots on tdcctv.data.one.gov.hk.",
-    "verificationMethod": "Live XML check against static.data.gov.hk Traffic_Camera_Locations_En.xml (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live XML & browser <img> check against tdcctv.data.one.gov.hk (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "keelung-tw",
@@ -297,8 +539,48 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS multipart/x-mixed-replace MJPEG streams on cctv.klcg.gov.tw.",
-    "verificationMethod": "Verified via Live Environment Streams public-sector catalog (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live MJPEG frame header & browser <img> verification on cctv.klcg.gov.tw (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "taiwan-tourism-tw",
+    "name": "Taichung City Scenic & Cultural 4K Live Webcams",
+    "operator": "Taichung City Tourism and Travel Bureau (大玩台中)",
+    "country": "Taiwan",
+    "countryCode": "TW",
+    "website": "https://travel.taichung.gov.tw/",
+    "termsUrl": "https://www.youtube.com/t/terms",
+    "license": "Official Taichung City Tourism Public YouTube 4K Live Embeds",
+    "attribution": "大玩台中 Taichung Tourism Bureau Official 4K Live Stream",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "embed"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
+    "verificationMethod": "Live YouTube oEmbed 200 OK verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
+  },
+  {
+    "id": "mlit-river-jp",
+    "name": "Japan MLIT River Disaster Prevention Cameras (川の防災情報)",
+    "operator": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan",
+    "country": "Japan",
+    "countryCode": "JP",
+    "website": "https://www.river.go.jp/",
+    "termsUrl": "https://www.river.go.jp/portal/info/riyou/",
+    "license": "Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 Compatible)",
+    "attribution": "国土交通省 川の防災情報 (MLIT River Disaster Prevention Information, Japan)",
+    "embedPermitted": true,
+    "playbackTypes": [
+      "image"
+    ],
+    "requiresApiKey": false,
+    "requiresRegistration": false,
+    "corsNote": "Direct HTTPS river monitoring snapshots on cam.river.go.jp/cam/now/*.jpg.",
+    "verificationMethod": "Live HTTPS & browser <img> verification on cam.river.go.jp (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "kyoto-tourism-jp",
@@ -318,7 +600,7 @@
     "requiresRegistration": false,
     "corsNote": "Embedded via privacy-enhanced official youtube-nocookie.com iframe.",
     "verificationMethod": "Live YouTube oEmbed API check confirming embeddability (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "osaka-rivers-jp",
@@ -337,8 +619,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS river monitoring snapshots on www-cont1.goku.ne.jp.",
-    "verificationMethod": "Live portal verification on www.osaka-kasen-portal.net (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live portal & browser <img> verification on www.osaka-kasen-portal.net (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "hyogo-rivers-jp",
@@ -357,8 +639,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS dam & river snapshots on camera.hyogo.kasenkanshi.info.",
-    "verificationMethod": "Catalog & HTTPS endpoint verification (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live HTTPS & browser <img> verification on camera.hyogo.kasenkanshi.info (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "doh-th",
@@ -376,9 +658,9 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Public HTTPS HLS (.m3u8) streams on streaming1/2.highwaytraffic.go.th.",
-    "verificationMethod": "Verified via Live Environment Streams public-sector catalog (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Public HTTPS HLS (.m3u8) streams on streaming1/2.highwaytraffic.go.th (subject to regional upstream reachability).",
+    "verificationMethod": "Browser hls.js & HTTP manifest/CORS probe against highwaytraffic.go.th (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "dishub-id",
@@ -396,9 +678,9 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "HTTPS HLS municipal streams across Yogyakarta, Banjarmasin, Batu, Sukoharjo, Mojokerto, and partner cities.",
-    "verificationMethod": "Verified HTTPS origins via Live Environment Streams (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "HTTPS HLS municipal streams across Yogyakarta, Denpasar, Bandung, Magelang, Kebumen, and partner cities.",
+    "verificationMethod": "Browser hls.js & HTTP manifest/CORS probe across Dishub hosts (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "dishub-cirebon-id",
@@ -418,7 +700,7 @@
     "requiresRegistration": false,
     "corsNote": "Upstream stream uses plain http://cctv.cirebonkota.go.id; linked externally instead of proxying over HTTPS.",
     "verificationMethod": "Protocol audit confirming plain HTTP upstream (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "nsw-traffic-au",
@@ -436,9 +718,9 @@
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS images on webcams.transport.nsw.gov.au.",
-    "verificationMethod": "Live Traffic NSW open data verification (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "Direct HTTPS images on webcams.transport.nsw.gov.au (verified via real browser <img> decode).",
+    "verificationMethod": "Real Chromium <img> naturalWidth decode check on webcams.transport.nsw.gov.au (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "qld-traffic-au",
@@ -457,8 +739,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on cameras.qldtraffic.qld.gov.au.",
-    "verificationMethod": "Queensland Open Data webcam verification (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Queensland Open Data browser <img> verification (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "nzta-nz",
@@ -477,8 +759,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on www.trafficnz.info/camera/{id}.jpg.",
-    "verificationMethod": "Live XML check against trafficnz.info/service/traffic/rest/4/cameras/all (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live XML & browser <img> verification against www.trafficnz.info (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "ingv-it",
@@ -498,7 +780,7 @@
     "requiresRegistration": false,
     "corsNote": "INGV explicitly disables external auto-refresh and restricts redistribution; linked directly to official INGV pages.",
     "verificationMethod": "Live verification & terms audit on www.ct.ingv.it (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "sanparks-za",
@@ -518,7 +800,7 @@
     "requiresRegistration": false,
     "corsNote": "No explicit open hotlinking licence published; WorldCam links respectfully to official SANParks camera pages.",
     "verificationMethod": "Live portal verification on www.sanparks.org/travel/webcams/overview (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "caltrans-hls",
@@ -538,8 +820,8 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Public HTTPS HLS (.m3u8) streams on wzmedia.dot.ca.gov + snapshots on cwwp2.dot.ca.gov.",
-    "verificationMethod": "Live HLS manifest check against wzmedia.dot.ca.gov (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Live HLS manifest/segment & browser hls.js check against wzmedia.dot.ca.gov (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "us-dot-hls",
@@ -558,28 +840,28 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS HLS (.m3u8) streams from official state DOT media servers.",
-    "verificationMethod": "Verified HTTPS state DOT origins via Live Environment Streams (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Browser hls.js & HTTP manifest/CORS verification across state DOT origins (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "nycdot-us",
-    "name": "New York City DOT Traffic Management Cameras",
+    "name": "New York City DOT Traffic Management Center (Official Portal)",
     "operator": "New York City Department of Transportation (NYC DOT)",
     "country": "United States",
     "countryCode": "US",
     "website": "https://webcams.nyctmc.org/",
-    "termsUrl": "https://www.nyc.gov/home/terms-of-use.page",
-    "license": "NYC Open Data / Public Traffic Management Service",
+    "termsUrl": "https://www.nyc.gov/html/dot/html/about/datafeeds.shtml",
+    "license": "NYC DOT TMC Terms (API data-sharing agreement required; official portal link only)",
     "attribution": "New York City Department of Transportation (NYC DOT)",
-    "embedPermitted": true,
+    "embedPermitted": false,
     "playbackTypes": [
-      "image"
+      "external"
     ],
     "requiresApiKey": false,
     "requiresRegistration": false,
-    "corsNote": "Direct HTTPS snapshots on webcams.nyctmc.org/api/cameras/{uuid}/image.",
-    "verificationMethod": "Catalog & HTTPS endpoint verification (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "corsNote": "NYC DOT datafeeds.shtml specifies developers must sign a data-sharing agreement for camera feeds; WorldCam links respectfully to webcams.nyctmc.org without hotlinking.",
+    "verificationMethod": "NYC DOT datafeeds.shtml policy audit (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   },
   {
     "id": "wsdot-odot-us",
@@ -598,7 +880,7 @@
     "requiresApiKey": false,
     "requiresRegistration": false,
     "corsNote": "Direct HTTPS snapshots on images.wsdot.wa.gov and tripcheck.com.",
-    "verificationMethod": "Catalog & HTTPS endpoint verification (2026-12-04)",
-    "lastVerifiedAt": "2026-12-04T10:00:00Z"
+    "verificationMethod": "Browser <img> & HTTPS endpoint verification on images.wsdot.wa.gov & tripcheck.com (2026-12-04)",
+    "lastVerifiedAt": "2026-12-04T12:00:00Z"
   }
 ]
