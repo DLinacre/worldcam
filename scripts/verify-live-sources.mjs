@@ -332,6 +332,11 @@ async function main() {
     console.log(`[verify] Target mode: testing ${targets.length} cameras (concurrency=${CONCURRENCY})...`);
   }
 
+  if (targets.length === 0) {
+    console.log('[verify] 0 target cameras require verification; skipping Chromium launch.');
+    return;
+  }
+
   // Interleave cameras round-robin across hostnames so global workers never convoy behind one host's 10-slot cap
   const bucketsByHost = new Map();
   for (const cam of targets) {
