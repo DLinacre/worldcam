@@ -55,7 +55,7 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
 
     const searchInput = page.getByLabel('Global camera and location search');
     await searchInput.fill('Wakefield Cathedral');
-    await main.getByRole('heading', { name: 'Global Camera Directory' }).click();
+    await searchInput.press('Escape');
     await expect(main.getByText(/Wakefield Cathedral/i).first()).toBeVisible();
 
     await main.getByRole('button', { name: /Open Feed/i }).first().click();
@@ -69,7 +69,7 @@ test.describe('WorldCam 2.1 Production E2E Suite — Barnsley, Yorkshire, UK & G
     await worldBtn.click();
 
     await searchInput.fill('Yavapai Point');
-    await main.getByRole('heading', { name: 'Global Camera Directory' }).click();
+    await searchInput.press('Escape');
     await expect(main.getByText(/Yavapai Point/i).first()).toBeVisible();
 
     // 7. Switch to Multi-Camera Live Wall
