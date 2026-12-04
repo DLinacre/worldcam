@@ -95,10 +95,14 @@ function startHarnessServer() {
   const hlsJs = fs.readFileSync(HLS_BUNDLE_PATH, 'utf8');
   const html = `<!doctype html>
 <html>
-<head><meta charset="utf-8"><title>WorldCam 2.2 Browser Verifier Harness</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WorldCam 2.2 Browser Verifier Harness</title>
+</head>
 <body>
 <div id="yt-root"></div>
-<script src="/hls.min.js"></script>
+<script src="/__verify__/hls.min.js"></script>
 <script>
 window.__ytReadyPromise = null;
 window.ensureYouTubeApi = function() {
@@ -158,13 +162,21 @@ window.verifyYouTubeInBrowser = async function(videoId, previewUrl) {
     let tStart = null;
     let pollTimer = null;
 
+    const cleanup = () => {
+      try { if (player && typeof player.destroy === 'function') player.destroy(); } catch {}
+      try { slot.remove(); } catch {}
+    };
+
     const finish = (payload) => {
       if (done) return;
       done = true;
       clearTimeout(hardTimeout);
       if (pollTimer) clearInterval(pollTimer);
-      try { if (player && typeof player.destroy === 'function') player.destroy(); } catch {}
-      try { slot.remove(); } catch {}
+      if (payload && payload.playbackProgressed) {
+        cleanup();
+      } else {
+        setTimeout(cleanup, 600);
+      }
       resolve(payload);
     };
 
@@ -184,16 +196,17 @@ window.verifyYouTubeInBrowser = async function(videoId, previewUrl) {
     try {
       player = new YT.Player(slotId, {
         videoId,
-        host: 'https://www.youtube.com',
-        width: 480,
-        height: 270,
+        host: 'https://www.youtube-nocookie.com',
+        width: 640,
+        height: 360,
         playerVars: {
           autoplay: 1,
           mute: 1,
           playsinline: 1,
-          controls: 0,
+          controls: 1,
           rel: 0,
           origin: window.location.origin,
+          widget_referrer: window.location.href,
         },
         events: {
           onReady: (evt) => {
@@ -263,13 +276,16 @@ window.verifyYouTubeInBrowser = async function(videoId, previewUrl) {
           },
           onError: (evt) => {
             const code = Number(evt && evt.data);
-            finish({
-              iframeLoaded: true,
-              playerLoaded,
-              playbackProgressed: false,
-              errorCode: code,
-              error: 'YouTube IFrame Player error ' + code,
-            });
+            // Delay slot destruction briefly so Playwright can inspect iframe DOM message
+            setTimeout(() => {
+              finish({
+                iframeLoaded: true,
+                playerLoaded,
+                playbackProgressed: false,
+                errorCode: code,
+                error: 'YouTube IFrame Player error ' + code,
+              });
+            }, 350);
           },
         },
       });
@@ -490,14 +506,14 @@ window.verifyCameraInBrowser = async function(cam) {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const parsed = new URL(req.url || '/', 'http://localhost');
-      if (parsed.pathname === '/hls.min.js') {
+      if (parsed.pathname === '/__verify__/hls.min.js' || parsed.pathname === '/hls.min.js') {
         res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
         res.end(hlsJs);
-      } else if (parsed.pathname === '/embed-host.html') {
+      } else if (parsed.pathname === '/__verify__/embed-host.html' || parsed.pathname === '/embed-host.html') {
         const src = parsed.searchParams.get('src') || 'about:blank';
         const safeSrc = src.replace(/"/g, '&quot;');
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(`<!doctype html><html><body style="margin:0;background:#000"><iframe id="target-embed" src="${safeSrc}" width="640" height="360" allow="autoplay; fullscreen; encrypted-media" style="border:0"></iframe></body></html>`);
+        res.end(`<!doctype html><html><head><meta name="referrer" content="strict-origin-when-cross-origin"></head><body style="margin:0;background:#000"><iframe id="target-embed" src="${safeSrc}" width="640" height="360" allow="autoplay; fullscreen; encrypted-media" style="border:0"></iframe></body></html>`);
       } else {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(html);
@@ -507,9 +523,11 @@ window.verifyCameraInBrowser = async function(cam) {
       const addr = server.address();
       resolve({
         server,
+        html,
+        hlsJs,
         port: addr.port,
-        url: `http://localhost:${addr.port}/harness.html`,
-        origin: `http://localhost:${addr.port}`,
+        url: 'https://worldcam-omega.vercel.app/__verify__/harness.html',
+        origin: 'https://worldcam-omega.vercel.app',
       });
     });
   });
@@ -786,7 +804,7 @@ async function verifyGenericEmbedInPlaywright(context, harnessOrigin, cam) {
   });
 
   try {
-    const hostUrl = `${harnessOrigin}/embed-host.html?src=${encodeURIComponent(cam.playbackUrl)}`;
+    const hostUrl = `${harnessOrigin}/__verify__/embed-host.html?src=${encodeURIComponent(cam.playbackUrl)}`;
     await embedPage.goto(hostUrl, { waitUntil: 'domcontentloaded', timeout: 12000 });
 
     // Allow embedded player scripts to initialize and start HLS / MSE / WebRTC playback
@@ -1024,7 +1042,8 @@ async function main() {
   }
   targets = interleaved;
 
-  const { server, url: harnessUrl, origin: harnessOrigin } = await startHarnessServer();
+  const { server, html: harnessHtml, hlsJs: harnessHlsJs, url: harnessUrl, origin: harnessOrigin } =
+    await startHarnessServer();
   const browser = await chromium.launch({
     headless: true,
     args: ['--autoplay-policy=no-user-gesture-required', '--disable-dev-shm-usage'],
@@ -1036,6 +1055,32 @@ async function main() {
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
     ignoreHTTPSErrors: false,
   });
+
+  await context.route(`${harnessOrigin}/__verify__/**`, async (route) => {
+    const parsed = new URL(route.request().url());
+    if (parsed.pathname === '/__verify__/hls.min.js') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/javascript; charset=utf-8',
+        body: harnessHlsJs,
+      });
+    } else if (parsed.pathname === '/__verify__/embed-host.html') {
+      const src = parsed.searchParams.get('src') || 'about:blank';
+      const safeSrc = src.replace(/"/g, '&quot;');
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/html; charset=utf-8',
+        body: `<!doctype html><html><head><meta name="referrer" content="strict-origin-when-cross-origin"></head><body style="margin:0;background:#000"><iframe id="target-embed" src="${safeSrc}" width="640" height="360" allow="autoplay; fullscreen; encrypted-media" style="border:0"></iframe></body></html>`,
+      });
+    } else {
+      await route.fulfill({
+        status: 200,
+        contentType: 'text/html; charset=utf-8',
+        body: harnessHtml,
+      });
+    }
+  });
+
   const pages = [];
   for (let i = 0; i < pageCount; i++) {
     const p = await context.newPage();
@@ -1143,10 +1188,30 @@ async function main() {
                   nextCheckAfter: nextCheckIso,
                 };
               } else {
-                const ytRes = await page.evaluate(
+                const ytResPromise = page.evaluate(
                   ({ vid, prevUrl }) => window.verifyYouTubeInBrowser(vid, prevUrl),
                   { vid: ytVideoId, prevUrl: cam.previewUrl || null }
                 );
+                const ytRes = await ytResPromise;
+
+                let ytFrameDetail = '';
+                if (!ytRes.playbackProgressed) {
+                  for (const frame of page.frames()) {
+                    const fu = frame.url();
+                    if (fu.includes(ytVideoId)) {
+                      try {
+                        ytFrameDetail = await frame.evaluate(() => {
+                          const errEl =
+                            document.querySelector('.ytp-error-content-wrap-reason') ||
+                            document.querySelector('.ytp-error-content-wrap-subreason') ||
+                            document.querySelector('.ytp-error');
+                          return (errEl?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+                        });
+                      } catch {}
+                      if (ytFrameDetail) break;
+                    }
+                  }
+                }
 
                 if (ytRes.playbackProgressed && (meta.isLiveBroadcast === true || ytRes.ytIsLive === true)) {
                   outcome = {
@@ -1172,15 +1237,21 @@ async function main() {
                     nextCheckAfter: nextCheckIso,
                   };
                 } else if (ytRes.errorCode === 101 || ytRes.errorCode === 150 || ytRes.errorCode === 153) {
+                  const isBotGate =
+                    meta.botChallenged === true ||
+                    /not a bot|sign in to confirm/i.test(ytFrameDetail);
+                  const detailSuffix = ytFrameDetail ? `: ${ytFrameDetail}` : '';
                   outcome = {
                     status: 'external_only',
                     browserVerified: false,
                     verificationMethod: 'youtube_iframe_api',
-                    verificationLevel: 'metadata_verified',
+                    verificationLevel: isBotGate ? 'embed_permitted' : 'metadata_verified',
                     sourceFingerprint: fingerprint,
                     lastVerifiedAt: nowIso,
                     lastSuccessAt: prevRec?.lastSuccessAt ?? null,
-                    verificationError: `YouTube IFrame API disabled third-party embed (error ${ytRes.errorCode})`,
+                    verificationError: isBotGate
+                      ? `YouTube datacenter anti-bot challenge prevented headless playback (error ${ytRes.errorCode}${detailSuffix})`
+                      : `YouTube IFrame API disabled third-party embed (error ${ytRes.errorCode}${detailSuffix})`,
                     nextCheckAfter: nextCheckIso,
                   };
                 } else if (ytRes.errorCode === 2 || ytRes.errorCode === 5 || ytRes.errorCode === 100 || ytRes.errorCode === 0) {
