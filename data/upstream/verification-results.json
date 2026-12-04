@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:37:34.763Z",
+  "updatedAt": "2026-12-04T14:33:45.876Z",
   "results": {
     "cl-eso-elt-west": {
       "status": "unavailable",
@@ -65200,6 +65200,943 @@
       "lastVerifiedAt": "2026-12-04T12:37:34.763Z",
       "lastSuccessAt": "2026-12-04T12:37:34.763Z",
       "nextCheckAfter": "2026-12-05T12:37:34.763Z"
+    },
+    "gb-yorkshire-wakefield-cathedral": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-robin-hoods-bay": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-3382": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156166681": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-bexhill-promenade": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-bradford-city": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12924": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-12": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-kwvr-oakworth": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284907": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-leeds-parkinson-1": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-pitlochry": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-york-roc": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284908": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-54": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284909": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-13": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-86": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-leeds-parkinson-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-thirsk-market": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_hls",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-york-sidings": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-58": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284917": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-126": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284918": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-56": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-horton-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284924": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-horton-1": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-49": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12921": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2962": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ne-northumberland-embleton": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ni-rniyc-belfast-lough": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ne-newcastle-central": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12923": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284925": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-57": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ni-bangor-live": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_embed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nw-windermere-low-wood": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284928": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284929": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12917": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284931": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-3880": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nw-crewe-station": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-108": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wm-svr-bewdley-south": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284940": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-115": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284947": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-4851": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wm-svr-bridgnorth": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wm-svr-highley": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-durham-51": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12925": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284949": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-london-abbey-road": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284950": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-banbury": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284951": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-southampton-port": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284952": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-116": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12916": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-solent-calshot": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-oxford-broad-street": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284953": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-32": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-4851-cam-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284954": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-iow-cowes": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-iow-ryde": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284955": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12919": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284956": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284957": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2141": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-2142": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-dover-strait": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-10888-cam-1": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-lyme-regis": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-trafficwales-n14156284958": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-west-bay": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-weymouth-harbour": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-dorset-weymouth-bay": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-devon-dartmouth": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-devon-dawlish": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-cornwall-st-ives": {
+      "status": "unavailable",
+      "browserVerified": false,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": null,
+      "verificationError": "YouTube oEmbed HTTP 401",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-somerset-blue-anchor": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-cornwall-port-isaac": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-sw-cornwall-polzeath": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-10888-cam-2": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-5887": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-skomer-puffins": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-tenby-harbour": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12918": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-porthcawl-rnli": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-nycc-12920": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "browser_img",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-fort-william": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-greenock-clyde": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-stornoway-braighe": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-se-bluebell-sheffield-park": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-linlithgow-canal": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-eyorks-bridlington-bay": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-yorkshire-wakefield-nestbox": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-loch-ness": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-scotland-rspb-loch-leven": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-aberaeron-harbour": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-ffestiniog-porthmadog": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-em-rutland-manton-closeup": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-wales-aberystwyth-vor": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-ee-nene-valley-wansford": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-em-rutland-manton-wide": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-syorks-peak-barnowl": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-syorks-peak-multiview": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
+    },
+    "gb-em-peak-meadowview": {
+      "status": "verified",
+      "browserVerified": true,
+      "verificationMethod": "youtube_oembed",
+      "lastVerifiedAt": "2026-12-04T14:33:45.876Z",
+      "lastSuccessAt": "2026-12-04T14:33:45.876Z",
+      "nextCheckAfter": "2026-12-05T14:33:45.876Z"
     }
   }
 }
