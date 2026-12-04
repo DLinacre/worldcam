@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "2.0.0",
+  "pinnedAt": "2026-12-04T12:00:00Z",
+  "archives": [
+    {
+      "id": "live-environment-streams",
+      "repo": "william-ricchiuti/Live-Environment-Streams",
+      "commitSha": "b08c64a2c20e1745249e0912d9de13b77c68787f",
+      "tarballUrl": "https://codeload.github.com/william-ricchiuti/Live-Environment-Streams/tar.gz/b08c64a2c20e1745249e0912d9de13b77c68787f",
+      "sha256": "86b22a09c05016fdb7e7daf5639366735198839913378ff6db88fd13ebb61d66",
+      "license": "CC BY 4.0",
+      "files": [
+        "streams.geojson"
+      ]
+    },
+    {
+      "id": "open-webcam-atlas",
+      "repo": "jaydenbarnescs-tech/open-webcam-atlas",
+      "commitSha": "a4d579a293b074ee69da6eab6220036d126a84f8",
+      "tarballUrl": "https://codeload.github.com/jaydenbarnescs-tech/open-webcam-atlas/tar.gz/a4d579a293b074ee69da6eab6220036d126a84f8",
+      "sha256": "6176d4c1c4008dcdb600b7b6a230e3a8dd92df0c25ee620a82eab7bdf75a7373",
+      "license": "Open Government Agency Subset (Individually Audited)",
+      "files": [
+        "data/cameras.json"
+      ]
+    },
+    {
+      "id": "gods-eye-view",
+      "repo": "bilawalsidhu/gods-eye-view",
+      "commitSha": "f160718889d425112ba25250539384a779de8895",
+      "tarballUrl": "https://codeload.github.com/bilawalsidhu/gods-eye-view/tar.gz/f160718889d425112ba25250539384a779de8895",
+      "sha256": "965dab39f783f4a10e386761c80768c3ef73cf15bb515dd8af3732a44c5ba64c",
+      "license": "MIT",
+      "files": [
+        "config/cctv_sources.tallinn.json",
+        "config/cctv_sources.world-image-cameras.json"
+      ]
+    }
+  ]
+}

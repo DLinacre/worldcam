@@ -1,0 +1,20 @@
+{
+  "source": "Open Data Hub South Tyrol WebcamInfo API (https://tourism.api.opendatahub.com/v1/WebcamInfo?source=a22, License=CC0, ClosedData=false)",
+  "retrievedAt": "2026-12-04T12:00:00Z",
+  "license": "Creative Commons CC0 1.0 Public Domain Dedication",
+  "cameras": [
+    { "id": "it-a22-km1-brennero", "name": "A22 Brenner Pass — Brennero Border (km 1, 1,372 m)", "city": "Brennero", "region": "South Tyrol", "latitude": 46.99682, "longitude": 11.50218, "category": "mountain", "streamUrl": "https://www.autobrennero.it/WebCamImg/km1.jpg", "featured": true },
+    { "id": "it-a22-km68-chiusa", "name": "A22 Val d'Isarco — Chiusa / Klausen Dolomites Gateway (km 68)", "city": "Chiusa", "region": "South Tyrol", "latitude": 46.60986, "longitude": 11.54714, "category": "mountain", "streamUrl": "https://www.autobrennero.it/WebCamImg/km68.jpg" },
+    { "id": "it-a22-km77-bolzano-nord", "name": "A22 Bolzano Nord — Bozen Valley Approach (km 77)", "city": "Bolzano", "region": "South Tyrol", "latitude": 46.53007, "longitude": 11.49811, "category": "mountain", "streamUrl": "https://www.autobrennero.it/WebCamImg/km77.jpg" },
+    { "id": "it-a22-km100-egna", "name": "A22 Egna / Ora — Adige Valley South Tyrol (km 100)", "city": "Egna", "region": "South Tyrol", "latitude": 46.34224, "longitude": 11.27209, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km100.jpg" },
+    { "id": "it-a22-km129-san-michele", "name": "A22 San Michele all'Adige — Mezzocorona (km 129)", "city": "San Michele all'Adige", "region": "Trentino", "latitude": 46.19168, "longitude": 11.12158, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km129.jpg" },
+    { "id": "it-a22-km138-trento-nord", "name": "A22 Trento Nord — Alpine Corridor (km 138)", "city": "Trento", "region": "Trentino", "latitude": 46.11284, "longitude": 11.09675, "category": "city", "streamUrl": "https://www.autobrennero.it/WebCamImg/km138.jpg" },
+    { "id": "it-a22-km159-rovereto-nord", "name": "A22 Rovereto Nord — Vallagarina Valley (km 159)", "city": "Rovereto", "region": "Trentino", "latitude": 45.92751, "longitude": 11.02674, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km159.jpg" },
+    { "id": "it-a22-km205-affi", "name": "A22 Affi / Lago di Garda Sud Approach (km 205)", "city": "Affi", "region": "Veneto", "latitude": 45.55689, "longitude": 10.78521, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km205.jpg" },
+    { "id": "it-a22-km228-verona-nord", "name": "A22 Verona Nord — A4 Serenissima Interchange (km 228)", "city": "Verona", "region": "Veneto", "latitude": 45.42453, "longitude": 10.90963, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km228.jpg" },
+    { "id": "it-a22-km240-nogarole", "name": "A22 Nogarole Rocca — Verona Plains (km 240)", "city": "Nogarole Rocca", "region": "Veneto", "latitude": 45.32041, "longitude": 10.88089, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km240.jpg" },
+    { "id": "it-a22-km272-pegognaga", "name": "A22 Pegognaga — Po River Basin Mantova (km 272)", "city": "Mantova", "region": "Lombardy", "latitude": 45.03981, "longitude": 10.84927, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km272.jpg" },
+    { "id": "it-a22-km285-reggiolo", "name": "A22 Reggiolo / Rolo — Emilia Plains (km 285)", "city": "Reggiolo", "region": "Emilia-Romagna", "latitude": 44.92288, "longitude": 10.85512, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km285.jpg" },
+    { "id": "it-a22-km313-modena-a1", "name": "A22 Campogalliano / Modena — Raccordo A1 Autostrada del Sole (km 313)", "city": "Modena", "region": "Emilia-Romagna", "latitude": 44.67273, "longitude": 10.84543, "category": "traffic", "streamUrl": "https://www.autobrennero.it/WebCamImg/km313.jpg" }
+  ]
+}

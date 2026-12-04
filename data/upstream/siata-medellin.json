@@ -1,0 +1,88 @@
+{
+  "source": "SIATA Medellín & Valle de Aburrá Open Environmental Monitoring (https://siata.gov.co/ultimasFotosCamaras/)",
+  "retrievedAt": "2026-12-04T12:00:00Z",
+  "license": "Colombian Public Open Data (Ley 1712 de 2014 — SIATA Valle de Aburrá)",
+  "cameras": [
+    {
+      "id": "co-siata-torre-suroriental",
+      "name": "Medellín — Torre SIATA Panorama Suroriental (Andes Valley)",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2593,
+      "longitude": -75.5886,
+      "category": "city",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_dep_torreSIATASuroriental.jpg",
+      "featured": true
+    },
+    {
+      "id": "co-siata-torre-nororiental",
+      "name": "Medellín — Torre SIATA Panorama Nororiental",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2596,
+      "longitude": -75.5882,
+      "category": "city",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_dep_torreSIATANororiental.jpg"
+    },
+    {
+      "id": "co-siata-cerro-el-volador",
+      "name": "Medellín — Cerro El Volador Cloud & Weather Cam",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2694,
+      "longitude": -75.5818,
+      "category": "weather",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_nubes_cerroelvolador_occidente.jpg"
+    },
+    {
+      "id": "co-siata-santa-elena",
+      "name": "Medellín — Santa Elena Eastern Highland Forest Monitoring",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2108,
+      "longitude": -75.5012,
+      "category": "mountain",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_incendios_santaelena.jpg"
+    },
+    {
+      "id": "co-siata-aula-ambiental-rio",
+      "name": "Medellín — Río Medellín / Aula Ambiental River Level",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2452,
+      "longitude": -75.5754,
+      "category": "waterway",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_nivel_aula_ambiental.jpg"
+    },
+    {
+      "id": "co-siata-puente-33-rio",
+      "name": "Medellín — Puente de la 33 Río Aburrá Monitoring",
+      "city": "Medellín",
+      "region": "Antioquia",
+      "latitude": 6.2389,
+      "longitude": -75.5778,
+      "category": "waterway",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_nivel_puente_33.jpg"
+    },
+    {
+      "id": "co-siata-bello-quebrada",
+      "name": "Bello — Northern Valle de Aburrá Cloud & Weather Cam",
+      "city": "Bello",
+      "region": "Antioquia",
+      "latitude": 6.3358,
+      "longitude": -75.5582,
+      "category": "weather",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_incendios_bello.jpg"
+    },
+    {
+      "id": "co-siata-itagui-sur",
+      "name": "Itagüí & Envigado — Southern Aburrá Valley Weather Cam",
+      "city": "Itagüí",
+      "region": "Antioquia",
+      "latitude": 6.1726,
+      "longitude": -75.6096,
+      "category": "weather",
+      "streamUrl": "https://siata.gov.co/ultimasFotosCamaras/ultimacam_incendios_itagui.jpg"
+    }
+  ]
+}

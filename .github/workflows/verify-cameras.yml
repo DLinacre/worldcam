@@ -2,25 +2,75 @@ name: Verify Live Camera Providers
 
 on:
   workflow_dispatch:
+    inputs:
+      commit_results:
+        description: 'Commit empirical browser verification results & rebuilt catalog back to branch'
+        required: false
+        default: true
+        type: boolean
+      sample_per_provider:
+        description: 'Cameras per provider to verify (0 = full catalog)'
+        required: false
+        default: '0'
+        type: string
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: write
 
 jobs:
-  probe-providers:
-    name: Live Upstream HTTP & CORS Probe
+  browser-verify-catalog:
+    name: Real-Browser Upstream Camera Verification
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
-          node-version: '22'
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
           cache: 'npm'
-      - run: npm ci
-      - run: node scripts/verify-live-sources.mjs --json-out provider-verification.json --strict
-      - uses: actions/upload-artifact@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run headless Chromium browser verification
+        run: |
+          SAMPLE_ARG=""
+          if [ -n "${{ inputs.sample_per_provider }}" ] && [ "${{ inputs.sample_per_provider }}" != "0" ]; then
+            SAMPLE_ARG="--sample=${{ inputs.sample_per_provider }}"
+          fi
+          node scripts/verify-live-sources.mjs --write --allow-failures --min-live-ratio=0.50 --concurrency=64 $SAMPLE_ARG --json-out provider-verification.json
+
+      - name: Rebuild catalog with empirical browser verification metadata
+        run: |
+          npm run catalog:build
+          node scripts/build-catalog.mjs --validate-only
+
+      - name: Commit updated verification results on manual dispatch
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_results != 'false' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/upstream/verification-results.json public/data/catalog.json public/data/providers.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): record empirical Chromium browser verification results [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
+      - name: Upload browser verification report artifact
+        uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: weekly-provider-verification
+          name: browser-camera-verification-report
           path: provider-verification.json
+          if-no-files-found: ignore

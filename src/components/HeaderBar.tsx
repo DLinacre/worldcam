@@ -101,12 +101,13 @@ export function HeaderBar({
           <div className="flex items-center gap-2">
             <h1 className="text-base font-bold tracking-tight sm:text-lg">WorldCam</h1>
             <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-300">
-              100% Free
+              Open Data
             </span>
           </div>
           <p className="hidden text-[11px] text-slate-500 dark:text-slate-400 lg:block">
-            {totalPlayable.toLocaleString()} playable feeds ·{' '}
-            {summary.supportedCountriesCount} countries · {summary.verifiedProvidersCount} open sources
+            {totalPlayable.toLocaleString()} playable ({(summary.liveVideoCameras ?? 0).toLocaleString()} live video ·{' '}
+            {(summary.periodicSnapshotCameras ?? 0).toLocaleString()} snapshots) ·{' '}
+            {summary.supportedCountriesCount} countries
           </p>
         </div>
       </div>
@@ -247,6 +248,7 @@ export function HeaderBar({
           <button
             type="button"
             role="tab"
+            aria-label="Live Wall"
             aria-selected={activeView === 'wall'}
             onClick={() => onChangeView('wall')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${

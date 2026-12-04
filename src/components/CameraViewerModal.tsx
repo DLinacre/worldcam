@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -23,7 +24,12 @@ import {
   X,
 } from 'lucide-react';
 import type { CameraProvider, CameraRecord } from '@/lib/types';
-import { CATEGORY_LABELS, countryFlagEmoji, PLAYBACK_LABELS } from '@/lib/catalog';
+import {
+  CATEGORY_LABELS,
+  countryFlagEmoji,
+  getDeliveryBadge,
+  PLAYBACK_LABELS,
+} from '@/lib/catalog';
 import { appendCacheBuster, resolveSingaporeLtaCamera } from '@/lib/dynamic-resolvers';
 
 interface CameraViewerModalProps {
@@ -60,10 +66,14 @@ function CameraViewerInner({
   const playerShellRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const hlsRecoveryAttemptedRef = useRef<boolean>(false);
 
   const [mediaState, setMediaState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [refreshNonce, setRefreshNonce] = useState<number>(0);
+  const [consecutiveErrors, setConsecutiveErrors] = useState<number>(0);
+  const [lastFrameLoadedAt, setLastFrameLoadedAt] = useState<number | null>(null);
+  const [isStaleWarning, setIsStaleWarning] = useState<boolean>(false);
   const [useFallbackImage, setUseFallbackImage] = useState(false);
   const [usingSecondaryUrl, setUsingSecondaryUrl] = useState(false);
   const [resolvedDynamicUrl, setResolvedDynamicUrl] = useState<string | null>(null);
@@ -71,6 +81,13 @@ function CameraViewerInner({
   const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const baseRefreshSec = camera.refreshSeconds ?? 60;
+  const effectiveBackoffSec =
+    consecutiveErrors > 0
+      ? Math.min(900, baseRefreshSec * Math.pow(2, Math.min(consecutiveErrors, 4)))
+      : baseRefreshSec;
+
   const [secondsUntilRefresh, setSecondsUntilRefresh] = useState<number | null>(
     camera.refreshSeconds ?? null
   );
@@ -112,18 +129,21 @@ function CameraViewerInner({
       .then((resolved) => {
         if (!resolved) {
           setMediaState('error');
+          setConsecutiveErrors((c) => c + 1);
           setErrorMessage(
             `Camera #${camera.dynamicKey} is not in the latest LTA Singapore snapshot batch. Try opening the official LTA portal.`
           );
           return;
         }
         setErrorMessage(null);
+        setConsecutiveErrors(0);
         setResolvedDynamicUrl(resolved.imageUrl);
         setResolvedTimestamp(resolved.timestamp);
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
         setMediaState('error');
+        setConsecutiveErrors((c) => c + 1);
         setErrorMessage(
           `Could not reach api.data.gov.sg (${err instanceof Error ? err.message : 'network error'}).`
         );
@@ -132,7 +152,7 @@ function CameraViewerInner({
     return () => controller.abort();
   }, [camera.dynamicKey, camera.dynamicResolver, isOnline, refreshNonce]);
 
-  // HLS playback lifecycle (HLS.js + native Safari fallback)
+  // HLS playback lifecycle (HLS.js with automatic media/network recovery + Safari fallback)
   useEffect(() => {
     if (
       !isOnline ||
@@ -148,6 +168,7 @@ function CameraViewerInner({
     if (!video) return;
 
     const streamUrl = camera.playbackUrl;
+    hlsRecoveryAttemptedRef.current = false;
 
     if (Hls.isSupported()) {
       const hls = new Hls({
@@ -155,6 +176,7 @@ function CameraViewerInner({
         lowLatencyMode: true,
         manifestLoadingTimeOut: 12000,
         levelLoadingTimeOut: 12000,
+        fragLoadingTimeOut: 12000,
       });
       hlsRef.current = hls;
 
@@ -163,24 +185,47 @@ function CameraViewerInner({
 
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         setErrorMessage(null);
+        setConsecutiveErrors(0);
         setMediaState('ready');
         video.play().catch(() => {
-          // Autoplay blocked until user click; controls remain active
+          // Autoplay blocked until user interaction; controls remain active
         });
       });
 
       hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal) {
-          setMediaState('error');
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-            setErrorMessage(
-              'The camera operator stream could not be loaded directly in-browser (upstream camera offline, regional block, or missing CORS header). WorldCam never proxies streams without permission — you can open the official source page directly.'
-            );
-          } else {
-            setErrorMessage(`HLS decoder error (${data.details}).`);
+        if (!data.fatal) return;
+
+        // Attempt a single automatic recovery before degrading or showing error
+        if (!hlsRecoveryAttemptedRef.current) {
+          hlsRecoveryAttemptedRef.current = true;
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hls.recoverMediaError();
+            return;
           }
-          hls.destroy();
-          hlsRef.current = null;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && data.details !== 'manifestLoadError') {
+            hls.startLoad();
+            return;
+          }
+        }
+
+        hls.destroy();
+        hlsRef.current = null;
+
+        // Automatically degrade to snapshot fallback if the agency provides one (e.g. Vegvesen / Caltrans)
+        if (camera.fallbackUrl) {
+          setUseFallbackImage(true);
+          setMediaState('loading');
+          return;
+        }
+
+        setMediaState('error');
+        setConsecutiveErrors((c) => c + 1);
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          setErrorMessage(
+            'The camera operator HLS stream could not be loaded directly in-browser (upstream camera offline, regional block, or missing CORS header). WorldCam never proxies streams without permission — you can retry or open the official source page directly.'
+          );
+        } else {
+          setErrorMessage(`HLS decoder error (${data.details}).`);
         }
       });
 
@@ -192,10 +237,16 @@ function CameraViewerInner({
       video.src = streamUrl;
       const onLoaded = () => {
         setErrorMessage(null);
+        setConsecutiveErrors(0);
         setMediaState('ready');
         video.play().catch(() => {});
       };
       const onErr = () => {
+        if (camera.fallbackUrl) {
+          setUseFallbackImage(true);
+          setMediaState('loading');
+          return;
+        }
         setMediaState('error');
         setErrorMessage(
           'Native HLS playback failed (stream may be temporarily offline or cross-origin restricted).'
@@ -215,35 +266,63 @@ function CameraViewerInner({
         setErrorMessage('HLS video streaming is not supported in this browser.');
       });
     }
-  }, [camera.id, camera.playbackType, camera.playbackUrl, camera.status, isOnline, refreshNonce, useFallbackImage]);
+  }, [
+    camera.id,
+    camera.playbackType,
+    camera.playbackUrl,
+    camera.fallbackUrl,
+    camera.status,
+    isOnline,
+    refreshNonce,
+    useFallbackImage,
+  ]);
 
-  // Auto-refresh timer for still snapshot cameras
+  // Auto-refresh timer for still snapshot cameras with exponential backoff when errors occur
   useEffect(() => {
     const isSnapshotMode =
       camera.playbackType === 'image' || (useFallbackImage && Boolean(camera.fallbackUrl));
-    if (!isOnline || !isSnapshotMode || !camera.refreshSeconds || mediaState !== 'ready') {
+    if (!isOnline || !isSnapshotMode || (!camera.refreshSeconds && !useFallbackImage)) {
       return;
     }
+    if (mediaState === 'loading') return;
 
     const interval = window.setInterval(() => {
       setSecondsUntilRefresh((prev) => {
-        if (prev === null) return camera.refreshSeconds ?? null;
+        const target = effectiveBackoffSec;
+        if (prev === null) return target;
         if (prev <= 1) {
           setRefreshNonce(Date.now());
-          return camera.refreshSeconds ?? null;
+          return target;
         }
         return prev - 1;
       });
+
+      if (lastFrameLoadedAt && Date.now() - lastFrameLoadedAt > baseRefreshSec * 3000) {
+        setIsStaleWarning(true);
+      }
     }, 1000);
 
     return () => window.clearInterval(interval);
-  }, [camera.id, camera.playbackType, camera.refreshSeconds, camera.fallbackUrl, isOnline, mediaState, useFallbackImage]);
+  }, [
+    baseRefreshSec,
+    camera.id,
+    camera.playbackType,
+    camera.refreshSeconds,
+    camera.fallbackUrl,
+    effectiveBackoffSec,
+    isOnline,
+    lastFrameLoadedAt,
+    mediaState,
+    useFallbackImage,
+  ]);
 
   const handleManualRefresh = useCallback(() => {
     setMediaState('loading');
     setErrorMessage(null);
+    setConsecutiveErrors(0);
+    setSecondsUntilRefresh(camera.refreshSeconds ?? 60);
     setRefreshNonce(Date.now());
-  }, []);
+  }, [camera.refreshSeconds]);
 
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
@@ -276,10 +355,11 @@ function CameraViewerInner({
     }
   };
 
-  // Compute active image URL for 'image' or fallback mode
   const computeActiveImageUrl = (): string | null => {
     if (camera.dynamicResolver === 'singapore-lta') {
-      return resolvedDynamicUrl;
+      return resolvedDynamicUrl
+        ? appendCacheBuster(resolvedDynamicUrl, refreshNonce)
+        : null;
     }
     if (useFallbackImage && camera.fallbackUrl) {
       return appendCacheBuster(camera.fallbackUrl, refreshNonce);
@@ -290,9 +370,10 @@ function CameraViewerInner({
   };
 
   const activeImageUrl = computeActiveImageUrl();
+  const deliveryBadge = getDeliveryBadge(camera);
 
   const renderPlayerStage = () => {
-    // 1. Honest Offline Handling — never pretend live feeds work offline
+    // 1. Honest Offline Handling
     if (!isOnline) {
       return (
         <div
@@ -327,7 +408,8 @@ function CameraViewerInner({
           </h3>
           <p className="max-w-lg text-sm text-slate-300">
             {camera.note ||
-              'This public camera is currently reported out of service by its operator. WorldCam displays actual operational status rather than stale or simulated footage.'}
+              camera.verificationError ||
+              'This public camera is currently reported out of service by its operator or failed automated verification. WorldCam displays actual operational status rather than stale or simulated footage.'}
           </p>
           <a
             href={camera.sourceUrl}
@@ -373,7 +455,7 @@ function CameraViewerInner({
       );
     }
 
-    // 4. Error state with graceful fallback option & direct source link
+    // 4. Error state with exponential backoff indicator, manual retry, fallback switch & official link
     if (mediaState === 'error') {
       return (
         <div
@@ -388,6 +470,11 @@ function CameraViewerInner({
             {errorMessage ||
               'The upstream camera server did not respond or rejected cross-origin browser playback.'}
           </p>
+          {consecutiveErrors > 0 && camera.playbackType === 'image' && secondsUntilRefresh !== null && (
+            <p className="text-[11px] text-amber-300/90">
+              Auto-retrying with backoff in {secondsUntilRefresh}s (attempt #{consecutiveErrors + 1})
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
@@ -395,7 +482,7 @@ function CameraViewerInner({
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-700"
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              Retry Stream
+              Retry Now
             </button>
             {camera.fallbackUrl && !useFallbackImage && (
               <button
@@ -425,14 +512,14 @@ function CameraViewerInner({
       );
     }
 
-    // 5. Official Third-Party Embed (e.g. Kyoto City Tourism YouTube No-Cookie)
+    // 5. Official Public Live Embed (YouTube oEmbed-verified)
     if (camera.playbackType === 'embed' && !useFallbackImage && camera.playbackUrl) {
       return (
         <iframe
           key={`${camera.id}-${refreshNonce}`}
           src={camera.playbackUrl}
           title={camera.name}
-          className="h-full min-h-[300px] w-full border-0"
+          className="h-full min-h-[320px] w-full border-0 sm:min-h-[440px]"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -451,7 +538,7 @@ function CameraViewerInner({
           muted
           playsInline
           autoPlay
-          poster={camera.fallbackUrl || undefined}
+          poster={camera.fallbackUrl || camera.previewUrl || undefined}
           onLoadedMetadata={(e) => {
             const v = e.currentTarget;
             if (v.videoWidth && v.videoHeight) {
@@ -464,13 +551,13 @@ function CameraViewerInner({
       );
     }
 
-    // 7. Authorised MP4 Live Loop (e.g. TfL JamCams, Hessen Mobil)
+    // 7. Authorised MP4 Live Loop (TfL JamCams, Hessen Mobil)
     if (camera.playbackType === 'mp4' && !useFallbackImage && camera.playbackUrl) {
       return (
         <video
           key={`${camera.id}-${refreshNonce}`}
           src={appendCacheBuster(camera.playbackUrl, refreshNonce)}
-          poster={camera.fallbackUrl || undefined}
+          poster={camera.fallbackUrl || camera.previewUrl || undefined}
           controls
           loop
           muted
@@ -481,6 +568,7 @@ function CameraViewerInner({
             if (v.videoWidth && v.videoHeight) {
               setDimensions({ w: v.videoWidth, h: v.videoHeight });
             }
+            setConsecutiveErrors(0);
             setMediaState('ready');
           }}
           onError={() => {
@@ -488,6 +576,7 @@ function CameraViewerInner({
               setUseFallbackImage(true);
               setMediaState('loading');
             } else {
+              setConsecutiveErrors((c) => c + 1);
               setMediaState('error');
               setErrorMessage('Authorised MP4 clip is temporarily unavailable from upstream server.');
             }
@@ -497,7 +586,7 @@ function CameraViewerInner({
       );
     }
 
-    // 8. MJPEG Live Stream or Updating Still Snapshot
+    // 8. MJPEG Live Stream or Periodic Snapshot
     if (!activeImageUrl) {
       return (
         <div className="flex h-full min-h-[280px] items-center justify-center text-sm text-slate-400">
@@ -517,6 +606,10 @@ function CameraViewerInner({
           if (img.naturalWidth && img.naturalHeight) {
             setDimensions({ w: img.naturalWidth, h: img.naturalHeight });
           }
+          setConsecutiveErrors(0);
+          setLastFrameLoadedAt(Date.now());
+          setIsStaleWarning(false);
+          setSecondsUntilRefresh(camera.refreshSeconds ?? 60);
           setMediaState('ready');
         }}
         onError={() => {
@@ -525,6 +618,15 @@ function CameraViewerInner({
             setMediaState('loading');
             return;
           }
+          setConsecutiveErrors((prev) => {
+            const nextErr = prev + 1;
+            const nextWait = Math.min(
+              900,
+              (camera.refreshSeconds ?? 60) * Math.pow(2, Math.min(nextErr, 4))
+            );
+            setSecondsUntilRefresh(nextWait);
+            return nextErr;
+          });
           setMediaState('error');
           setErrorMessage(
             camera.playbackType === 'mjpeg'
@@ -561,12 +663,23 @@ function CameraViewerInner({
             </button>
 
             <div className="min-w-0">
-              <h2
-                id="camera-viewer-title"
-                className="truncate text-sm font-semibold text-white sm:text-base"
-              >
-                {camera.name}
-              </h2>
+              <div className="flex items-center gap-2">
+                <h2
+                  id="camera-viewer-title"
+                  className="truncate text-sm font-semibold text-white sm:text-base"
+                >
+                  {camera.name}
+                </h2>
+                <span
+                  className={`hidden shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wider sm:inline-block ${
+                    deliveryBadge.isLiveVideo
+                      ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                      : 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40'
+                  }`}
+                >
+                  {deliveryBadge.shortLabel}
+                </span>
+              </div>
               <p className="flex items-center gap-1.5 truncate text-xs text-slate-400">
                 <span>{countryFlagEmoji(camera.countryCode)}</span>
                 <span>
@@ -667,6 +780,13 @@ function CameraViewerInner({
 
             {renderPlayerStage()}
 
+            {/* Stale snapshot warning badge */}
+            {isStaleWarning && mediaState === 'ready' && (
+              <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-amber-500/40 bg-amber-950/85 px-2.5 py-1 text-[11px] text-amber-200 backdrop-blur-md">
+                Snapshot cadence delayed upstream — click Refresh to re-probe
+              </div>
+            )}
+
             {/* Floating Stage Controls (Refresh / Video-Still Switch / Fullscreen) */}
             {isOnline && camera.playbackType !== 'external' && camera.status !== 'unavailable' && (
               <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5">
@@ -757,6 +877,13 @@ function CameraViewerInner({
                     : 'Operator Outage'}
                 </span>
 
+                {camera.browserVerified && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-xs font-medium text-teal-300 ring-1 ring-teal-500/30">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Browser Verified
+                  </span>
+                )}
+
                 <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">
                   {PLAYBACK_LABELS[camera.playbackType]}
                 </span>
@@ -783,7 +910,9 @@ function CameraViewerInner({
                   <Clock className="h-3.5 w-3.5 text-slate-500" />
                   Last verified:{' '}
                   <span className="text-slate-200">
-                    {new Date(resolvedTimestamp || camera.verifiedAt).toUTCString()}
+                    {new Date(
+                      resolvedTimestamp || camera.lastVerifiedAt || camera.verifiedAt
+                    ).toUTCString()}
                   </span>
                 </span>
               </div>

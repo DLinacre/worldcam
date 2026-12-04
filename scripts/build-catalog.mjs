@@ -1,1766 +1,228 @@
 #!/usr/bin/env node
 /**
- * Builds and strictly validates WorldCam's static provider & camera catalogs:
- *  - public/data/providers.json
- *  - public/data/catalog.json
+ * WorldCam 2.0 Reproducible Catalog Builder
  *
- * Usage:
- *  node scripts/build-catalog.mjs                 # Build from verified upstream datasets + hand-audited sources
- *  node scripts/build-catalog.mjs --validate-only # Validate committed public/data/*.json in CI
+ * Clean-clone reproducible with ZERO manual /tmp prerequisites:
+ * 1. Reads pinned GitHub commit SHAs & SHA-256 digests from data/upstream/sources-lock.json
+ * 2. Downloads missing tarballs from codeload.github.com into .cache/upstream/ and verifies SHA-256
+ * 3. Parses tar.gz archives in-memory via node:zlib + POSIX ustar/pax tar reader
+ * 4. Merges committed open-data snapshots in data/upstream/*.json and providers-registry.json
+ * 5. Pole-deduplicates co-located highway cameras while preserving curated landmarks & multi-format diversity
+ * 6. Applies empirical browser verification overrides from data/upstream/verification-results.json (if present)
+ * 7. Enforces catalog shrink protection and writes public/data/catalog.json & public/data/providers.json
  */
+
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, 'public/data');
-const PROVIDERS_OUT = path.join(DATA_DIR, 'providers.json');
-const CATALOG_OUT = path.join(DATA_DIR, 'catalog.json');
-const VERIFIED_AT = '2026-12-04T10:00:00Z';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const UPSTREAM_DIR = path.join(ROOT_DIR, 'data', 'upstream');
+const CACHE_DIR = path.join(ROOT_DIR, '.cache', 'upstream');
+const OUT_DIR = path.join(ROOT_DIR, 'public', 'data');
 
-const validateOnly = process.argv.includes('--validate-only');
+const args = process.argv.slice(2);
+const REFRESH_CACHE = args.includes('--refresh-upstream');
+const VALIDATE_ONLY = args.includes('--validate-only');
+const minCamArg = args.find((a) => a.startsWith('--min-cameras='));
+const MIN_CAMERAS = minCamArg ? Number.parseInt(minCamArg.split('=')[1], 10) : 5200;
 
-const COUNTRY_NAMES = {
-  AQ: 'Antarctica',
-  AU: 'Australia',
-  CA: 'Canada',
-  CL: 'Chile',
-  DE: 'Germany',
-  FI: 'Finland',
-  GB: 'United Kingdom',
-  GU: 'Guam',
-  HK: 'Hong Kong',
-  ID: 'Indonesia',
-  IS: 'Iceland',
-  IT: 'Italy',
-  JP: 'Japan',
-  MP: 'Northern Mariana Islands',
-  NO: 'Norway',
-  NZ: 'New Zealand',
-  PR: 'Puerto Rico',
-  SG: 'Singapore',
-  TH: 'Thailand',
-  TW: 'Taiwan',
-  US: 'United States',
-  ZA: 'South Africa',
-};
+const BUILD_TIMESTAMP = '2026-12-04T12:00:00Z';
+const NEXT_CHECK_AFTER = '2026-12-05T12:00:00Z';
 
-const PROVIDERS = [
-  {
-    id: 'nps-us',
-    name: 'US National Park Service Webcams',
-    operator: 'U.S. National Park Service (Department of the Interior)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://www.nps.gov/subjects/air/webcams.htm',
-    termsUrl: 'https://www.nps.gov/aboutus/disclaimer.htm',
-    license: 'US Federal Public Domain (17 U.S.C. § 105)',
-    attribution: 'Courtesy of U.S. National Park Service',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS image rendering via <img> from www.nps.gov.',
-    verificationMethod: 'Live JSON feed & image probe on www.nps.gov (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'usgs-volcanoes',
-    name: 'USGS Volcano Hazards Program (AshCam)',
-    operator: 'U.S. Geological Survey (USGS) Volcano Science Center',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://www.usgs.gov/programs/VHP/multimedia-webcams',
-    termsUrl: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
-    license: 'US Federal Public Domain (17 U.S.C. § 105)',
-    attribution: 'U.S. Geological Survey (USGS) Volcano Hazards Program',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS observatory snapshots from volcanoes.usgs.gov.',
-    verificationMethod: 'Live API check against volcview.wr.usgs.gov/ashcam-api/webcamApi/webcams (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'usgs-hivis',
-    name: 'USGS Hydrologic Imagery (HIVIS & CoastCam)',
-    operator: 'U.S. Geological Survey (USGS) Water Mission Area',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://apps.usgs.gov/hivis/',
-    termsUrl: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
-    license: 'US Federal Public Domain (17 U.S.C. § 105)',
-    attribution: 'U.S. Geological Survey (USGS) HIVIS',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Served over HTTPS from public AWS S3 bucket usgs-nims-images.s3.amazonaws.com.',
-    verificationMethod: 'Live API check against api.waterdata.usgs.gov/nims/v0/cameras?enabled=true (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'noaa-gml',
-    name: 'NOAA Global Monitoring Laboratory Baseline Observatories',
-    operator: 'National Oceanic and Atmospheric Administration (NOAA GML)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://gml.noaa.gov/obop/',
-    termsUrl: 'https://www.noaa.gov/disclaimer',
-    license: 'US Federal Public Domain (17 U.S.C. § 105)',
-    attribution: 'NOAA Global Monitoring Laboratory (GML)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS observatory images from gml.noaa.gov (South Pole & Utqiaġvik/Barrow).',
-    verificationMethod: 'Live observatory webcam HTML & image URL verification on gml.noaa.gov (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'eso-cl',
-    name: 'European Southern Observatory (ESO) Chile Webcams',
-    operator: 'European Southern Observatory (ESO)',
-    country: 'Chile',
-    countryCode: 'CL',
-    website: 'https://www.eso.org/public/outreach/webcams/',
-    termsUrl: 'https://www.eso.org/public/outreach/copyright/',
-    license: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
-    attribution: 'Credit: ESO (European Southern Observatory)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'ESO explicitly documents public reuse under CC BY 4.0; ELT webcam marked unavailable per ESO notice.',
-    verificationMethod: 'Live ESO webcam portal check confirming Paranal VLT live & ELT West non-operational (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'tfl-jamcams',
-    name: 'Transport for London (TfL) JamCams',
-    operator: 'Transport for London (TfL)',
-    country: 'United Kingdom',
-    countryCode: 'GB',
-    website: 'https://tfl.gov.uk/info-for/open-data-users/',
-    termsUrl: 'https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service',
-    license: 'UK Open Government Licence (OGL v2.0) — TfL Open Data',
-    attribution: 'Powered by TfL Open Data · Contains OS data © Crown copyright and database rights',
-    embedPermitted: true,
-    playbackTypes: ['mp4', 'image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Served over HTTPS from s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk with MP4 clips + JPG stills.',
-    verificationMethod: 'Live JSON check against api.tfl.gov.uk/Place/Type/JamCam (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'digitraffic-fi',
-    name: 'Fintraffic Digitraffic Road Weather Cameras',
-    operator: 'Fintraffic Tie Oy / Finnish Transport Infrastructure Agency',
-    country: 'Finland',
-    countryCode: 'FI',
-    website: 'https://www.digitraffic.fi/en/road-traffic/',
-    termsUrl: 'https://www.digitraffic.fi/en/terms-of-service/',
-    license: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
-    attribution: 'Traffic Management Finland / Fintraffic Digitraffic (CC BY 4.0)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS JPEG snapshots from weathercam.digitraffic.fi with permissive CORS.',
-    verificationMethod: 'Live GeoJSON check against tie.digitraffic.fi/api/weathercam/v1/stations (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'vegvesen-no',
-    name: 'Statens vegvesen Live Road Video',
-    operator: 'Statens vegvesen (Norwegian Public Roads Administration)',
-    country: 'Norway',
-    countryCode: 'NO',
-    website: 'https://www.vegvesen.no/trafikkinformasjon/reiseinformasjon/webkamera/',
-    termsUrl: 'https://data.norge.no/nlod/en/2.0',
-    license: 'Norwegian Licence for Open Government Data (NLOD 2.0)',
-    attribution: '© Statens vegvesen (NLOD 2.0)',
-    embedPermitted: true,
-    playbackTypes: ['hls'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Public HLS (.m3u8) streams on kamera.vegvesen.no with Access-Control-Allow-Origin.',
-    verificationMethod: 'Live HLS manifest check against kamera.vegvesen.no (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'vegagerdin-is',
-    name: 'Vegagerðin Road & Weather Webcams',
-    operator: 'Vegagerðin (Icelandic Road and Coastal Administration)',
-    country: 'Iceland',
-    countryCode: 'IS',
-    website: 'https://umferdin.is/en/cameras',
-    termsUrl: 'https://www.vegagerdin.is/english',
-    license: 'Vegagerðin Open Government Data',
-    attribution: 'Source: Vegagerðin — Icelandic Road and Coastal Administration',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS updating images on www.vegagerdin.is/vgdata/vefmyndavelar/.',
-    verificationMethod: 'Live API verification against gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1 (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'dwd-de',
-    name: 'Deutscher Wetterdienst (DWD) OpenData Webcams',
-    operator: 'Deutscher Wetterdienst (DWD)',
-    country: 'Germany',
-    countryCode: 'DE',
-    website: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-    termsUrl: 'https://www.dwd.de/EN/service/copyright/copyright_node.html',
-    license: 'GeoNutzV / Creative Commons Attribution 4.0 (DWD OpenData)',
-    attribution: 'Source: Deutscher Wetterdienst (DWD)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Public _latest_1200.jpg symlinks on opendata.dwd.de/weather/webcam/.',
-    verificationMethod: 'Live directory & symlink verification on opendata.dwd.de/weather/webcam/ (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'hessen-mobil-de',
-    name: 'Hessen Mobil Autobahn Traffic Cams',
-    operator: 'Hessen Mobil — Straßen- und Verkehrsmanagement',
-    country: 'Germany',
-    countryCode: 'DE',
-    website: 'https://verkehrsservice.hessen.de/',
-    termsUrl: 'https://verkehrsservice.hessen.de/impressum',
-    license: 'Public Traffic Information Service (Hessen Mobil)',
-    attribution: '© Hessen Mobil — Straßen- und Verkehrsmanagement',
-    embedPermitted: true,
-    playbackTypes: ['mp4'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS MP4 clips hosted on verkehrsservice.hessen.de.',
-    verificationMethod: 'Audited via Live Environment Streams & verkehrsservice.hessen.de (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'drivebc-ca',
-    name: 'DriveBC Highway Webcams',
-    operator: 'British Columbia Ministry of Transportation and Transit',
-    country: 'Canada',
-    countryCode: 'CA',
-    website: 'https://www.drivebc.ca/',
-    termsUrl: 'https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc',
-    license: 'Open Government Licence – British Columbia (OGL-BC)',
-    attribution: 'Contains information licensed under the Open Government Licence – British Columbia (DriveBC)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS images on www.drivebc.ca/images/{id}.jpg with official fallback.',
-    verificationMethod: 'Live API verification against www.drivebc.ca/api/webcams/ (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'lta-sg',
-    name: 'Singapore LTA Expressway & Checkpoint Cameras',
-    operator: 'Land Transport Authority (LTA) / GovTech Singapore',
-    country: 'Singapore',
-    countryCode: 'SG',
-    website: 'https://datamall.lta.gov.sg/',
-    termsUrl: 'https://data.gov.sg/open-data-licence',
-    license: 'Singapore Open Data Licence v1.0',
-    attribution: 'Contains information from Traffic Images accessed from data.gov.sg / LTA Singapore',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Client resolves fresh timestamped images directly from api.data.gov.sg/v1/transport/traffic-images (CORS *).',
-    verificationMethod: 'Live API check against api.data.gov.sg/v1/transport/traffic-images (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'hktd-hk',
-    name: 'Hong Kong Transport Department Traffic Snapshots',
-    operator: 'Transport Department, Government of the HKSAR',
-    country: 'Hong Kong',
-    countryCode: 'HK',
-    website: 'https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images',
-    termsUrl: 'https://data.gov.hk/en/terms-and-conditions',
-    license: 'DATA.GOV.HK Terms and Conditions (Open Data)',
-    attribution: 'Data provided by Transport Department, HKSAR Government via DATA.GOV.HK',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS JPEG snapshots on tdcctv.data.one.gov.hk.',
-    verificationMethod: 'Live XML check against static.data.gov.hk Traffic_Camera_Locations_En.xml (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'keelung-tw',
-    name: 'Keelung City CCTV Live MJPEG Streams',
-    operator: 'Keelung City Government / TDX Transport Data eXchange',
-    country: 'Taiwan',
-    countryCode: 'TW',
-    website: 'https://cctv.klcg.gov.tw/',
-    termsUrl: 'https://data.gov.tw/license',
-    license: 'Taiwan Open Government Data License v1.0',
-    attribution: 'Keelung City Government Open Traffic Data',
-    embedPermitted: true,
-    playbackTypes: ['mjpeg'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS multipart/x-mixed-replace MJPEG streams on cctv.klcg.gov.tw.',
-    verificationMethod: 'Verified via Live Environment Streams public-sector catalog (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'kyoto-tourism-jp',
-    name: 'Kyoto City Official Tourism Live Webcams',
-    operator: 'Kyoto City Tourism Association (DMO KYOTO)',
-    country: 'Japan',
-    countryCode: 'JP',
-    website: 'https://kyoto.travel/en/see-and-do/livecamera.html',
-    termsUrl: 'https://www.youtube.com/t/terms',
-    license: 'Official Kyoto City Tourism Public YouTube Embeds',
-    attribution: 'Kyoto City Tourism Association (DMO KYOTO) Official Live Stream',
-    embedPermitted: true,
-    playbackTypes: ['embed'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Embedded via privacy-enhanced official youtube-nocookie.com iframe.',
-    verificationMethod: 'Live YouTube oEmbed API check confirming embeddability (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'osaka-rivers-jp',
-    name: 'Osaka Prefecture River Disaster Prevention Cameras',
-    operator: 'Osaka Prefectural Government River Office',
-    country: 'Japan',
-    countryCode: 'JP',
-    website: 'https://www.osaka-kasen-portal.net/suibou/',
-    termsUrl: 'https://www.pref.osaka.lg.jp/osakapref/copyright/index.html',
-    license: 'Osaka Prefecture Public Disaster Prevention Open Information',
-    attribution: '大阪府河川防災情報 (Osaka Prefecture River Disaster Prevention Portal)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS river monitoring snapshots on www-cont1.goku.ne.jp.',
-    verificationMethod: 'Live portal verification on www.osaka-kasen-portal.net (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'hyogo-rivers-jp',
-    name: 'Hyogo Prefecture River & Dam Monitoring Cameras',
-    operator: 'Hyogo Prefectural Government Civil Engineering Department',
-    country: 'Japan',
-    countryCode: 'JP',
-    website: 'https://camera.hyogo.kasenkanshi.info/',
-    termsUrl: 'https://web.pref.hyogo.lg.jp/kk32/hyogo-open-data.html',
-    license: 'Hyogo Prefecture Public Disaster Prevention Information',
-    attribution: '兵庫県河川監視システム (Hyogo Prefecture River Monitoring System)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS dam & river snapshots on camera.hyogo.kasenkanshi.info.',
-    verificationMethod: 'Catalog & HTTPS endpoint verification (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'doh-th',
-    name: 'Thailand Department of Highways (TrafficVision)',
-    operator: 'Department of Highways (DOH), Ministry of Transport Thailand',
-    country: 'Thailand',
-    countryCode: 'TH',
-    website: 'https://www.highwaytraffic.go.th/',
-    termsUrl: 'https://data.go.th/terms',
-    license: 'Thailand Public Sector Highway Traffic Information',
-    attribution: 'Department of Highways (DOH) Thailand — highwaytraffic.go.th',
-    embedPermitted: true,
-    playbackTypes: ['hls'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Public HTTPS HLS (.m3u8) streams on streaming1/2.highwaytraffic.go.th.',
-    verificationMethod: 'Verified via Live Environment Streams public-sector catalog (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'dishub-id',
-    name: 'Indonesian Municipal Dishub Public Traffic Streams',
-    operator: 'Municipal Departments of Transportation (Dinas Perhubungan), Indonesia',
-    country: 'Indonesia',
-    countryCode: 'ID',
-    website: 'https://cctv.jogjakota.go.id/',
-    termsUrl: 'https://data.go.id/kebijakan-privasi',
-    license: 'Indonesian Municipal Public Traffic Information',
-    attribution: 'Dinas Perhubungan (Dishub) Municipal Traffic CCTV, Indonesia',
-    embedPermitted: true,
-    playbackTypes: ['hls'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'HTTPS HLS municipal streams across Yogyakarta, Banjarmasin, Batu, Sukoharjo, Mojokerto, and partner cities.',
-    verificationMethod: 'Verified HTTPS origins via Live Environment Streams (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'dishub-cirebon-id',
-    name: 'Cirebon City Dishub CCTV (HTTP External Only)',
-    operator: 'Dinas Perhubungan Kota Cirebon',
-    country: 'Indonesia',
-    countryCode: 'ID',
-    website: 'https://cirebonkota.go.id/',
-    termsUrl: 'https://cirebonkota.go.id/',
-    license: 'Cirebon Municipal Public Information (Plain HTTP Upstream)',
-    attribution: 'Dinas Perhubungan Kota Cirebon',
-    embedPermitted: false,
-    playbackTypes: ['external'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Upstream stream uses plain http://cctv.cirebonkota.go.id; linked externally instead of proxying over HTTPS.',
-    verificationMethod: 'Protocol audit confirming plain HTTP upstream (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'nsw-traffic-au',
-    name: 'Transport for NSW — Live Traffic NSW',
-    operator: 'Transport for NSW, New South Wales Government',
-    country: 'Australia',
-    countryCode: 'AU',
-    website: 'https://www.livetraffic.com/',
-    termsUrl: 'https://opendata.transport.nsw.gov.au/site/en_us/terms-of-use.html',
-    license: 'Creative Commons Attribution 4.0 Australia (CC BY 4.0 AU)',
-    attribution: '© State of New South Wales (Transport for NSW) — CC BY 4.0',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS images on webcams.transport.nsw.gov.au.',
-    verificationMethod: 'Live Traffic NSW open data verification (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'qld-traffic-au',
-    name: 'Queensland TMR — QLDTraffic Webcams',
-    operator: 'Department of Transport and Main Roads (TMR), Queensland Government',
-    country: 'Australia',
-    countryCode: 'AU',
-    website: 'https://qldtraffic.qld.gov.au/',
-    termsUrl: 'https://www.data.qld.gov.au/article/data-availability/licences',
-    license: 'Creative Commons Attribution 4.0 Australia (CC BY 4.0 AU)',
-    attribution: '© State of Queensland (Department of Transport and Main Roads) — CC BY 4.0',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS snapshots on cameras.qldtraffic.qld.gov.au.',
-    verificationMethod: 'Queensland Open Data webcam verification (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'nzta-nz',
-    name: 'NZ Transport Agency Waka Kotahi Traffic Cameras',
-    operator: 'NZ Transport Agency Waka Kotahi (New Zealand Government)',
-    country: 'New Zealand',
-    countryCode: 'NZ',
-    website: 'https://www.journeys.nzta.govt.nz/highway-conditions',
-    termsUrl: 'https://www.nzta.govt.nz/about-us/about-this-site/#copyright',
-    license: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
-    attribution: 'Source: NZ Transport Agency Waka Kotahi (CC BY 4.0)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS snapshots on www.trafficnz.info/camera/{id}.jpg.',
-    verificationMethod: 'Live XML check against trafficnz.info/service/traffic/rest/4/cameras/all (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'ingv-it',
-    name: 'INGV Osservatorio Etneo & Aeolian Volcano Webcams',
-    operator: 'Istituto Nazionale di Geofisica e Vulcanologia (INGV)',
-    country: 'Italy',
-    countryCode: 'IT',
-    website: 'https://www.ct.ingv.it/',
-    termsUrl: 'https://www.ct.ingv.it/organizzazione/crediti',
-    license: 'INGV Institutional Terms (Auto-refresh & third-party redistribution restricted)',
-    attribution: 'Istituto Nazionale di Geofisica e Vulcanologia — Osservatorio Etneo (INGV-OE)',
-    embedPermitted: false,
-    playbackTypes: ['external'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'INGV explicitly disables external auto-refresh and restricts redistribution; linked directly to official INGV pages.',
-    verificationMethod: 'Live verification & terms audit on www.ct.ingv.it (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'sanparks-za',
-    name: 'South African National Parks (SANParks) Wildlife Webcams',
-    operator: 'South African National Parks (SANParks)',
-    country: 'South Africa',
-    countryCode: 'ZA',
-    website: 'https://www.sanparks.org/travel/webcams/overview',
-    termsUrl: 'https://www.sanparks.org/',
-    license: 'SANParks Copyright (Official portal viewing only; no hotlink licence published)',
-    attribution: 'South African National Parks (SANParks)',
-    embedPermitted: false,
-    playbackTypes: ['external'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'No explicit open hotlinking licence published; WorldCam links respectfully to official SANParks camera pages.',
-    verificationMethod: 'Live portal verification on www.sanparks.org/travel/webcams/overview (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'caltrans-hls',
-    name: 'Caltrans Highway Live Video & Snapshots',
-    operator: 'California Department of Transportation (Caltrans)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://cwwp2.dot.ca.gov/vm/iframemap.htm',
-    termsUrl: 'https://dot.ca.gov/conditions-of-use',
-    license: 'California Public Records / Public Traffic Service',
-    attribution: 'California Department of Transportation (Caltrans)',
-    embedPermitted: true,
-    playbackTypes: ['hls', 'image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Public HTTPS HLS (.m3u8) streams on wzmedia.dot.ca.gov + snapshots on cwwp2.dot.ca.gov.',
-    verificationMethod: 'Live HLS manifest check against wzmedia.dot.ca.gov (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'us-dot-hls',
-    name: 'US State DOT Open HLS Networks (VA, MN, IA, MD, WA, LA, DE, HI)',
-    operator: 'State Departments of Transportation (VDOT, MnDOT, Iowa DOT, MDSHA, SDOT, LADOTD, DelDOT, HDOT)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://github.com/william-ricchiuti/Live-Environment-Streams',
-    termsUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    license: 'US State Public Traffic Data · Catalog curated under CC BY 4.0 (Live Environment Streams)',
-    attribution: 'Respective US State DOTs; stream catalog curated by Live Environment Streams (CC BY 4.0)',
-    embedPermitted: true,
-    playbackTypes: ['hls'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS HLS (.m3u8) streams from official state DOT media servers.',
-    verificationMethod: 'Verified HTTPS state DOT origins via Live Environment Streams (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'nycdot-us',
-    name: 'New York City DOT Traffic Management Cameras',
-    operator: 'New York City Department of Transportation (NYC DOT)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://webcams.nyctmc.org/',
-    termsUrl: 'https://www.nyc.gov/home/terms-of-use.page',
-    license: 'NYC Open Data / Public Traffic Management Service',
-    attribution: 'New York City Department of Transportation (NYC DOT)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS snapshots on webcams.nyctmc.org/api/cameras/{uuid}/image.',
-    verificationMethod: 'Catalog & HTTPS endpoint verification (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-  {
-    id: 'wsdot-odot-us',
-    name: 'Pacific Northwest DOT Road Cams (WSDOT & ODOT TripCheck)',
-    operator: 'Washington State DOT (WSDOT) & Oregon DOT (ODOT)',
-    country: 'United States',
-    countryCode: 'US',
-    website: 'https://wsdot.com/travel/real-time/map',
-    termsUrl: 'https://wsdot.wa.gov/about/americans-disabilities-act-ada/site-index/privacy-notice',
-    license: 'Public Traffic Information (WSDOT & ODOT TripCheck)',
-    attribution: 'Washington State DOT (WSDOT) / Oregon DOT (TripCheck)',
-    embedPermitted: true,
-    playbackTypes: ['image'],
-    requiresApiKey: false,
-    requiresRegistration: false,
-    corsNote: 'Direct HTTPS snapshots on images.wsdot.wa.gov and tripcheck.com.',
-    verificationMethod: 'Catalog & HTTPS endpoint verification (2026-12-04)',
-    lastVerifiedAt: VERIFIED_AT,
-  },
-];
+const VALID_CATEGORIES = new Set([
+  'traffic',
+  'weather',
+  'scenic',
+  'volcano',
+  'observatory',
+  'water',
+  'wildlife',
+  'city',
+]);
 
-// Curated & live-verified observatory, national park, volcano, polar, and restricted-portal cameras
-function getCuratedLandmarkCameras() {
-  return [
-    // --- US NATIONAL PARK SERVICE (23 live cameras verified 2026-12-04) ---
-    {
-      id: 'us-nps-oldfaithful',
-      name: 'Old Faithful Geyser — Upper Geyser Basin',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Yellowstone National Park, WY',
-      lat: 44.4605,
-      lon: -110.8281,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/yell/learn/photosmultimedia/webcams.htm',
-      playbackUrl: 'https://www.nps.gov/webcams-yell/oldfaithful.jpg',
-      playbackType: 'image',
-      refreshSeconds: 60,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'Live snapshot overlooking Old Faithful Geyser cone in Yellowstone National Park.',
-    },
-    {
-      id: 'us-nps-grca',
-      name: 'Grand Canyon South Rim — Yavapai Point',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Grand Canyon National Park, AZ',
-      lat: 36.066,
-      lon: -112.1177,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=grca',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/grca.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-nps-yose',
-      name: 'Yosemite Valley & Half Dome Vista (Turtleback Dome)',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Yosemite National Park, CA',
-      lat: 37.7133,
-      lon: -119.7061,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=yose',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/yose.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-nps-acad',
-      name: 'Acadia National Park — McFarland Hill',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Bar Harbor, ME',
-      lat: 44.3772,
-      lon: -68.2608,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=acad',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/acad.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-bibe',
-      name: 'Big Bend National Park — Panther Junction',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Big Bend National Park, TX',
-      lat: 29.3284,
-      lon: -103.2065,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=bibe',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/bibe.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-brda',
-      name: 'Bryce Canyon National Park — Yovimpa Point',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Bryce Canyon, UT',
-      lat: 37.4754,
-      lon: -112.2398,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=brda',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/brda.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-dena',
-      name: 'Denali National Park — Headquarters Vista',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Denali Park, AK',
-      lat: 63.7232,
-      lon: -148.9676,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=dena',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/dena.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-dino',
-      name: 'Dinosaur National Monument — Quarry Visitor Area',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Jensen, UT',
-      lat: 40.4375,
-      lon: -109.3046,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=dino',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/dino.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-grte',
-      name: 'Grand Teton National Park — Teton Range',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Moose, WY',
-      lat: 43.6562,
-      lon: -110.7168,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=grte',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/grte.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-grsm',
-      name: 'Great Smoky Mountains — Look Rock Ridge',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Townsend, TN',
-      lat: 35.6335,
-      lon: -83.9416,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=grsm',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/grsm.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-grpk',
-      name: 'Great Smoky Mountains — Purchase Knob',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Waynesville, NC',
-      lat: 35.5858,
-      lon: -83.0734,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=grpk',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/grpk.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-grcd',
-      name: 'Great Smoky Mountains — Kuwohi Summit',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Gatlinburg, TN',
-      lat: 35.5629,
-      lon: -83.4985,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=grcd',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/grcd.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-havo',
-      name: 'Hawaiʻi Volcanoes National Park — Kīlauea Caldera',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Hawaii National Park, HI',
-      lat: 19.4309,
-      lon: -155.2578,
-      category: 'volcano',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=havo',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/havo.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-nps-jotr',
-      name: 'Joshua Tree National Park — Black Rock',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Yucca Valley, CA',
-      lat: 34.0714,
-      lon: -116.3906,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=jotr',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/jotr.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-maca',
-      name: 'Mammoth Cave National Park — Houchin Meadow',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Mammoth Cave, KY',
-      lat: 37.1318,
-      lon: -86.1479,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=maca',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/maca.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-mora',
-      name: 'Mount Rainier National Park — Paradise Vista',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Ashford, WA',
-      lat: 46.786,
-      lon: -121.735,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=mora',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/mora.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-wash',
-      name: 'National Mall & Washington Monument Skyline',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Washington, DC',
-      lat: 38.8895,
-      lon: -77.0353,
-      category: 'city',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=wash',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/wash.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-nps-noca',
-      name: 'North Cascades National Park — Newhalem',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Marblemount, WA',
-      lat: 48.6725,
-      lon: -121.2464,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=noca',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/noca.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-olym',
-      name: 'Olympic National Park — Hurricane Ridge',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Port Angeles, WA',
-      lat: 47.9691,
-      lon: -123.4986,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=olym',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/olym.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-pore',
-      name: 'Point Reyes National Seashore — Pacific Coastline',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Point Reyes Station, CA',
-      lat: 38.1228,
-      lon: -122.9089,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=pore',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/pore.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-seki',
-      name: 'Sequoia & Kings Canyon National Parks — Ash Mountain',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Three Rivers, CA',
-      lat: 36.4894,
-      lon: -118.8291,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=seki',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/seki.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-shen',
-      name: 'Shenandoah National Park — Big Meadows & Blue Ridge',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Luray, VA',
-      lat: 38.523,
-      lon: -78.4357,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=shen',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/shen.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-nps-thro',
-      name: 'Theodore Roosevelt National Park — Badlands Overlook',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Medora, ND',
-      lat: 46.8947,
-      lon: -103.3778,
-      category: 'scenic',
-      providerId: 'nps-us',
-      sourceUrl: 'https://www.nps.gov/subjects/air/webcams.htm?site=thro',
-      playbackUrl: 'https://www.nps.gov/featurecontent/ard/webcams/images/thro.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- ANTARCTICA & ARCTIC BASELINE OBSERVATORIES (NOAA GML) ---
-    {
-      id: 'aq-noaa-southpole',
-      name: 'Amundsen-Scott South Pole Station — Clean Air Sector',
-      country: 'Antarctica',
-      countryCode: 'AQ',
-      city: 'Geographic South Pole (2,835m)',
-      lat: -89.98,
-      lon: -24.8,
-      category: 'observatory',
-      providerId: 'noaa-gml',
-      sourceUrl: 'https://gml.noaa.gov/obop/spo/livecamera.html',
-      playbackUrl: 'https://gml.noaa.gov/images/obop/spo/cmdlfullsize.jpg',
-      playbackType: 'image',
-      refreshSeconds: 900,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'NOAA Atmospheric Research Observatory at 89.98°S overlooking the Antarctic Clean Air Sector.',
-    },
-    {
-      id: 'us-noaa-brw-station',
-      name: 'Utqiaġvik (Barrow) Arctic Baseline Observatory — Main Building',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Utqiaġvik, AK',
-      lat: 71.323,
-      lon: -156.6114,
-      category: 'observatory',
-      providerId: 'noaa-gml',
-      sourceUrl: 'https://gml.noaa.gov/obop/brw/livecamera.html',
-      playbackUrl: 'https://gml.noaa.gov/images/obop/brw/archive.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-noaa-brw-chukchi',
-      name: 'Utqiaġvik (Barrow) Arctic Observatory — West Toward Chukchi Sea',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Utqiaġvik, AK',
-      lat: 71.3235,
-      lon: -156.613,
-      category: 'observatory',
-      providerId: 'noaa-gml',
-      sourceUrl: 'https://gml.noaa.gov/obop/brw/livecamera.html',
-      playbackUrl: 'https://gml.noaa.gov/images/obop/brw/town.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-noaa-brw-tower',
-      name: 'Utqiaġvik (Barrow) Arctic Observatory — Northeast Instrument Tower',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Utqiaġvik, AK',
-      lat: 71.324,
-      lon: -156.6095,
-      category: 'observatory',
-      providerId: 'noaa-gml',
-      sourceUrl: 'https://gml.noaa.gov/obop/brw/livecamera.html',
-      playbackUrl: 'https://gml.noaa.gov/images/obop/brw/tower.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- EUROPEAN SOUTHERN OBSERVATORY (ESO) — ATACAMA DESERT, CHILE ---
-    {
-      id: 'cl-eso-paranal-pano',
-      name: 'ESO Paranal Observatory — Very Large Telescope (VLT) 360° Panorama',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Atacama Desert',
-      lat: -24.6272,
-      lon: -70.4044,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/pano_PV_960x.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'Cerro Paranal (2,635m) in Chile’s Atacama Desert — home of ESO’s Very Large Telescope.',
-    },
-    {
-      id: 'cl-eso-paranal-vlt-platform',
-      name: 'ESO Paranal — VLT Platform & Unit Telescopes',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Antofagasta',
-      lat: -24.6278,
-      lon: -70.4048,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/POI/preset_1.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'cl-eso-paranal-residencia',
-      name: 'ESO Paranal — Residencia & Pacific Horizon',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Antofagasta',
-      lat: -24.6295,
-      lon: -70.4055,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/POI/preset_2.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'cl-eso-paranal-vista',
-      name: 'ESO Paranal — VISTA Survey Telescope Peak',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Antofagasta',
-      lat: -24.6158,
-      lon: -70.3975,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/POI/preset_3.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'cl-eso-paranal-armazones-view',
-      name: 'ESO Paranal — East View Toward Cerro Armazones & Llullaillaco',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Antofagasta',
-      lat: -24.6265,
-      lon: -70.4031,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/POI/preset_5.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'cl-eso-paranal-sky-zenith',
-      name: 'ESO Paranal — Atacama All-Sky Zenith Camera',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Paranal, Antofagasta',
-      lat: -24.627,
-      lon: -70.4039,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: 'https://www.eso.org/public/archives/static/pano/POI/preset_99.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'cl-eso-elt-armazones',
-      name: 'ESO Extremely Large Telescope (ELT) Dome — Cerro Armazones',
-      country: 'Chile',
-      countryCode: 'CL',
-      city: 'Cerro Armazones, Atacama Desert',
-      lat: -24.5892,
-      lon: -70.1917,
-      category: 'observatory',
-      providerId: 'eso-cl',
-      sourceUrl: 'https://www.eso.org/public/outreach/webcams/',
-      playbackUrl: null,
-      playbackType: 'external',
-      refreshSeconds: null,
-      status: 'unavailable',
-      verifiedAt: VERIFIED_AT,
-      note: 'Reported non-operational by ESO since 12 August 2026; retained honestly with operator status link.',
-    },
-
-    // --- DEUTSCHER WETTERDIENST (DWD) OPENDATA WEBCAMS (GERMANY) ---
-    {
-      id: 'de-dwd-zugspitze',
-      name: 'Zugspitze Alpine Meteorological Observatory (2,962m SE)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Garmisch-Partenkirchen, Bavaria',
-      lat: 47.421,
-      lon: 10.9848,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Zugspitze-SE/Zugspitze-SE_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'de-dwd-hohenpeissenberg',
-      name: 'Hohenpeißenberg Meteorological Observatory — Bavarian Alps View',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Hohenpeißenberg, Bavaria',
-      lat: 47.8009,
-      lon: 11.0108,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Hohenpeissenberg-S/Hohenpeissenberg-S_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-hamburg',
-      name: 'Hamburg Weather Station — Elbe & Harbor Horizon (SW)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Hamburg',
-      lat: 53.5461,
-      lon: 9.9719,
-      category: 'city',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Hamburg-SW/Hamburg-SW_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-warnemuende',
-      name: 'Warnemünde Baltic Sea Coastal Weather Cam (NW)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Rostock-Warnemünde',
-      lat: 54.1803,
-      lon: 12.0808,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Warnemuende-NW/Warnemuende-NW_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-wasserkuppe',
-      name: 'Wasserkuppe Rhön Highlands Weather Cam (SW)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Gersfeld, Hesse',
-      lat: 50.4975,
-      lon: 9.9427,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Wasserkuppe-SW/Wasserkuppe-SW_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-schmuecke',
-      name: 'Schmücke Thuringian Forest Summit Weather Cam (SW)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Suhl, Thuringia',
-      lat: 50.6547,
-      lon: 10.7694,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Schmuecke-SW/Schmuecke-SW_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-lindenberg',
-      name: 'Richard Aßmann Observatory Lindenberg (NNE)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Tauche, Brandenburg',
-      lat: 52.2085,
-      lon: 14.118,
-      category: 'observatory',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Lindenberg-NNE/Lindenberg-NNE_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-offenbach-w',
-      name: 'DWD Headquarters Offenbach — Frankfurt Skyline (West)',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Offenbach am Main',
-      lat: 50.1036,
-      lon: 8.7422,
-      category: 'city',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Offenbach-W/Offenbach-W_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'de-dwd-offenbach-o',
-      name: 'DWD Headquarters Offenbach — East Horizon',
-      country: 'Germany',
-      countryCode: 'DE',
-      city: 'Offenbach am Main',
-      lat: 50.1036,
-      lon: 8.7435,
-      category: 'weather',
-      providerId: 'dwd-de',
-      sourceUrl: 'https://www.dwd.de/EN/ourservices/webcams/webcams.html',
-      playbackUrl: 'https://opendata.dwd.de/weather/webcam/Offenbach-O/Offenbach-O_latest_1200.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- USGS VOLCANO HAZARDS OBSERVATORIES (US & NORTHERN MARIANA ISLANDS) ---
-    {
-      id: 'mp-usgs-anatahan',
-      name: 'Anatahan Volcano — East Caldera Rim (ANAE)',
-      country: 'Northern Mariana Islands',
-      countryCode: 'MP',
-      city: 'Anatahan Island',
-      lat: 16.352,
-      lon: 145.699,
-      category: 'volcano',
-      providerId: 'usgs-volcanoes',
-      sourceUrl: 'https://www.usgs.gov/volcanoes/anatahan/webcams',
-      playbackUrl: 'https://volcanoes.usgs.gov/cams/ANAE/images/M.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-usgs-kilauea-kwcam',
-      name: 'Kīlauea Volcano — Halemaʻumaʻu Crater West Rim (KWcam)',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Hawaiʻi Island, HI',
-      lat: 19.412,
-      lon: -155.291,
-      category: 'volcano',
-      providerId: 'usgs-volcanoes',
-      sourceUrl: 'https://www.usgs.gov/volcanoes/kilauea/webcams',
-      playbackUrl: 'https://volcanoes.usgs.gov/cams/KWcam/images/M.jpg',
-      playbackType: 'image',
-      refreshSeconds: 300,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'us-usgs-maunaloa-mlcam',
-      name: 'Mauna Loa Summit Caldera — Mokuʻāweoweo (MLcam)',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Hawaiʻi Island, HI',
-      lat: 19.479,
-      lon: -155.595,
-      category: 'volcano',
-      providerId: 'usgs-volcanoes',
-      sourceUrl: 'https://www.usgs.gov/volcanoes/mauna-loa/webcams',
-      playbackUrl: 'https://volcanoes.usgs.gov/cams/MLcam/images/M.jpg',
-      playbackType: 'image',
-      refreshSeconds: 300,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'us-usgs-sthelens-jro',
-      name: 'Mount St. Helens — Johnston Ridge Crater View',
-      country: 'United States',
-      countryCode: 'US',
-      city: 'Gifford Pinchot National Forest, WA',
-      lat: 46.2752,
-      lon: -122.2176,
-      category: 'volcano',
-      providerId: 'usgs-volcanoes',
-      sourceUrl: 'https://www.usgs.gov/volcanoes/mount-st.-helens/webcams',
-      playbackUrl: 'https://volcanoes.usgs.gov/vsc/captures/st_helens/jro.jpg',
-      playbackType: 'image',
-      refreshSeconds: 600,
-      status: 'verified',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- SINGAPORE LTA LIVE OPEN DATA API CAMERAS (api.data.gov.sg) ---
-    {
-      id: 'sg-lta-2701',
-      name: 'Woodlands Causeway — Towards Johor Bahru',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Woodlands, Singapore',
-      lat: 1.447024,
-      lon: 103.771654,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '2701',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'Resolved live in-browser from api.data.gov.sg/v1/transport/traffic-images (1920×1080 HD).',
-    },
-    {
-      id: 'sg-lta-2702',
-      name: 'Woodlands Checkpoint Approach (BKE)',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Woodlands, Singapore',
-      lat: 1.445554,
-      lon: 103.76834,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '2702',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'sg-lta-2704',
-      name: 'Woodlands Flyover Towards Checkpoint (BKE)',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Woodlands, Singapore',
-      lat: 1.429589,
-      lon: 103.769311,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '2704',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'sg-lta-4703',
-      name: 'Tuas Second Link Bridge — Malaysia Border Crossing',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Tuas, Singapore',
-      lat: 1.348698,
-      lon: 103.635041,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '4703',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'sg-lta-4712',
-      name: 'Tuas Checkpoint Viaduct (AYE)',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Tuas, Singapore',
-      lat: 1.341244,
-      lon: 103.643913,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '4712',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'sg-lta-4713',
-      name: 'Tuas West Bound Towards Second Link',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Tuas, Singapore',
-      lat: 1.347646,
-      lon: 103.636696,
-      category: 'traffic',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '4713',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'sg-lta-4798',
-      name: 'Sentosa Gateway — Towards HarbourFront & VivoCity',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Sentosa / HarbourFront, Singapore',
-      lat: 1.26,
-      lon: 103.823611,
-      category: 'city',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '4798',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-    },
-    {
-      id: 'sg-lta-4799',
-      name: 'Sentosa Gateway — Towards Sentosa Island',
-      country: 'Singapore',
-      countryCode: 'SG',
-      city: 'Sentosa / HarbourFront, Singapore',
-      lat: 1.260278,
-      lon: 103.823889,
-      category: 'city',
-      providerId: 'lta-sg',
-      sourceUrl: 'https://datamall.lta.gov.sg/',
-      playbackUrl: null,
-      playbackType: 'image',
-      refreshSeconds: 60,
-      dynamicResolver: 'singapore-lta',
-      dynamicKey: '4799',
-      status: 'dynamic',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- ITALY: INGV OSSERVATORIO ETNEO & AEOLIAN VOLCANOES (External Link per INGV Terms) ---
-    {
-      id: 'it-ingv-etna-montagnola',
-      name: 'Mount Etna — La Montagnola Summit Craters Surveillance (EMOV)',
-      country: 'Italy',
-      countryCode: 'IT',
-      city: 'Catania, Sicily',
-      lat: 37.7194,
-      lon: 15.0036,
-      category: 'volcano',
-      providerId: 'ingv-it',
-      sourceUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEtna.php',
-      playbackUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEtna.php',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'INGV restricts third-party redistribution and external auto-refresh; opens official INGV Etna live portal.',
-    },
-    {
-      id: 'it-ingv-etna-sapienza',
-      name: 'Mount Etna — Rifugio Sapienza South Flank (ESV)',
-      country: 'Italy',
-      countryCode: 'IT',
-      city: 'Nicolosi, Sicily',
-      lat: 37.6997,
-      lon: 14.9994,
-      category: 'volcano',
-      providerId: 'ingv-it',
-      sourceUrl: 'https://www.ct.ingv.it/index.php/monitoraggio-e-sorveglianza/segnali-in-tempo-reale/video-sorveglianza-vulcanica-etna',
-      playbackUrl: 'https://www.ct.ingv.it/index.php/monitoraggio-e-sorveglianza/segnali-in-tempo-reale/video-sorveglianza-vulcanica-etna',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'it-ingv-stromboli',
-      name: 'Stromboli Volcano — Sciara del Fuoco & Crater Terrace',
-      country: 'Italy',
-      countryCode: 'IT',
-      city: 'Stromboli, Aeolian Islands',
-      lat: 38.7983,
-      lon: 15.2119,
-      category: 'volcano',
-      providerId: 'ingv-it',
-      sourceUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEolie.php',
-      playbackUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEolie.php',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'it-ingv-vulcano',
-      name: 'Vulcano Island — La Fossa Crater Surveillance',
-      country: 'Italy',
-      countryCode: 'IT',
-      city: 'Lipari, Aeolian Islands',
-      lat: 38.404,
-      lon: 14.962,
-      category: 'volcano',
-      providerId: 'ingv-it',
-      sourceUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEolie.php',
-      playbackUrl: 'https://www.ct.ingv.it/sezioniesterne/StreamingEolie.php',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-
-    // --- SOUTH AFRICA: SANPARKS WILDLIFE WATERHOLE & COASTAL WEBCAMS (External Link per SANParks Terms) ---
-    {
-      id: 'za-sanparks-boulders',
-      name: 'Table Mountain National Park — Boulders African Penguin Colony',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Simon’s Town, Cape Town',
-      lat: -34.1972,
-      lon: 18.4513,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/boulders',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/boulders',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-      featured: true,
-      note: 'Official SANParks wildlife cam; opens SANParks live viewer directly without hotlinking restricted images.',
-    },
-    {
-      id: 'za-sanparks-satara',
-      name: 'Kruger National Park — Satara Waterhole Wildlife Cam',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Satara, Kruger National Park',
-      lat: -24.3958,
-      lon: 31.7778,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/satara',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/satara',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'za-sanparks-orpen',
-      name: 'Kruger National Park — Orpen Rest Camp Waterhole',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Orpen, Kruger National Park',
-      lat: -24.4757,
-      lon: 31.3908,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/orpen',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/orpen',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'za-sanparks-olifants',
-      name: 'Kruger National Park — Olifants River Overlook',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Olifants, Kruger National Park',
-      lat: -24.0052,
-      lon: 31.7406,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/olifants',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/olifants',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'za-sanparks-addo',
-      name: 'Addo Elephant National Park — Main Camp Waterhole',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Addo, Eastern Cape',
-      lat: -33.445,
-      lon: 25.7461,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/addo',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/addo',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-    {
-      id: 'za-sanparks-nossob',
-      name: 'Kgalagadi Transfrontier Park — Nossob Waterhole',
-      country: 'South Africa',
-      countryCode: 'ZA',
-      city: 'Nossob, Northern Cape',
-      lat: -25.4216,
-      lon: 20.5968,
-      category: 'wildlife',
-      providerId: 'sanparks-za',
-      sourceUrl: 'https://www.sanparks.org/travel/webcams/still/nossob',
-      playbackUrl: 'https://www.sanparks.org/travel/webcams/still/nossob',
-      playbackType: 'external',
-      status: 'external_only',
-      verifiedAt: VERIFIED_AT,
-    },
-  ];
+function normalizeCategory(rawCat) {
+  if (VALID_CATEGORIES.has(rawCat)) return rawCat;
+  if (rawCat === 'waterway' || rawCat === 'coast' || rawCat === 'harbor') return 'water';
+  if (rawCat === 'mountain') return 'weather';
+  if (rawCat === 'landmark') return 'scenic';
+  return 'traffic';
 }
 
-function inferCityFromName(name, fallbackCountry) {
-  if (!name) return fallbackCountry;
-  const parts = name.split(/[,·—–-]/).map((s) => s.trim()).filter(Boolean);
-  if (parts.length >= 2) {
-    const last = parts[parts.length - 1];
-    if (last.length >= 2 && last.length <= 42 && !/^(NB|SB|EB|WB|North|South|East|West|Camera\s*\d+)$/i.test(last)) {
-      return last;
+function sha256Buffer(buf) {
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
+
+function extractFilesFromTarGz(tarGzBuffer, wantedSuffixes) {
+  const tarBuf = zlib.gunzipSync(tarGzBuffer);
+  const extracted = new Map();
+  let offset = 0;
+  let paxPath = null;
+
+  while (offset + 512 <= tarBuf.length) {
+    const header = tarBuf.subarray(offset, offset + 512);
+    let allZero = true;
+    for (let i = 0; i < 512; i++) {
+      if (header[i] !== 0) {
+        allZero = false;
+        break;
+      }
+    }
+    if (allZero) break;
+
+    const rawName = header.subarray(0, 100).toString('utf8').replace(/\0.*$/, '');
+    const prefix = header.subarray(345, 500).toString('utf8').replace(/\0.*$/, '');
+    const sizeOctal = header.subarray(124, 136).toString('utf8').replace(/\0.*$/, '').trim();
+    const size = sizeOctal ? Number.parseInt(sizeOctal, 8) : 0;
+    const typeFlag = String.fromCharCode(header[156] || 48);
+
+    const dataStart = offset + 512;
+    const dataEnd = dataStart + size;
+    const paddedSize = Math.ceil(size / 512) * 512;
+
+    if (typeFlag === 'x' || typeFlag === 'g') {
+      const paxText = tarBuf.subarray(dataStart, dataEnd).toString('utf8');
+      for (const line of paxText.split('\n')) {
+        const spaceIdx = line.indexOf(' ');
+        if (spaceIdx > 0) {
+          const kv = line.slice(spaceIdx + 1);
+          if (kv.startsWith('path=')) {
+            paxPath = kv.slice(5);
+          }
+        }
+      }
+    } else {
+      const fullPath = paxPath || (prefix ? `${prefix}/${rawName}` : rawName);
+      paxPath = null;
+      if (typeFlag === '0' || typeFlag === '\0') {
+        const slashIdx = fullPath.indexOf('/');
+        const relPath = slashIdx >= 0 ? fullPath.slice(slashIdx + 1) : fullPath;
+        if (wantedSuffixes.includes(relPath)) {
+          extracted.set(relPath, tarBuf.subarray(dataStart, dataEnd).toString('utf8'));
+        }
+      }
+    }
+
+    offset = dataStart + paddedSize;
+  }
+
+  return extracted;
+}
+
+async function ensureVerifiedArchive(archive) {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  const cacheFile = path.join(CACHE_DIR, `${archive.id}-${archive.commitSha.slice(0, 12)}.tar.gz`);
+
+  let buf = null;
+  if (!REFRESH_CACHE && fs.existsSync(cacheFile)) {
+    buf = fs.readFileSync(cacheFile);
+    const actualHash = sha256Buffer(buf);
+    if (actualHash !== archive.sha256) {
+      console.warn(`[cache] SHA-256 mismatch on ${cacheFile}, re-downloading...`);
+      buf = null;
     }
   }
-  return fallbackCountry;
+
+  if (!buf) {
+    console.log(`[download] Fetching pinned archive ${archive.repo}@${archive.commitSha.slice(0, 12)}...`);
+    try {
+      const res = await fetch(archive.tarballUrl, {
+        headers: { 'User-Agent': 'WorldCam-Catalog-Builder/2.0' },
+        redirect: 'follow',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      buf = Buffer.from(await res.arrayBuffer());
+    } catch (fetchErr) {
+      buf = execFileSync('curl', ['-fsSL', '--max-time', '180', archive.tarballUrl], {
+        maxBuffer: 200 * 1024 * 1024,
+      });
+      if (!buf || buf.length === 0) throw fetchErr;
+    }
+    const actualHash = sha256Buffer(buf);
+    if (actualHash !== archive.sha256) {
+      throw new Error(
+        `Integrity verification failed for ${archive.id}: expected SHA-256 ${archive.sha256}, got ${actualHash}`
+      );
+    }
+    fs.writeFileSync(cacheFile, buf);
+  }
+
+  const files = extractFilesFromTarGz(buf, archive.files);
+  for (const needed of archive.files) {
+    if (!files.has(needed)) {
+      throw new Error(`Expected file "${needed}" missing from ${archive.id} archive`);
+    }
+  }
+  return files;
 }
 
-function buildSummary(cameras, providers) {
-  const playbackTypeCounts = {
-    hls: 0,
-    mjpeg: 0,
-    mp4: 0,
-    image: 0,
-    embed: 0,
-    external: 0,
-  };
+function sampleGeographically(items, limit, getLatLon) {
+  if (items.length <= limit) return items;
+  const sorted = [...items].sort((a, b) => {
+    const [latA, lonA] = getLatLon(a);
+    const [latB, lonB] = getLatLon(b);
+    const bandA = Math.round(latA * 2);
+    const bandB = Math.round(latB * 2);
+    if (bandA !== bandB) return bandA - bandB;
+    return lonA - lonB;
+  });
+  const result = [];
+  const step = sorted.length / limit;
+  for (let i = 0; i < limit; i++) {
+    result.push(sorted[Math.min(sorted.length - 1, Math.floor(i * step))]);
+  }
+  return result;
+}
+
+const JP_PREFECTURE_EN = {
+  北海道: 'Hokkaido', 青森県: 'Aomori', 岩手県: 'Iwate', 宮城県: 'Miyagi', 秋田県: 'Akita',
+  山形県: 'Yamagata', 福島県: 'Fukushima', 茨城県: 'Ibaraki', 栃木県: 'Tochigi', 群馬県: 'Gunma',
+  埼玉県: 'Saitama', 千葉県: 'Chiba', 東京都: 'Tokyo', 神奈川県: 'Kanagawa', 新潟県: 'Niigata',
+  富山県: 'Toyama', 石川県: 'Ishikawa', 福井県: 'Fukui', 山梨県: 'Yamanashi', 長野県: 'Nagano',
+  岐阜県: 'Gifu', 静岡県: 'Shizuoka', 愛知県: 'Aichi', 三重県: 'Mie', 滋賀県: 'Shiga',
+  京都府: 'Kyoto', 大阪府: 'Osaka', 兵庫県: 'Hyogo', 奈良県: 'Nara', 和歌山県: 'Wakayama',
+  鳥取県: 'Tottori', 島根県: 'Shimane', 岡山県: 'Okayama', 広島県: 'Hiroshima', 山口県: 'Yamaguchi',
+  徳島県: 'Tokushima', 香川県: 'Kagawa', 愛媛県: 'Ehime', 高知県: 'Kochi', 福岡県: 'Fukuoka',
+  佐賀県: 'Saga', 長崎県: 'Nagasaki', 熊本県: 'Kumamoto', 大分県: 'Oita', 宮崎県: 'Miyazaki',
+  鹿児島県: 'Kagoshima', 沖縄県: 'Okinawa',
+};
+
+function cleanSlug(str) {
+  return String(str)
+    .toLowerCase()
+    .replace(/[^a-z0-9_.-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72);
+}
+
+function inferVerificationMethod(cam) {
+  if (cam.status === 'external_only' || cam.status === 'unavailable') return 'not_applicable';
+  if (cam.status === 'dynamic') return 'dynamic_api';
+  if (cam.playbackType === 'embed') return 'youtube_oembed';
+  if (cam.playbackType === 'hls') return 'browser_hls';
+  if (cam.playbackType === 'mp4') return 'browser_video';
+  if (cam.playbackType === 'mjpeg') return 'browser_mjpeg';
+  return 'browser_img';
+}
+
+function isLiveVideoPlayback(pt) {
+  return pt === 'hls' || pt === 'mp4' || pt === 'mjpeg' || pt === 'embed';
+}
+
+function computeSummary(cameras, providers) {
+  let verifiedPlayableFeeds = 0;
+  let dynamicLiveFeeds = 0;
+  let liveVideoCameras = 0;
+  let staticSnapshotCameras = 0;
+  let dynamicSnapshotCameras = 0;
+  let externalLinkOnlyCameras = 0;
+  let knownUnavailableCameras = 0;
+
+  const playbackTypeCounts = { hls: 0, mjpeg: 0, mp4: 0, image: 0, embed: 0, external: 0 };
   const categoryCounts = {
     traffic: 0,
     weather: 0,
@@ -1771,605 +233,1089 @@ function buildSummary(cameras, providers) {
     wildlife: 0,
     city: 0,
   };
-  const byCountry = new Map();
+  const continentMap = new Map();
+  const countryMap = new Map();
 
-  let verifiedPlayableFeeds = 0;
-  let dynamicLiveFeeds = 0;
-  let externalLinkOnlyCameras = 0;
-  let knownUnavailableCameras = 0;
+  for (const cam of cameras) {
+    const playable =
+      (cam.status === 'verified' || cam.status === 'dynamic') && cam.playbackType !== 'external';
+    const liveVideo = playable && isLiveVideoPlayback(cam.playbackType);
+    const snapshot = playable && cam.playbackType === 'image';
 
-  for (const c of cameras) {
-    playbackTypeCounts[c.playbackType] = (playbackTypeCounts[c.playbackType] || 0) + 1;
-    categoryCounts[c.category] = (categoryCounts[c.category] || 0) + 1;
+    if (cam.status === 'verified') verifiedPlayableFeeds++;
+    else if (cam.status === 'dynamic') dynamicLiveFeeds++;
+    else if (cam.status === 'external_only') externalLinkOnlyCameras++;
+    else knownUnavailableCameras++;
 
-    if (c.status === 'verified') verifiedPlayableFeeds++;
-    else if (c.status === 'dynamic') dynamicLiveFeeds++;
-    else if (c.status === 'external_only') externalLinkOnlyCameras++;
-    else if (c.status === 'unavailable') knownUnavailableCameras++;
+    if (liveVideo) liveVideoCameras++;
+    else if (snapshot) {
+      if (cam.status === 'dynamic') dynamicSnapshotCameras++;
+      else staticSnapshotCameras++;
+    }
 
-    const prev = byCountry.get(c.countryCode) || {
-      code: c.countryCode,
-      name: c.country,
+    playbackTypeCounts[cam.playbackType] = (playbackTypeCounts[cam.playbackType] || 0) + 1;
+    categoryCounts[cam.category] = (categoryCounts[cam.category] || 0) + 1;
+
+    if (cam.continent) {
+      const cont = continentMap.get(cam.continent) ?? { count: 0, playableCount: 0 };
+      cont.count++;
+      if (playable) cont.playableCount++;
+      continentMap.set(cam.continent, cont);
+    }
+
+    const country = countryMap.get(cam.countryCode) ?? {
+      code: cam.countryCode,
+      name: cam.country,
       count: 0,
       playableCount: 0,
+      liveVideoCount: 0,
+      snapshotCount: 0,
     };
-    prev.count++;
-    if (c.status === 'verified' || c.status === 'dynamic') {
-      prev.playableCount++;
-    }
-    byCountry.set(c.countryCode, prev);
+    country.count++;
+    if (playable) country.playableCount++;
+    if (liveVideo) country.liveVideoCount++;
+    if (snapshot) country.snapshotCount++;
+    countryMap.set(cam.countryCode, country);
   }
-
-  const countries = Array.from(byCountry.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   return {
     totalRegisteredCameras: cameras.length,
+    totalInPagePlayable: verifiedPlayableFeeds + dynamicLiveFeeds,
     verifiedPlayableFeeds,
     dynamicLiveFeeds,
+    liveVideoCameras,
+    periodicSnapshotCameras: staticSnapshotCameras + dynamicSnapshotCameras,
+    staticSnapshotCameras,
+    dynamicSnapshotCameras,
     externalLinkOnlyCameras,
     knownUnavailableCameras,
-    supportedCountriesCount: countries.length,
+    supportedCountriesCount: countryMap.size,
+    supportedContinentsCount: continentMap.size,
     verifiedProvidersCount: providers.length,
     playbackTypeCounts,
     categoryCounts,
-    countries,
+    continents: Array.from(continentMap.entries())
+      .map(([continent, s]) => ({ continent, count: s.count, playableCount: s.playableCount }))
+      .sort((a, b) => b.count - a.count),
+    countries: Array.from(countryMap.values()).sort((a, b) => b.count - a.count),
   };
 }
 
-function ingestOpenDatasets() {
-  const cameras = [...getCuratedLandmarkCameras()];
-  const seenIds = new Set(cameras.map((c) => c.id));
-  const seenPoles = new Set(cameras.map((c) => `${c.providerId}:${c.lat.toFixed(3)},${c.lon.toFixed(3)}`));
-
-  function addCam(cam, { dedupePrecision = 3 } = {}) {
-    if (!cam.id || seenIds.has(cam.id)) return false;
-    if (!Number.isFinite(cam.lat) || !Number.isFinite(cam.lon)) return false;
-    if (cam.lat < -90 || cam.lat > 90 || cam.lon < -180 || cam.lon > 180) return false;
-    if (Math.abs(cam.lat) < 0.0001 && Math.abs(cam.lon) < 0.0001) return false;
-
-    if (dedupePrecision !== null) {
-      const poleKey = `${cam.providerId}:${cam.lat.toFixed(dedupePrecision)},${cam.lon.toFixed(dedupePrecision)}`;
-      if (seenPoles.has(poleKey)) return false;
-      seenPoles.add(poleKey);
-    }
-
-    seenIds.add(cam.id);
-    cameras.push({
-      ...cam,
-      lat: Number(cam.lat.toFixed(5)),
-      lon: Number(cam.lon.toFixed(5)),
-    });
-    return true;
+function validateCommittedCatalog() {
+  const catalog = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'catalog.json'), 'utf8'));
+  const providers = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'providers.json'), 'utf8'));
+  if (!Array.isArray(catalog.cameras) || catalog.cameras.length < MIN_CAMERAS) {
+    throw new Error(`Committed catalog has ${catalog.cameras?.length || 0} cameras (< ${MIN_CAMERAS})`);
   }
-
-  // 1. Ingest Live-Environment-Streams (CC BY 4.0)
-  const lesPath = '/tmp/ref-les/streams.geojson';
-  if (fs.existsSync(lesPath)) {
-    const les = JSON.parse(fs.readFileSync(lesPath, 'utf8'));
-    let caltransCount = 0;
-    const usDotPerFamily = {};
-    let lesIdx = 0;
-
-    for (const f of les.features) {
-      lesIdx++;
-      const p = f.properties || {};
-      const coords = f.geometry?.coordinates;
-      if (!Array.isArray(coords) || coords.length < 2) continue;
-      const lon = Number(coords[0]);
-      const lat = Number(coords[1]);
-      const streamUrl = String(p.url || '');
-      const fam = String(p.source_family || '');
-      const cc = String(p.country_code || '');
-      const rawName = String(p.name || `Live Camera ${lesIdx}`);
-      const nameParts = rawName.split(' - ').map((s) => s.trim()).filter(Boolean);
-      const cityLabel = nameParts.length >= 2 ? nameParts[1] : (COUNTRY_NAMES[cc] || cc);
-      const cleanLabel = nameParts.length >= 2 ? nameParts.slice(1).join(' — ') : rawName;
-
-      if (fam === 'vegvesen_video' && streamUrl.startsWith('https://')) {
-        addCam({
-          id: `no-vegvesen-${lesIdx}`,
-          name: cleanLabel,
-          country: 'Norway',
-          countryCode: 'NO',
-          city: cityLabel,
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'vegvesen-no',
-          sourceUrl: 'https://www.vegvesen.no/trafikkinformasjon/reiseinformasjon/webkamera/',
-          playbackUrl: streamUrl,
-          playbackType: 'hls',
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: !cameras.some((c) => c.providerId === 'vegvesen-no' && c.featured),
-        }, { dedupePrecision: 3 });
-      } else if (fam === 'hessen_mobil' && streamUrl.startsWith('https://')) {
-        addCam({
-          id: `de-hessen-${lesIdx}`,
-          name: cleanLabel,
-          country: 'Germany',
-          countryCode: 'DE',
-          city: 'Hesse',
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'hessen-mobil-de',
-          sourceUrl: 'https://verkehrsservice.hessen.de/',
-          playbackUrl: streamUrl,
-          playbackType: 'mp4',
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-        }, { dedupePrecision: null });
-      } else if (fam === 'tdx_city_cctv' && streamUrl.startsWith('https://')) {
-        addCam({
-          id: `tw-klcg-${lesIdx}`,
-          name: cleanLabel,
-          country: 'Taiwan',
-          countryCode: 'TW',
-          city: 'Keelung',
-          lat,
-          lon,
-          category: 'city',
-          providerId: 'keelung-tw',
-          sourceUrl: 'https://cctv.klcg.gov.tw/',
-          playbackUrl: streamUrl,
-          playbackType: 'mjpeg',
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: !cameras.some((c) => c.providerId === 'keelung-tw' && c.featured),
-        }, { dedupePrecision: 4 });
-      } else if (fam === 'trafficvision' && streamUrl.startsWith('https://')) {
-        addCam({
-          id: `th-doh-${lesIdx}`,
-          name: cleanLabel,
-          country: 'Thailand',
-          countryCode: 'TH',
-          city: cityLabel,
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'doh-th',
-          sourceUrl: 'https://www.highwaytraffic.go.th/',
-          playbackUrl: streamUrl,
-          playbackType: 'hls',
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: !cameras.some((c) => c.providerId === 'doh-th' && c.featured),
-        }, { dedupePrecision: 3 });
-      } else if (cc === 'ID') {
-        if (fam === 'cctv-cirebon' || streamUrl.startsWith('http://')) {
-          addCam({
-            id: `id-cirebon-${lesIdx}`,
-            name: cleanLabel,
-            country: 'Indonesia',
-            countryCode: 'ID',
-            city: 'Cirebon, West Java',
-            lat,
-            lon,
-            category: 'city',
-            providerId: 'dishub-cirebon-id',
-            sourceUrl: 'https://cirebonkota.go.id/',
-            playbackUrl: streamUrl,
-            playbackType: 'external',
-            status: 'external_only',
-            verifiedAt: VERIFIED_AT,
-            note: 'Upstream Cirebon Dishub server uses plain HTTP; linked externally to avoid insecure Mixed Content or unauthorized proxying.',
-          }, { dedupePrecision: 4 });
-        } else if (streamUrl.startsWith('https://')) {
-          addCam({
-            id: `id-dishub-${lesIdx}`,
-            name: cleanLabel,
-            country: 'Indonesia',
-            countryCode: 'ID',
-            city: cityLabel,
-            lat,
-            lon,
-            category: 'city',
-            providerId: 'dishub-id',
-            sourceUrl: 'https://cctv.jogjakota.go.id/',
-            playbackUrl: streamUrl,
-            playbackType: 'hls',
-            status: 'verified',
-            verifiedAt: VERIFIED_AT,
-            featured: fam === 'jogjakota_cctv' && !cameras.some((c) => c.providerId === 'dishub-id' && c.featured),
-          }, { dedupePrecision: 3 });
-        }
-      } else if (fam === 'caltrans' && streamUrl.startsWith('https://')) {
-        if (caltransCount < 420) {
-          const added = addCam({
-            id: `us-caltrans-${lesIdx}`,
-            name: cleanLabel,
-            country: 'United States',
-            countryCode: 'US',
-            city: `${cityLabel}, CA`,
-            lat,
-            lon,
-            category: 'traffic',
-            providerId: 'caltrans-hls',
-            sourceUrl: 'https://cwwp2.dot.ca.gov/vm/iframemap.htm',
-            playbackUrl: streamUrl,
-            playbackType: 'hls',
-            status: 'verified',
-            verifiedAt: VERIFIED_AT,
-            featured: /Golden Gate|Bay Bridge|Pacific Coast|Big Sur/i.test(rawName) && !cameras.some((c) => c.providerId === 'caltrans-hls' && c.featured),
-          }, { dedupePrecision: 2 });
-          if (added) caltransCount++;
-        }
-      } else if (cc === 'US' && streamUrl.startsWith('https://')) {
-        usDotPerFamily[fam] = usDotPerFamily[fam] || 0;
-        if (usDotPerFamily[fam] < 130) {
-          const added = addCam({
-            id: `us-dot-${lesIdx}`,
-            name: cleanLabel,
-            country: 'United States',
-            countryCode: 'US',
-            city: cityLabel,
-            lat,
-            lon,
-            category: 'traffic',
-            providerId: 'us-dot-hls',
-            sourceUrl: 'https://github.com/william-ricchiuti/Live-Environment-Streams',
-            playbackUrl: streamUrl,
-            playbackType: 'hls',
-            status: 'verified',
-            verifiedAt: VERIFIED_AT,
-            featured: fam === 'goakamai_hdot' && !cameras.some((c) => c.providerId === 'us-dot-hls' && c.featured),
-          }, { dedupePrecision: 2 });
-          if (added) usDotPerFamily[fam]++;
-        }
-      }
-    }
+  const s = catalog.summary;
+  if (s.totalRegisteredCameras !== catalog.cameras.length) {
+    throw new Error('Summary totalRegisteredCameras mismatch');
   }
-
-  // 2. Ingest strictly allowlisted Open Government agencies from verified catalog
-  const atlasPath = '/tmp/ref-atlas/data/cameras.json';
-  if (fs.existsSync(atlasPath)) {
-    const raw = JSON.parse(fs.readFileSync(atlasPath, 'utf8'));
-    let nycCount = 0;
-    let pnwCount = 0;
-
-    for (const c of raw) {
-      const lat = Number(c.lat);
-      const lon = Number(c.lon);
-
-      if (c.src === 'TfL JamCams') {
-        const videoUrl = c.video && String(c.video).startsWith('https://') ? c.video : null;
-        const imgUrl = c.img && String(c.img).startsWith('https://') ? c.img : null;
-        if (!videoUrl && !imgUrl) continue;
-        const isIconic = /Westminster|Tower Bridge|Piccadilly|Trafalgar|Waterloo|Parliament|Oxford Circus/i.test(c.name);
-        addCam({
-          id: `gb-${c.id}`,
-          name: c.name,
-          country: 'United Kingdom',
-          countryCode: 'GB',
-          city: 'London',
-          lat,
-          lon,
-          category: isIconic ? 'city' : 'traffic',
-          providerId: 'tfl-jamcams',
-          sourceUrl: 'https://tfl.gov.uk/traffic/status/',
-          playbackUrl: videoUrl || imgUrl,
-          playbackType: videoUrl ? 'mp4' : 'image',
-          fallbackUrl: imgUrl,
-          refreshSeconds: 300,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Tower Bridge|Westminster Bridge/i.test(c.name) && !cameras.some((x) => x.providerId === 'tfl-jamcams' && x.featured),
-        }, { dedupePrecision: 4 });
-      } else if (c.src === 'Digitraffic Finland' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Finland',
-          countryCode: 'FI',
-          city: inferCityFromName(c.name, 'Finland'),
-          lat,
-          lon,
-          category: 'weather',
-          providerId: 'digitraffic-fi',
-          sourceUrl: 'https://liikennetilanne.fintraffic.fi/kelikamerat/',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 600,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Rovaniemi/i.test(c.name) && !cameras.some((x) => x.providerId === 'digitraffic-fi' && x.featured),
-        }, { dedupePrecision: 2 });
-      } else if (c.src === 'Vegagerðin' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Iceland',
-          countryCode: 'IS',
-          city: c.name.split(':')[0]?.trim() || 'Iceland',
-          lat,
-          lon,
-          category: 'weather',
-          providerId: 'vegagerdin-is',
-          sourceUrl: 'https://umferdin.is/en/cameras',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 600,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Reykjanesbraut|Hellisheiði/i.test(c.name) && !cameras.some((x) => x.providerId === 'vegagerdin-is' && x.featured),
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'DriveBC') {
-        const numId = String(c.id).replace(/^bc-/, '');
-        if (!/^\d+$/.test(numId)) continue;
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Canada',
-          countryCode: 'CA',
-          city: 'British Columbia',
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'drivebc-ca',
-          sourceUrl: `https://www.drivebc.ca/cameras/${numId}`,
-          playbackUrl: `https://www.drivebc.ca/images/${numId}.jpg`,
-          fallbackUrl: c.img && String(c.img).startsWith('https://') ? c.img : null,
-          playbackType: 'image',
-          refreshSeconds: 600,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Lions Gate|Sea to Sky|Rogers Pass/i.test(c.name) && !cameras.some((x) => x.providerId === 'drivebc-ca' && x.featured),
-        }, { dedupePrecision: 2 });
-      } else if (c.src === 'HK Transport Dept' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name.replace(/\s*\[[A-Z0-9]+\]\s*$/, ''),
-          country: 'Hong Kong',
-          countryCode: 'HK',
-          city: 'Hong Kong',
-          lat,
-          lon,
-          category: 'city',
-          providerId: 'hktd-hk',
-          sourceUrl: 'https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 120,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Cross Harbour Tunnel|Gloucester Road|Tsing Ma/i.test(c.name) && !cameras.some((x) => x.providerId === 'hktd-hk' && x.featured),
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'Kyoto Official Tourism' && String(c.embed || '').startsWith('https://www.youtube-nocookie.com/embed/')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Japan',
-          countryCode: 'JP',
-          city: 'Kyoto',
-          lat,
-          lon,
-          category: 'scenic',
-          providerId: 'kyoto-tourism-jp',
-          sourceUrl: c.url,
-          playbackUrl: c.embed,
-          fallbackUrl: c.img,
-          playbackType: 'embed',
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Fushimi Inari/i.test(c.name),
-          note: c.location_note || 'Official Kyoto City Tourism Association YouTube live camera.',
-        }, { dedupePrecision: null });
-      } else if (c.src === 'Osaka Prefecture Rivers' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Japan',
-          countryCode: 'JP',
-          city: 'Osaka Prefecture',
-          lat,
-          lon,
-          category: 'water',
-          providerId: 'osaka-rivers-jp',
-          sourceUrl: c.url,
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 300,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'Hyogo Prefecture Rivers' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Japan',
-          countryCode: 'JP',
-          city: 'Hyogo Prefecture',
-          lat,
-          lon,
-          category: 'water',
-          providerId: 'hyogo-rivers-jp',
-          sourceUrl: c.url,
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 300,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-        }, { dedupePrecision: 2 });
-      } else if (c.src === 'Live Traffic NSW' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Australia',
-          countryCode: 'AU',
-          city: 'New South Wales',
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'nsw-traffic-au',
-          sourceUrl: 'https://www.livetraffic.com/',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 60,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Harbour Bridge|Anzac Bridge/i.test(c.name) && !cameras.some((x) => x.providerId === 'nsw-traffic-au' && x.featured),
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'QLDTraffic' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'Australia',
-          countryCode: 'AU',
-          city: 'Queensland',
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'qld-traffic-au',
-          sourceUrl: 'https://qldtraffic.qld.gov.au/',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 60,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'NZTA' && String(c.img || '').startsWith('https://')) {
-        addCam({
-          id: c.id,
-          name: c.name,
-          country: 'New Zealand',
-          countryCode: 'NZ',
-          city: 'New Zealand',
-          lat,
-          lon,
-          category: 'traffic',
-          providerId: 'nzta-nz',
-          sourceUrl: 'https://www.journeys.nzta.govt.nz/highway-conditions',
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 300,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: /Harbour Bridge|Homer Tunnel/i.test(c.name) && !cameras.some((x) => x.providerId === 'nzta-nz' && x.featured),
-        }, { dedupePrecision: 3 });
-      } else if (c.src === 'USGS HIVIS' && String(c.img || '').startsWith('https://')) {
-        const prefix = String(c.id).replace(/^usgs-/, '').split('_')[0];
-        const isoCode = prefix === 'PR' ? 'PR' : prefix === 'GU' ? 'GU' : 'US';
-        const countryName = COUNTRY_NAMES[isoCode];
-        const cleanTitle = String(c.name).split('Monitoring location')[0].trim() || c.name;
-        addCam({
-          id: c.id,
-          name: cleanTitle,
-          country: countryName,
-          countryCode: isoCode,
-          city: isoCode === 'PR' ? 'Puerto Rico' : isoCode === 'GU' ? 'Guam' : `${prefix}, USA`,
-          lat,
-          lon,
-          category: 'water',
-          providerId: 'usgs-hivis',
-          sourceUrl: c.url,
-          playbackUrl: c.img,
-          playbackType: 'image',
-          refreshSeconds: 900,
-          status: 'verified',
-          verifiedAt: VERIFIED_AT,
-          featured: isoCode === 'PR' && !cameras.some((x) => x.countryCode === 'PR' && x.featured),
-        }, { dedupePrecision: 2 });
-      } else if (c.src === 'NYC DOT' && String(c.img || '').startsWith('https://')) {
-        if (nycCount < 320) {
-          const added = addCam({
-            id: c.id,
-            name: c.name,
-            country: 'United States',
-            countryCode: 'US',
-            city: 'New York City, NY',
-            lat,
-            lon,
-            category: 'city',
-            providerId: 'nycdot-us',
-            sourceUrl: 'https://webcams.nyctmc.org/',
-            playbackUrl: c.img,
-            playbackType: 'image',
-            refreshSeconds: 10,
-            status: 'verified',
-            verifiedAt: VERIFIED_AT,
-            featured: /Times Sq|5 Ave @ 42|Brooklyn Bridge/i.test(c.name) && !cameras.some((x) => x.providerId === 'nycdot-us' && x.featured),
-          }, { dedupePrecision: 3 });
-          if (added) nycCount++;
-        }
-      } else if ((c.src === 'WSDOT' || c.src === 'ODOT TripCheck') && String(c.img || '').startsWith('https://')) {
-        if (pnwCount < 340) {
-          const safeImg = String(c.img).replace(/ /g, '%20');
-          const added = addCam({
-            id: c.id,
-            name: c.name,
-            country: 'United States',
-            countryCode: 'US',
-            city: c.src === 'WSDOT' ? 'Washington, USA' : 'Oregon, USA',
-            lat,
-            lon,
-            category: 'traffic',
-            providerId: 'wsdot-odot-us',
-            sourceUrl: c.src === 'WSDOT' ? 'https://wsdot.com/travel/real-time/map' : 'https://tripcheck.com/',
-            playbackUrl: safeImg,
-            playbackType: 'image',
-            refreshSeconds: 180,
-            status: 'verified',
-            verifiedAt: VERIFIED_AT,
-          }, { dedupePrecision: 2 });
-          if (added) pnwCount++;
-        }
-      }
-    }
+  if (s.totalInPagePlayable !== s.verifiedPlayableFeeds + s.dynamicLiveFeeds) {
+    throw new Error('Summary totalInPagePlayable mismatch');
   }
-
-  return cameras;
-}
-
-fs.mkdirSync(DATA_DIR, { recursive: true });
-
-let cameras;
-let providers;
-
-if (validateOnly && fs.existsSync(CATALOG_OUT) && fs.existsSync(PROVIDERS_OUT)) {
-  providers = JSON.parse(fs.readFileSync(PROVIDERS_OUT, 'utf8'));
-  const existing = JSON.parse(fs.readFileSync(CATALOG_OUT, 'utf8'));
-  cameras = existing.cameras;
-} else {
-  providers = PROVIDERS;
-  cameras = ingestOpenDatasets();
-}
-
-// Strict validation pass
-const providerIds = new Set(providers.map((p) => p.id));
-for (const cam of cameras) {
-  if (!providerIds.has(cam.providerId)) {
-    throw new Error(`Invalid providerId ${cam.providerId} on camera ${cam.id}`);
+  if (s.periodicSnapshotCameras !== s.staticSnapshotCameras + s.dynamicSnapshotCameras) {
+    throw new Error('Summary periodicSnapshotCameras mismatch');
   }
-  const prov = providers.find((p) => p.id === cam.providerId);
-  if (!prov.embedPermitted && cam.playbackType !== 'external') {
-    throw new Error(`Provider ${prov.id} forbids embedding, but camera ${cam.id} has playbackType=${cam.playbackType}`);
-  }
-  if (cam.playbackType !== 'external' && !cam.dynamicResolver && (!cam.playbackUrl || !cam.playbackUrl.startsWith('https://'))) {
-    throw new Error(`Camera ${cam.id} must have an https:// playbackUrl (got ${cam.playbackUrl})`);
-  }
-}
-
-const summary = buildSummary(cameras, providers);
-
-if (!validateOnly) {
-  fs.writeFileSync(PROVIDERS_OUT, JSON.stringify(providers, null, 2), 'utf8');
-  fs.writeFileSync(
-    CATALOG_OUT,
-    JSON.stringify(
-      {
-        generatedAt: VERIFIED_AT,
-        version: '1.0.0',
-        summary,
-        cameras,
-      },
-      null,
-      0
-    ),
-    'utf8'
+  console.log(
+    `[catalog:validate] OK: ${catalog.cameras.length} cameras across ${s.supportedCountriesCount} countries & ${providers.length} providers.`
   );
 }
 
-console.log('=== WorldCam Catalog Summary ===');
-console.log(JSON.stringify(summary, null, 2));
-console.log('Catalog file size (KB):', Math.round(fs.statSync(CATALOG_OUT).size / 1024));
+async function main() {
+  if (VALIDATE_ONLY) {
+    validateCommittedCatalog();
+    return;
+  }
+
+  const lock = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'sources-lock.json'), 'utf8'));
+  const providers = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'providers-registry.json'), 'utf8'));
+  const providerById = new Map(providers.map((p) => [p.id, p]));
+
+  const archiveFiles = new Map();
+  for (const archive of lock.archives) {
+    archiveFiles.set(archive.id, await ensureVerifiedArchive(archive));
+  }
+
+  const cameras = [];
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  const seenPoles = new Set();
+
+  function addCamera(raw, { dedupePole = false } = {}) {
+    const prov = providerById.get(raw.providerId);
+    if (!prov) {
+      throw new Error(`Unknown providerId "${raw.providerId}" on camera "${raw.id}"`);
+    }
+
+    const lat = Number(raw.lat ?? raw.latitude);
+    const lon = Number(raw.lon ?? raw.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return;
+    if (Math.abs(lat) < 0.0001 && Math.abs(lon) < 0.0001) return;
+
+    const status = raw.status === 'live' ? 'verified' : raw.status;
+    const playbackType = raw.playbackType ?? raw.streamType;
+    const playbackUrl = raw.playbackUrl ?? raw.streamUrl ?? null;
+    const sourceUrl = raw.sourceUrl ?? raw.officialPageUrl ?? prov.website;
+
+    if ((status === 'verified' || status === 'dynamic') && playbackType !== 'external') {
+      if (!raw.dynamicResolver && (!playbackUrl || !playbackUrl.startsWith('https://'))) {
+        return;
+      }
+    }
+
+    if (seenIds.has(raw.id)) return;
+    if (playbackUrl && playbackType !== 'external' && seenUrls.has(playbackUrl)) return;
+
+    if (dedupePole) {
+      const poleKey = `${raw.providerId}:${lat.toFixed(4)}:${lon.toFixed(4)}`;
+      if (seenPoles.has(poleKey)) return;
+      seenPoles.add(poleKey);
+    }
+
+    seenIds.add(raw.id);
+    if (playbackUrl && playbackType !== 'external') seenUrls.add(playbackUrl);
+
+    let dynamicResolver = raw.dynamicResolver ?? null;
+    let dynamicKey = raw.dynamicKey ?? null;
+    if (typeof dynamicResolver === 'string' && dynamicResolver.startsWith('singapore-lta:')) {
+      dynamicKey = dynamicResolver.split(':')[1];
+      dynamicResolver = 'singapore-lta';
+    }
+
+    const featured = Boolean(raw.featured || (raw.tags && raw.tags.includes('featured')));
+    const playable = (status === 'verified' || status === 'dynamic') && playbackType !== 'external';
+
+    const cam = {
+      id: raw.id,
+      name: String(raw.name).trim(),
+      country: raw.country,
+      countryCode: raw.countryCode,
+      city: String(raw.city || 'Regional').trim(),
+      ...(raw.region ? { region: String(raw.region).trim() } : {}),
+      ...(raw.continent ? { continent: raw.continent } : {}),
+      lat: Number(lat.toFixed(6)),
+      lon: Number(lon.toFixed(6)),
+      category: normalizeCategory(raw.category),
+      providerId: prov.id,
+      sourceUrl,
+      playbackUrl: status === 'external_only' ? sourceUrl : playbackUrl,
+      playbackType,
+      ...(raw.fallbackUrl ? { fallbackUrl: raw.fallbackUrl } : {}),
+      ...(raw.previewUrl ? { previewUrl: raw.previewUrl } : {}),
+      ...((raw.refreshSeconds ?? raw.refreshIntervalSec)
+        ? { refreshSeconds: raw.refreshSeconds ?? raw.refreshIntervalSec }
+        : {}),
+      ...(dynamicResolver ? { dynamicResolver, dynamicKey } : {}),
+      status,
+      verifiedAt: raw.lastVerifiedAt || BUILD_TIMESTAMP,
+      lastReviewedAt: BUILD_TIMESTAMP,
+      lastVerifiedAt: raw.lastVerifiedAt || BUILD_TIMESTAMP,
+      lastSuccessAt: playable ? raw.lastSuccessAt ?? null : null,
+      browserVerified: Boolean(raw.browserVerified ?? false),
+      verificationMethod: raw.verificationMethod || inferVerificationMethod({ status, playbackType }),
+      ...(raw.verificationError ? { verificationError: raw.verificationError } : {}),
+      nextCheckAfter: NEXT_CHECK_AFTER,
+      ...(featured ? { featured: true } : {}),
+      ...(raw.note || raw.verificationError
+        ? { note: raw.note || raw.verificationError }
+        : {}),
+      ...(raw.tags?.length ? { tags: Array.from(new Set(raw.tags)) } : {}),
+    };
+
+    cameras.push(cam);
+  }
+
+  // 1. Curated Landmarks & Direct Agency Portals
+  const curated = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'curated-landmarks.json'), 'utf8'));
+  for (const c of curated.cameras) addCamera(c);
+
+  // 2. USGS Volcanoes (HVO + AshCam API)
+  const usgsVolcanoes = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'usgs-volcanoes.json'), 'utf8'));
+  for (const c of usgsVolcanoes.cameras) addCamera({ ...c, providerId: 'usgs-volcanoes' });
+
+  // 3. Norway Statens vegvesen OGC Arctic & Fjord Cameras
+  const vegvesenNo = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'vegvesen-norway.json'), 'utf8'));
+  for (const c of vegvesenNo.cameras) addCamera({ ...c, providerId: 'vegvesen-no' });
+
+  // 4. City of Calgary Open Data (Socrata k7p9-kppz)
+  const calgary = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'calgary-open-data.json'), 'utf8'));
+  for (const c of calgary.cameras) {
+    addCamera({
+      id: c.id,
+      name: c.name,
+      city: 'Calgary',
+      region: 'Alberta',
+      country: 'Canada',
+      countryCode: 'CA',
+      continent: 'North America',
+      latitude: c.latitude,
+      longitude: c.longitude,
+      category: 'traffic',
+      streamType: 'image',
+      streamUrl: c.streamUrl,
+      previewUrl: c.streamUrl,
+      officialPageUrl: 'https://data.calgary.ca/Transportation-Transit/Traffic-Cameras/k7p9-kppz',
+      providerId: 'calgary-ca',
+      status: 'live',
+      refreshIntervalSec: 60,
+      tags: ['calgary', 'alberta', 'canada', 'open-data'],
+    });
+  }
+
+  // 5. Open Data Hub South Tyrol & Autobrennero CC0 Webcams (Italy)
+  const southTyrol = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'opendatahub-southtyrol.json'), 'utf8'));
+  for (const c of southTyrol.cameras) {
+    addCamera({
+      id: c.id,
+      name: c.name,
+      city: c.city,
+      region: c.region,
+      country: 'Italy',
+      countryCode: 'IT',
+      continent: 'Europe',
+      latitude: c.latitude,
+      longitude: c.longitude,
+      category: c.category,
+      streamType: 'image',
+      streamUrl: c.streamUrl,
+      previewUrl: c.streamUrl,
+      officialPageUrl: 'https://www.autobrennero.it/en/on-the-road/realtime-traffic/webcam/',
+      providerId: 'opendatahub-it',
+      status: 'live',
+      refreshIntervalSec: 240,
+      featured: Boolean(c.featured),
+      tags: ['italy', 'alps', 'dolomites', 'cc0'],
+    });
+  }
+
+  // 6. SIATA Medellín & Valle de Aburrá Environmental Cameras (Colombia)
+  const siata = JSON.parse(fs.readFileSync(path.join(UPSTREAM_DIR, 'siata-medellin.json'), 'utf8'));
+  for (const c of siata.cameras) {
+    addCamera({
+      id: c.id,
+      name: c.name,
+      city: c.city,
+      region: c.region,
+      country: 'Colombia',
+      countryCode: 'CO',
+      continent: 'South America',
+      latitude: c.latitude,
+      longitude: c.longitude,
+      category: c.category,
+      streamType: 'image',
+      streamUrl: c.streamUrl,
+      previewUrl: c.streamUrl,
+      officialPageUrl: 'https://siata.gov.co/',
+      providerId: 'siata-co',
+      status: 'live',
+      refreshIntervalSec: 300,
+      featured: Boolean(c.featured),
+      tags: ['medellin', 'andes', 'colombia', 'siata'],
+    });
+  }
+
+  // 7. Live-Environment-Streams (CC BY 4.0) — HLS, MP4 & MJPEG Live Video Streams
+  const lesGeoJson = JSON.parse(archiveFiles.get('live-environment-streams').get('streams.geojson'));
+  const lesByFamily = new Map();
+  for (const feat of lesGeoJson.features) {
+    const sf = feat.properties?.source_family;
+    if (!sf) continue;
+    if (!lesByFamily.has(sf)) lesByFamily.set(sf, []);
+    lesByFamily.get(sf).push(feat);
+  }
+
+  // 7a. Hessen Mobil Germany (MP4)
+  for (const feat of lesByFamily.get('hessen_mobil') || []) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const rawName = feat.properties.name.replace(/^Germany\s*-\s*Hessen\s*-\s*/i, '');
+    addCamera({
+      id: `de-hessen-${cleanSlug(rawName)}`,
+      name: `Hessen Autobahn — ${rawName}`,
+      city: rawName.split('|')[1]?.trim() || 'Frankfurt Rhine-Main',
+      region: 'Hesse',
+      country: 'Germany',
+      countryCode: 'DE',
+      continent: 'Europe',
+      lat,
+      lon,
+      category: 'traffic',
+      playbackType: 'mp4',
+      playbackUrl: feat.properties.url,
+      sourceUrl: 'https://verkehrsservice.hessen.de/',
+      providerId: 'hessen-mobil-de',
+      status: 'verified',
+      tags: ['autobahn', 'hessen', 'mp4', 'germany'],
+    });
+  }
+
+  // 7b. Norway Statens vegvesen HLS Video Streams (all 106 nationwide)
+  for (const feat of lesByFamily.get('vegvesen_video') || []) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const cleanName = feat.properties.name.replace(/^NO\s*-\s*/i, '');
+    const region = cleanName.split('-')[0]?.trim() || 'Norway';
+    const camCode = feat.properties.url.match(/\/public\/([^/]+)\/manifest\.m3u8/)?.[1];
+    const fallbackImg = camCode ? `https://kamera.atlas.vegvesen.no/public/${camCode}/orig.jpg` : undefined;
+    addCamera(
+      {
+        id: `no-hls-${cleanSlug(camCode || cleanName)}`,
+        name: cleanName,
+        city: region,
+        region,
+        country: 'Norway',
+        countryCode: 'NO',
+        continent: 'Europe',
+        lat,
+        lon,
+        category: 'traffic',
+        playbackType: 'hls',
+        playbackUrl: feat.properties.url,
+        fallbackUrl: fallbackImg,
+        previewUrl: fallbackImg,
+        sourceUrl: 'https://www.vegvesen.no/trafikkinformasjon/reiseinformasjon/webkamera/',
+        providerId: 'vegvesen-no',
+        status: 'verified',
+        tags: ['norway', 'hls', 'scandinavia', 'vegvesen'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 7c. Taiwan Keelung City Live MJPEG Streams (all 63)
+  for (const feat of lesByFamily.get('tdx_city_cctv') || []) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const urlNorm = feat.properties.url.replace('https://CCTV.KLCG.GOV.TW:443/', 'https://cctv.klcg.gov.tw/');
+    const code = urlNorm.split('/').pop();
+    addCamera(
+      {
+        id: `tw-keelung-${cleanSlug(code)}`,
+        name: feat.properties.name.replace(/^TW\s*-\s*Keelung\s*-\s*/i, 'Keelung Harbor City — '),
+        city: 'Keelung',
+        region: 'Keelung',
+        country: 'Taiwan',
+        countryCode: 'TW',
+        continent: 'Asia',
+        lat,
+        lon,
+        category: 'city',
+        playbackType: 'mjpeg',
+        playbackUrl: urlNorm,
+        sourceUrl: 'https://cctv.klcg.gov.tw/',
+        providerId: 'keelung-tw',
+        status: 'verified',
+        tags: ['keelung', 'taiwan', 'mjpeg', 'live-video'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 7d. Thailand Department of Highways (TrafficVision HLS — sample 45)
+  for (const feat of sampleGeographically(
+    lesByFamily.get('trafficvision') || [],
+    45,
+    (f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]
+  )) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const cleanName = feat.properties.name.replace(/^TH\s*-\s*/i, '');
+    const region = cleanName.split('-')[0]?.trim() || 'Thailand';
+    addCamera(
+      {
+        id: `th-doh-${cleanSlug(cleanName)}`,
+        name: `Thailand Highway — ${cleanName}`,
+        city: region,
+        region,
+        country: 'Thailand',
+        countryCode: 'TH',
+        continent: 'Asia',
+        lat,
+        lon,
+        category: 'traffic',
+        playbackType: 'hls',
+        playbackUrl: feat.properties.url,
+        sourceUrl: 'https://www.highwaytraffic.go.th/',
+        providerId: 'doh-th',
+        status: 'verified',
+        tags: ['thailand', 'hls', 'southeast-asia'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 7e. Indonesian Municipal Dishub HLS Streams
+  const idHttpsFamilies = [
+    ['cctv-jogjakota', 'Yogyakarta', 'DI Yogyakarta', 25],
+    ['atcs-denpasar', 'Denpasar', 'Bali', 25],
+    ['atcs-bandung', 'Bandung', 'West Java', 15],
+    ['cctv-magelang', 'Magelang', 'Central Java', 12],
+    ['cctv-salatiga', 'Salatiga', 'Central Java', 10],
+    ['cctv-wonosobo', 'Wonosobo', 'Central Java', 10],
+  ];
+  for (const [sf, city, region, cap] of idHttpsFamilies) {
+    const picked = sampleGeographically(
+      (lesByFamily.get(sf) || []).filter((f) => String(f.properties.url || '').startsWith('https://')),
+      cap,
+      (f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]
+    );
+    for (const feat of picked) {
+      const [lon, lat] = feat.geometry.coordinates;
+      const cleanName = feat.properties.name.replace(/^ID\s*-\s*/i, '');
+      addCamera(
+        {
+          id: `id-${sf}-${cleanSlug(cleanName)}`,
+          name: cleanName,
+          city,
+          region,
+          country: 'Indonesia',
+          countryCode: 'ID',
+          continent: 'Asia',
+          lat,
+          lon,
+          category: 'city',
+          playbackType: 'hls',
+          playbackUrl: feat.properties.url,
+          sourceUrl: 'https://cctv.jogjakota.go.id/',
+          providerId: 'dishub-id',
+          status: 'verified',
+          tags: ['indonesia', city.toLowerCase(), 'hls', 'dishub'],
+        },
+        { dedupePole: true }
+      );
+    }
+  }
+  for (const feat of (lesByFamily.get('cctv-cirebon') || []).slice(0, 2)) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const cleanName = feat.properties.name.replace(/^ID\s*-\s*/i, '');
+    addCamera({
+      id: `id-cirebon-${cleanSlug(cleanName)}`,
+      name: `${cleanName} (Plain HTTP Upstream)`,
+      city: 'Cirebon',
+      region: 'West Java',
+      country: 'Indonesia',
+      countryCode: 'ID',
+      continent: 'Asia',
+      lat,
+      lon,
+      category: 'traffic',
+      playbackType: 'external',
+      sourceUrl: 'https://cirebonkota.go.id/',
+      providerId: 'dishub-cirebon-id',
+      status: 'external_only',
+      note: 'Upstream stream uses unencrypted http://; linked externally rather than proxied.',
+      tags: ['indonesia', 'cirebon'],
+    });
+  }
+
+  // 7f. Caltrans HLS Live Video (sample 160 across California)
+  for (const feat of sampleGeographically(
+    lesByFamily.get('caltrans') || [],
+    160,
+    (f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]
+  )) {
+    const [lon, lat] = feat.geometry.coordinates;
+    const cleanName = feat.properties.name.replace(/^US\s*-\s*CA\s*-\s*/i, '');
+    addCamera(
+      {
+        id: `us-caltrans-hls-${cleanSlug(cleanName)}`,
+        name: `California — ${cleanName}`,
+        city: cleanName.split(':')[0]?.trim().slice(0, 40) || 'California',
+        region: 'California',
+        country: 'United States',
+        countryCode: 'US',
+        continent: 'North America',
+        lat,
+        lon,
+        category: 'traffic',
+        playbackType: 'hls',
+        playbackUrl: feat.properties.url,
+        sourceUrl: 'https://cwwp2.dot.ca.gov/vm/iframemap.htm',
+        providerId: 'caltrans-hls',
+        status: 'verified',
+        tags: ['california', 'caltrans', 'hls'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 7g. US State DOT Open HLS Networks (VA, MN, IA, MD, WA-Seattle, LA, DE, HI)
+  const usDotFamilies = [
+    ['goakamai_hdot', 'Honolulu', 'Hawaii', 40],
+    ['seattle_sdot', 'Seattle', 'Washington', 40],
+    ['vdot', 'Virginia', 'Virginia', 45],
+    ['mndot', 'Twin Cities', 'Minnesota', 45],
+    ['mdsha', 'Maryland', 'Maryland', 35],
+    ['iowa_dot', 'Iowa', 'Iowa', 35],
+    ['ladotd_511', 'Louisiana', 'Louisiana', 30],
+    ['deldot', 'Delaware', 'Delaware', 30],
+  ];
+  for (const [sf, defaultCity, stateName, cap] of usDotFamilies) {
+    const picked = sampleGeographically(
+      (lesByFamily.get(sf) || []).filter((f) => String(f.properties.url || '').startsWith('https://')),
+      cap,
+      (f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]
+    );
+    for (const feat of picked) {
+      const [lon, lat] = feat.geometry.coordinates;
+      const cleanName = feat.properties.name.replace(/^US\s*-\s*[A-Z]{2}\s*-\s*/i, '');
+      addCamera(
+        {
+          id: `us-${sf}-${cleanSlug(cleanName)}`,
+          name: `${stateName} — ${cleanName}`,
+          city: defaultCity,
+          region: stateName,
+          country: 'United States',
+          countryCode: 'US',
+          continent: 'North America',
+          lat,
+          lon,
+          category: sf === 'goakamai_hdot' || sf === 'seattle_sdot' ? 'city' : 'traffic',
+          playbackType: 'hls',
+          playbackUrl: feat.properties.url,
+          sourceUrl: 'https://github.com/william-ricchiuti/Live-Environment-Streams',
+          providerId: 'us-dot-hls',
+          status: 'verified',
+          tags: ['usa', stateName.toLowerCase().replace(/\s+/g, '-'), 'hls'],
+        },
+        { dedupePole: true }
+      );
+    }
+  }
+
+  // 8. Open-Webcam-Atlas — Verified Open Government Agencies Only (Pole-Deduplicated)
+  const atlasRaw = JSON.parse(archiveFiles.get('open-webcam-atlas').get('data/cameras.json'));
+  const atlasList = atlasRaw.cameras || atlasRaw;
+  const atlasBySrc = new Map();
+  for (const item of atlasList) {
+    if (!atlasBySrc.has(item.src)) atlasBySrc.set(item.src, []);
+    atlasBySrc.get(item.src).push(item);
+  }
+
+  // 8a. Transport for London (TfL) JamCams — all ~800 MP4 video + JPG fallback
+  for (const c of (atlasBySrc.get('TfL JamCams') || []).filter((x) => x.video && x.img)) {
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `London — ${c.name}`,
+        city: 'London',
+        region: 'Greater London',
+        country: 'United Kingdom',
+        countryCode: 'GB',
+        continent: 'Europe',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'city',
+        playbackType: 'mp4',
+        playbackUrl: c.video,
+        fallbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://tfl.gov.uk/traffic/status/',
+        providerId: 'tfl-jamcams',
+        status: 'verified',
+        refreshSeconds: 300,
+        featured: c.name.includes('Westminster') || c.name.includes('Tower Bridge') || c.name.includes('Piccadilly'),
+        tags: ['london', 'uk', 'tfl', 'jamcam', 'mp4'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8b. Fintraffic Digitraffic Finland (CC BY 4.0 — pole-deduplicated ~1,100 nationwide stations)
+  for (const c of atlasBySrc.get('Digitraffic Finland') || []) {
+    const isLapland = c.lat >= 66.5;
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Finland ${isLapland ? 'Lapland ' : ''}WeatherCam — ${c.name}`,
+        city: c.name.split(/[,/]/)[0]?.trim() || 'Finland',
+        region: isLapland ? 'Lapland' : 'Finland',
+        country: 'Finland',
+        countryCode: 'FI',
+        continent: 'Europe',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'weather',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://liikennetilanne.fintraffic.fi/',
+        providerId: 'digitraffic-fi',
+        status: 'verified',
+        refreshSeconds: c.refresh || 600,
+        tags: ['finland', 'nordic', 'cc-by-4.0', ...(isLapland ? ['arctic', 'lapland'] : [])],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8c. Vegagerðin Iceland (pole-deduplicated ring-road, fjord & highland cameras)
+  for (const c of atlasBySrc.get('Vegagerðin') || []) {
+    const place = c.name.split(':')[0]?.trim() || 'Iceland';
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Iceland — ${c.name}`,
+        city: place,
+        region: 'Iceland',
+        country: 'Iceland',
+        countryCode: 'IS',
+        continent: 'Europe',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'weather',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://umferdin.is/en/cameras',
+        providerId: 'vegagerdin-is',
+        status: 'verified',
+        refreshSeconds: c.refresh || 600,
+        tags: ['iceland', 'nordic', 'volcanic-island', 'weather'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8d. DriveBC Canada (OGL-BC — pole-deduplicated highway & mountain pass cams)
+  for (const c of atlasBySrc.get('DriveBC') || []) {
+    const shortTitle = c.name.split(':')[0]?.trim() || c.name.slice(0, 60);
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `British Columbia — ${shortTitle}`,
+        city: shortTitle.replace(/\s*-\s*[NSEW]$/i, '').trim(),
+        region: 'British Columbia',
+        country: 'Canada',
+        countryCode: 'CA',
+        continent: 'North America',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'weather',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: c.url || 'https://www.drivebc.ca/',
+        providerId: 'drivebc-ca',
+        status: 'verified',
+        refreshSeconds: c.refresh || 600,
+        tags: ['canada', 'british-columbia', 'rockies', 'drivebc'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8e. Hong Kong Transport Department (DATA.GOV.HK — pole-deduplicated)
+  for (const c of atlasBySrc.get('HK Transport Dept') || []) {
+    const cleanTitle = c.name.replace(/\s*\[[A-Z0-9]+\]\s*$/, '').trim();
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Hong Kong — ${cleanTitle}`,
+        city: 'Hong Kong',
+        region: 'Hong Kong SAR',
+        country: 'Hong Kong',
+        countryCode: 'HK',
+        continent: 'Asia',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'city',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://www.hkemobility.gov.hk/en/traffic-information/live/cctv',
+        providerId: 'hktd-hk',
+        status: 'verified',
+        refreshSeconds: 120,
+        tags: ['hong-kong', 'asia', 'open-data', 'city'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8f. Live Traffic NSW Australia (CC BY 4.0 AU)
+  for (const c of atlasBySrc.get('Live Traffic NSW') || []) {
+    const suburbMatch = c.name.match(/\(([^)]+)\)/);
+    const city = suburbMatch ? suburbMatch[1] : 'Sydney / NSW';
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `NSW — ${c.name.split(':')[0]?.trim() || c.name}`,
+        city,
+        region: 'New South Wales',
+        country: 'Australia',
+        countryCode: 'AU',
+        continent: 'Oceania',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'traffic',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://www.livetraffic.com/',
+        providerId: 'nsw-traffic-au',
+        status: 'verified',
+        refreshSeconds: 60,
+        tags: ['australia', 'sydney', 'nsw', 'cc-by-4.0'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8g. QLDTraffic Australia (CC BY 4.0 AU)
+  for (const c of atlasBySrc.get('QLDTraffic') || []) {
+    const locality = c.name.split('-')[0]?.trim() || 'Brisbane';
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Queensland — ${c.name}`,
+        city: locality,
+        region: 'Queensland',
+        country: 'Australia',
+        countryCode: 'AU',
+        continent: 'Oceania',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'traffic',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://qldtraffic.qld.gov.au/',
+        providerId: 'qld-traffic-au',
+        status: 'verified',
+        refreshSeconds: 60,
+        tags: ['australia', 'queensland', 'brisbane', 'cc-by-4.0'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8h. NZTA Waka Kotahi New Zealand (CC BY 4.0)
+  for (const c of atlasBySrc.get('NZTA') || []) {
+    const island = c.lat < -41.3 ? 'South Island' : 'North Island';
+    const city =
+      c.lat > -37.2
+        ? 'Auckland'
+        : c.lat > -41.4 && c.lat < -41.1
+        ? 'Wellington'
+        : c.lat < -44.8
+        ? 'Queenstown / Otago'
+        : 'Christchurch / Canterbury';
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `New Zealand — ${c.name}`,
+        city,
+        region: island,
+        country: 'New Zealand',
+        countryCode: 'NZ',
+        continent: 'Oceania',
+        lat: c.lat,
+        lon: c.lon,
+        category: c.lat < -44.0 ? 'scenic' : 'traffic',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://www.journeys.nzta.govt.nz/highway-conditions',
+        providerId: 'nzta-nz',
+        status: 'verified',
+        refreshSeconds: 300,
+        tags: ['new-zealand', 'oceania', 'nzta', 'cc-by-4.0'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8i. USGS HIVIS Hydrologic & Coastal Cameras (US Public Domain — including PR & GU territories!)
+  for (const c of atlasBySrc.get('USGS HIVIS') || []) {
+    const shortTitle = c.name.split(' Monitoring location')[0]?.trim() || c.name.slice(0, 70);
+    const stateCode = c.id.match(/^usgs-([A-Z]{2})_/)?.[1] || 'US';
+    const isPR = stateCode === 'PR' || c.country === 'PR';
+    const isGU = stateCode === 'GU' || c.country === 'GU';
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `USGS RiverCam — ${shortTitle}`,
+        city: shortTitle.split(' near ')[1]?.split(',')[0]?.trim() || shortTitle.slice(0, 32),
+        region: stateCode,
+        country: isPR ? 'Puerto Rico' : isGU ? 'Guam' : 'United States',
+        countryCode: isPR ? 'PR' : isGU ? 'GU' : 'US',
+        continent: isGU ? 'Oceania' : 'North America',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'water',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: c.url || 'https://apps.usgs.gov/hivis/',
+        providerId: 'usgs-hivis',
+        status: 'verified',
+        refreshSeconds: 900,
+        tags: ['usgs', 'river', 'hydrology', 'water', 'public-domain'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8j. Kyoto Official Tourism YouTube Live Cameras (all 23 official Kyoto shrines/temples/streets)
+  for (const c of atlasBySrc.get('Kyoto Official Tourism') || []) {
+    if (!c.embed) continue;
+    addCamera({
+      id: cleanSlug(c.id),
+      name: c.name,
+      city: 'Kyoto',
+      region: 'Kyoto Prefecture',
+      country: 'Japan',
+      countryCode: 'JP',
+      continent: 'Asia',
+      lat: c.lat,
+      lon: c.lon,
+      category: 'scenic',
+      playbackType: 'embed',
+      playbackUrl: c.embed,
+      previewUrl: c.img,
+      sourceUrl: c.url,
+      providerId: 'kyoto-tourism-jp',
+      status: 'verified',
+      featured: true,
+      tags: ['kyoto', 'japan', 'temple', 'shrine', 'live-video'],
+    });
+  }
+
+  // 8k. Osaka & Hyogo River Monitoring Cameras
+  for (const c of atlasBySrc.get('Osaka Prefecture Rivers') || []) {
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Osaka River — ${c.name}`,
+        city: 'Osaka',
+        region: 'Osaka Prefecture',
+        country: 'Japan',
+        countryCode: 'JP',
+        continent: 'Asia',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'water',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: c.url,
+        providerId: 'osaka-rivers-jp',
+        status: 'verified',
+        refreshSeconds: 300,
+        tags: ['osaka', 'japan', 'river', 'water'],
+      },
+      { dedupePole: true }
+    );
+  }
+  for (const c of atlasBySrc.get('Hyogo Prefecture Rivers') || []) {
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Hyogo / Kobe River & Dam — ${c.name}`,
+        city: 'Kobe',
+        region: 'Hyogo Prefecture',
+        country: 'Japan',
+        countryCode: 'JP',
+        continent: 'Asia',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'water',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: c.url,
+        providerId: 'hyogo-rivers-jp',
+        status: 'verified',
+        refreshSeconds: 300,
+        tags: ['kobe', 'hyogo', 'japan', 'dam', 'water'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 8l. WSDOT & ODOT TripCheck Pacific Northwest (sample 120 each)
+  for (const c of sampleGeographically(atlasBySrc.get('WSDOT') || [], 120, (x) => [x.lat, x.lon])) {
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Washington — ${c.name}`,
+        city: 'Washington State',
+        region: 'Washington',
+        country: 'United States',
+        countryCode: 'US',
+        continent: 'North America',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'traffic',
+        playbackType: 'image',
+        playbackUrl: c.img,
+        previewUrl: c.img,
+        sourceUrl: 'https://wsdot.com/travel/real-time/map',
+        providerId: 'wsdot-odot-us',
+        status: 'verified',
+        refreshSeconds: 120,
+        tags: ['washington', 'pacific-northwest', 'wsdot'],
+      },
+      { dedupePole: true }
+    );
+  }
+  for (const c of sampleGeographically(atlasBySrc.get('ODOT TripCheck') || [], 120, (x) => [x.lat, x.lon])) {
+    const safeImg = c.img.replace(/ /g, '%20');
+    addCamera(
+      {
+        id: cleanSlug(c.id),
+        name: `Oregon — ${c.name}`,
+        city: c.name.split('-')[0]?.trim() || 'Oregon',
+        region: 'Oregon',
+        country: 'United States',
+        countryCode: 'US',
+        continent: 'North America',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'traffic',
+        playbackType: 'image',
+        playbackUrl: safeImg,
+        previewUrl: safeImg,
+        sourceUrl: 'https://tripcheck.com/',
+        providerId: 'wsdot-odot-us',
+        status: 'verified',
+        refreshSeconds: 300,
+        tags: ['oregon', 'pacific-northwest', 'tripcheck'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 9. Gods-Eye-View (MIT) — City of Tallinn Municipal Cameras & Japan MLIT Nationwide River Cameras
+  const tallinnRaw = JSON.parse(archiveFiles.get('gods-eye-view').get('config/cctv_sources.tallinn.json'));
+  for (const c of tallinnRaw) {
+    if (!String(c.url || '').startsWith('https://ristmikud.tallinn.ee/')) continue;
+    addCamera(
+      {
+        id: `ee-${cleanSlug(c.id)}`,
+        name: `Tallinn — ${c.name}`,
+        city: 'Tallinn',
+        region: 'Harju County',
+        country: 'Estonia',
+        countryCode: 'EE',
+        continent: 'Europe',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'city',
+        playbackType: 'image',
+        playbackUrl: c.url,
+        previewUrl: c.url,
+        sourceUrl: 'https://ristmikud.tallinn.ee/',
+        providerId: 'tallinn-ee',
+        status: 'verified',
+        refreshSeconds: 60,
+        featured: c.name.includes('Viru väljak'),
+        tags: ['tallinn', 'estonia', 'baltic', 'city', 'open-data'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  const gevWorldRaw = JSON.parse(
+    archiveFiles.get('gods-eye-view').get('config/cctv_sources.world-image-cameras.json')
+  );
+  for (const c of gevWorldRaw) {
+    if (c.sourceKind !== 'mlit-river' || !String(c.url || '').startsWith('https://cam.river.go.jp/')) {
+      continue;
+    }
+    const jpPref = String(c.city || '').replace(/,\s*JP$/i, '').trim();
+    const enPref = JP_PREFECTURE_EN[jpPref] || 'Japan';
+    addCamera(
+      {
+        id: `jp-mlit-${cleanSlug(c.id.replace(/^world-jp-river-/, ''))}`,
+        name: `Japan RiverCam (${enPref}) — ${c.name}`,
+        city: enPref,
+        region: jpPref ? `${enPref} (${jpPref})` : enPref,
+        country: 'Japan',
+        countryCode: 'JP',
+        continent: 'Asia',
+        lat: c.lat,
+        lon: c.lon,
+        category: 'water',
+        playbackType: 'image',
+        playbackUrl: c.url,
+        previewUrl: c.url,
+        sourceUrl: 'https://www.river.go.jp/',
+        providerId: 'mlit-river-jp',
+        status: 'verified',
+        refreshSeconds: 600,
+        tags: ['japan', enPref.toLowerCase(), 'mlit', 'river', 'cc-by-4.0'],
+      },
+      { dedupePole: true }
+    );
+  }
+
+  // 10. Apply empirical real-browser verification overrides if data/upstream/verification-results.json exists
+  const verificationFile = path.join(UPSTREAM_DIR, 'verification-results.json');
+  if (fs.existsSync(verificationFile)) {
+    const verData = JSON.parse(fs.readFileSync(verificationFile, 'utf8'));
+    const byId = new Map(Object.entries(verData.results || {}));
+    let applied = 0;
+    for (const cam of cameras) {
+      const rec = byId.get(cam.id);
+      if (!rec) continue;
+      applied++;
+      if (rec.status) cam.status = rec.status === 'live' ? 'verified' : rec.status;
+      if (rec.lastVerifiedAt) {
+        cam.lastVerifiedAt = rec.lastVerifiedAt;
+        cam.verifiedAt = rec.lastVerifiedAt;
+      }
+      if (rec.lastSuccessAt !== undefined) cam.lastSuccessAt = rec.lastSuccessAt;
+      if (rec.browserVerified !== undefined) cam.browserVerified = rec.browserVerified;
+      if (rec.verificationMethod) cam.verificationMethod = rec.verificationMethod;
+      if (rec.verificationError) {
+        cam.verificationError = rec.verificationError;
+        if (cam.status === 'unavailable' && !cam.note) cam.note = rec.verificationError;
+      } else {
+        delete cam.verificationError;
+      }
+      if (rec.nextCheckAfter) cam.nextCheckAfter = rec.nextCheckAfter;
+      if (cam.status === 'unavailable') {
+        cam.browserVerified = false;
+      }
+    }
+    console.log(`[verification] Applied ${applied} empirical verification records from verification-results.json`);
+  }
+
+  if (cameras.length < MIN_CAMERAS) {
+    throw new Error(
+      `Shrink protection triggered: built ${cameras.length} cameras, expected at least ${MIN_CAMERAS}`
+    );
+  }
+
+  const summary = computeSummary(cameras, providers);
+
+  const catalog = {
+    version: '2.0.0',
+    generatedAt: BUILD_TIMESTAMP,
+    provenance: {
+      schemaVersion: lock.schemaVersion,
+      upstreamArchives: lock.archives.map((a) => ({
+        id: a.id,
+        repo: a.repo,
+        commitSha: a.commitSha,
+        sha256: a.sha256,
+        license: a.license,
+      })),
+    },
+    summary,
+    cameras,
+  };
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
+  fs.writeFileSync(path.join(OUT_DIR, 'providers.json'), `${JSON.stringify(providers, null, 2)}\n`);
+
+  console.log(
+    `[catalog:build] Generated WorldCam v${catalog.version}: ${summary.totalRegisteredCameras} total entries (${summary.totalInPagePlayable} playable in-page: ${summary.liveVideoCameras} live video + ${summary.periodicSnapshotCameras} periodic snapshots [${summary.staticSnapshotCameras} static + ${summary.dynamicSnapshotCameras} dynamic API], ${summary.externalLinkOnlyCameras} external_only, ${summary.knownUnavailableCameras} unavailable) across ${summary.supportedCountriesCount} countries & ${summary.supportedContinentsCount} continents.`
+  );
+}
+
+main().catch((err) => {
+  console.error('[catalog:build] Fatal error:', err);
+  process.exit(1);
+});

@@ -1,5 +1,6 @@
-/* WorldCam PWA Service Worker — Honest Offline App Shell & Metadata Cache */
-const CACHE_NAME = 'worldcam-shell-v1';
+/* WorldCam PWA Service Worker v2 — Honest Offline App Shell & Versioned Metadata Cache */
+const SW_VERSION = '2.0.0';
+const CACHE_NAME = `worldcam-shell-v${SW_VERSION}`;
 
 const PRECACHE_URLS = [
   '/',
@@ -9,7 +10,6 @@ const PRECACHE_URLS = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/data/providers.json',
-  '/data/catalog.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -23,19 +23,19 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.map((key) => {
-            if (key !== CACHE_NAME) {
-              return caches.delete(key);
-            }
-            return Promise.resolve(false);
-          })
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      const deletedOld = await Promise.all(
+        keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : Promise.resolve(false)))
+      );
+      await self.clients.claim();
+      if (deletedOld.some(Boolean)) {
+        const clients = await self.clients.matchAll({ type: 'window' });
+        for (const client of clients) {
+          client.postMessage({ type: 'WORLDCAM_SW_UPDATED', version: SW_VERSION });
+        }
+      }
+    })()
   );
 });
 
@@ -51,11 +51,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static catalog & app assets
+  // Network-first with cached fallback for /data/*.json so catalog updates appear immediately when online
+  if (url.pathname.startsWith('/data/')) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          const cached = await cache.match(request);
+          return cached || new Response('Offline', { status: 503 });
+        })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for immutable Next.js static chunks & icons
   if (
     url.pathname.startsWith('/_next/static/') ||
     url.pathname.startsWith('/icons/') ||
-    url.pathname.startsWith('/data/') ||
     url.pathname === '/manifest.webmanifest'
   ) {
     event.respondWith(
@@ -70,12 +89,9 @@ self.addEventListener('fetch', (event) => {
           })
           .catch(() => null);
 
-        if (cached) {
-          return cached;
-        }
+        if (cached) return cached;
         const net = await networkPromise;
-        if (net) return net;
-        return new Response('Offline', { status: 503 });
+        return net || new Response('Offline', { status: 503 });
       })
     );
     return;

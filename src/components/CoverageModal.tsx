@@ -20,7 +20,9 @@ export function CoverageModal({
   onClose,
   onSelectCountry,
 }: CoverageModalProps) {
-  const playableTotal = summary.verifiedPlayableFeeds + summary.dynamicLiveFeeds;
+  const playableTotal =
+    summary.totalInPagePlayable ??
+    summary.verifiedPlayableFeeds + summary.dynamicLiveFeeds;
 
   return (
     <div
@@ -57,45 +59,56 @@ export function CoverageModal({
         </div>
 
         <div className="overflow-y-auto p-5 space-y-6 text-xs">
-          {/* Transparent Metrics Distinguishing Registered vs Playable vs External/Unavailable */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* Transparent Metrics Distinguishing Live Video vs Periodic Snapshots vs External/Unavailable */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-              <div className="text-[11px] text-slate-400">Registered Public Cameras</div>
+              <div className="text-[11px] text-slate-400">Total Registered</div>
               <div className="mt-1 text-2xl font-bold text-white">
                 {summary.totalRegisteredCameras.toLocaleString()}
               </div>
               <div className="mt-0.5 text-[11px] text-slate-500">
-                Pole-deduplicated real coordinates
+                Pole-deduplicated real GPS
               </div>
             </div>
 
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-              <div className="text-[11px] text-emerald-300">Verified In-Page Playable</div>
+              <div className="text-[11px] text-emerald-300">Live Video Streams</div>
               <div className="mt-1 text-2xl font-bold text-emerald-300">
-                {playableTotal.toLocaleString()}
+                {(summary.liveVideoCameras ?? 0).toLocaleString()}
               </div>
               <div className="mt-0.5 text-[11px] text-emerald-400/80">
-                {summary.verifiedPlayableFeeds.toLocaleString()} static + {summary.dynamicLiveFeeds} dynamic API
+                HLS · MP4 · MJPEG · Live Embed
               </div>
             </div>
 
             <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3.5">
-              <div className="text-[11px] text-sky-300">Countries & Territories</div>
+              <div className="text-[11px] text-sky-300">Periodic Snapshots</div>
               <div className="mt-1 text-2xl font-bold text-sky-300">
-                {summary.supportedCountriesCount}
+                {(summary.periodicSnapshotCameras ?? 0).toLocaleString()}
               </div>
               <div className="mt-0.5 text-[11px] text-sky-400/80">
-                Across all 7 continents
+                {(summary.staticSnapshotCameras ?? 0).toLocaleString()} static +{' '}
+                {summary.dynamicSnapshotCameras ?? summary.dynamicLiveFeeds} dynamic API
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-              <div className="text-[11px] text-slate-400">Official Link / Outage</div>
+            <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3.5">
+              <div className="text-[11px] text-indigo-300">Global Footprint</div>
+              <div className="mt-1 text-2xl font-bold text-indigo-300">
+                {summary.supportedCountriesCount}
+              </div>
+              <div className="mt-0.5 text-[11px] text-indigo-400/80">
+                Countries · {summary.supportedContinentsCount ?? 7} continents
+              </div>
+            </div>
+
+            <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 sm:col-span-1">
+              <div className="text-[11px] text-slate-400">Portal Link / Offline</div>
               <div className="mt-1 text-2xl font-bold text-slate-200">
                 {summary.externalLinkOnlyCameras} / {summary.knownUnavailableCameras}
               </div>
               <div className="mt-0.5 text-[11px] text-slate-500">
-                Terms-restricted or operator-offline
+                {playableTotal.toLocaleString()} playable in-page
               </div>
             </div>
           </div>
@@ -106,8 +119,9 @@ export function CoverageModal({
               Actual Coverage by Country / Territory ({summary.supportedCountriesCount})
             </h3>
             <p className="mb-3 text-slate-400">
-              WorldCam excludes paid/keyed aggregators (such as Windy Webcams API) and consent-restricted portals
-              (such as foto-webcam.eu). Click any country below to filter and fly the 3D globe directly there.
+              WorldCam excludes paid/keyed aggregators (such as Windy Webcams API and webcamromania.ro) and
+              agreement-restricted feeds (such as NYC DOT hotlinking and foto-webcam.eu). Click any country below
+              to filter and fly the 3D globe directly there.
             </p>
             <div className="flex flex-wrap gap-2">
               {summary.countries.map((c) => (

@@ -70,6 +70,7 @@ export function WorldCamApp({
 
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [swUpdateAvailable, setSwUpdateAvailable] = useState<boolean>(false);
 
   const providersById = useMemo(
     () => new Map(providers.map((p) => [p.id, p])),
@@ -279,7 +280,34 @@ export function WorldCamApp({
       <PwaRegistrar
         onInstallPromptAvailable={setInstallPrompt}
         onOnlineChange={setIsOnline}
+        onUpdateAvailable={() => setSwUpdateAvailable(true)}
       />
+
+      {swUpdateAvailable && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 border-b border-sky-500/40 bg-sky-950/95 px-4 py-1.5 text-xs text-sky-100"
+        >
+          <span>A newer WorldCam catalog & app shell version is ready.</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-md bg-sky-400 px-2.5 py-0.5 font-semibold text-slate-950 hover:bg-sky-300"
+            >
+              Reload Now
+            </button>
+            <button
+              type="button"
+              onClick={() => setSwUpdateAvailable(false)}
+              aria-label="Dismiss update notice"
+              className="text-sky-300 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <HeaderBar
         summary={summary}

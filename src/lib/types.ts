@@ -12,6 +12,26 @@ export type CameraCategory =
 
 export type AvailabilityStatus = 'verified' | 'dynamic' | 'external_only' | 'unavailable';
 
+export type Continent =
+  | 'North America'
+  | 'South America'
+  | 'Europe'
+  | 'Asia'
+  | 'Africa'
+  | 'Oceania'
+  | 'Antarctica';
+
+export type VerificationMethodType =
+  | 'browser_img'
+  | 'browser_video'
+  | 'browser_hls'
+  | 'browser_mjpeg'
+  | 'youtube_oembed'
+  | 'dynamic_api'
+  | 'not_applicable';
+
+export type StreamDeliveryFilter = 'all' | 'live_video' | 'snapshot';
+
 export interface CameraProvider {
   id: string;
   name: string;
@@ -37,6 +57,8 @@ export interface CameraRecord {
   country: string;
   countryCode: string;
   city: string;
+  region?: string;
+  continent?: Continent;
   lat: number;
   lon: number;
   category: CameraCategory;
@@ -45,37 +67,71 @@ export interface CameraRecord {
   playbackUrl: string | null;
   playbackType: PlaybackType;
   fallbackUrl?: string | null;
+  previewUrl?: string | null;
   refreshSeconds?: number | null;
   dynamicResolver?: 'singapore-lta' | null;
   dynamicKey?: string | null;
   status: AvailabilityStatus;
   verifiedAt: string;
+  lastReviewedAt?: string;
+  lastVerifiedAt?: string;
+  lastSuccessAt?: string | null;
+  browserVerified?: boolean;
+  verificationMethod?: VerificationMethodType;
+  verificationError?: string | null;
+  nextCheckAfter?: string;
   featured?: boolean;
   note?: string | null;
+  tags?: string[];
+}
+
+export interface UpstreamArchiveProvenance {
+  id: string;
+  repo: string;
+  commitSha: string;
+  sha256: string;
+  license: string;
 }
 
 export interface CatalogPayload {
   generatedAt: string;
   version: string;
+  provenance?: {
+    schemaVersion: string;
+    upstreamArchives: UpstreamArchiveProvenance[];
+  };
   summary: CoverageSummary;
   cameras: CameraRecord[];
 }
 
 export interface CoverageSummary {
   totalRegisteredCameras: number;
+  totalInPagePlayable: number;
   verifiedPlayableFeeds: number;
   dynamicLiveFeeds: number;
+  liveVideoCameras: number;
+  periodicSnapshotCameras: number;
+  staticSnapshotCameras: number;
+  dynamicSnapshotCameras: number;
   externalLinkOnlyCameras: number;
   knownUnavailableCameras: number;
   supportedCountriesCount: number;
+  supportedContinentsCount: number;
   verifiedProvidersCount: number;
   playbackTypeCounts: Record<PlaybackType, number>;
   categoryCounts: Record<CameraCategory, number>;
+  continents: Array<{
+    continent: Continent;
+    count: number;
+    playableCount: number;
+  }>;
   countries: Array<{
     code: string;
     name: string;
     count: number;
     playableCount: number;
+    liveVideoCount: number;
+    snapshotCount: number;
   }>;
 }
 
@@ -83,10 +139,12 @@ export type ActiveViewMode = 'globe' | 'list' | 'wall';
 
 export interface FilterState {
   query: string;
+  continent?: Continent | 'all';
   countryCode: string;
   city: string;
   category: CameraCategory | 'all';
   playbackType: PlaybackType | 'all';
+  deliveryMode?: StreamDeliveryFilter;
   providerId: string;
   onlyPlayable: boolean;
 }
