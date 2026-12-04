@@ -36,10 +36,10 @@ test.describe('WorldCam 2.0 Production E2E Suite (Desktop & Android)', () => {
     await page.getByRole('tab', { name: 'List' }).click();
     await expect(page.getByRole('heading', { name: 'Global Camera Directory' })).toBeVisible();
 
-    // 5. Search for Yellowstone Mount Washburn & open camera viewer
+    // 5. Search for Grand Canyon Yavapai Point (empirically browserVerified) & open camera viewer
     const searchInput = page.getByLabel('Global camera and location search');
-    await searchInput.fill('Mount Washburn');
-    await expect(page.getByText(/Mount Washburn/i).first()).toBeVisible();
+    await searchInput.fill('Yavapai Point');
+    await expect(page.getByText(/Yavapai Point/i).first()).toBeVisible();
 
     await page.getByRole('button', { name: /Open Feed/i }).first().click();
     await expect(page.getByRole('dialog')).toBeVisible();

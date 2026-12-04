@@ -10,15 +10,15 @@ WorldCam connects **directly from your browser** to audited public-domain, scien
 
 WorldCam separates continuous live video streams from periodic camera snapshots, dynamic open-API feeds, external-only sources, and known upstream operator outages. Exact real-time counts are computed deterministically in `public/data/catalog.json` and exposed via `GET /api/health`:
 
-| Metric | Description |
-| --- | --- |
-| **Registered Public Cameras** | Pole-deduplicated geographic camera records (`providerId + rounded coordinates`) |
-| **In-Page Playable Feeds** | `verifiedPlayableFeeds + dynamicLiveFeeds` (`liveVideoCameras + periodicSnapshotCameras`) |
-| **Live Video Streams** | Continuous browser-playable video (`HLS .m3u8`, `MP4` loops, `MJPEG`, and verified `youtube-nocookie.com` live streams) |
-| **Periodic Snapshots** | Updating high-resolution still cameras (`staticSnapshotCameras` + `dynamicSnapshotCameras` via Singapore `data.gov.sg`) |
-| **Official External-Link Only** | Cameras whose operator terms prohibit third-party hotlinking/auto-refresh (`NYC DOT`, `Western Wall Heritage Foundation`, `INGV`, `SANParks`) or serve plain `http://` (`Cirebon`) |
-| **Known Upstream Outages** | Cameras reported temporarily offline by the upstream operator or daily browser verification (`status: "unavailable"`) |
-| **Global Footprint** | **31 countries & territories** across all **7 continents** (`AQ`, `AF`, `AS`, `EU`, `NA`, `OC`, `SA`) and **44 audited providers** |
+| Metric | Empirical Count | Description |
+| --- | ---: | --- |
+| **Registered Public Cameras** | **7,996** | Pole-deduplicated geographic camera records (`providerId + rounded coordinates`) |
+| **Browser-Verified In-Page Playable Feeds** | **6,755** | Empirically verified in headless Chromium (`verifiedPlayableFeeds: 6,753` + `dynamicLiveFeeds: 2`) |
+| **Live Video Streams** | **1,371** | Continuous browser-playable video (`HLS .m3u8`, `MP4` loops, `MJPEG`, and verified `youtube-nocookie.com` live streams) |
+| **Periodic Snapshots** | **5,384** | Updating high-resolution still cameras (`staticSnapshotCameras: 5,382` + `dynamicSnapshotCameras: 2` via Singapore `data.gov.sg`) |
+| **Official External-Link Only** | **9** | Cameras whose operator terms prohibit third-party hotlinking/auto-refresh (`NYC DOT`, `Western Wall Heritage Foundation`, `INGV`, `SANParks`) or serve plain `http://` (`Cirebon`) |
+| **Known Upstream Outages** | **1,232** | Cameras detected offline, seasonal/winter-closed, or cross-origin restricted (`Cross-Origin-Resource-Policy: same-origin`) by real Chromium verification (`status: "unavailable"`) |
+| **Global Footprint** | **31** | **31 countries & territories** across all **7 continents** (`AQ`, `AF`, `AS`, `EU`, `NA`, `OC`, `SA`) and **44 audited providers** |
 
 ---
 

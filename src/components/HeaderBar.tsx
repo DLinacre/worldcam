@@ -248,6 +248,7 @@ export function HeaderBar({
           <button
             type="button"
             role="tab"
+            aria-label="Live Wall"
             aria-selected={activeView === 'wall'}
             onClick={() => onChangeView('wall')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
